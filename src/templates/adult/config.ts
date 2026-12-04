@@ -13,6 +13,7 @@ export interface AdultConfig extends BaseConfig {
     footer: string;
     footerAccent: string;
     accent?: string; // highlighted heading words (*like this*). Defaults to light.
+    accentOnLight?: string; // highlighted words on the light band (checklist, form). Defaults to accent.
     mid?: string; // statement + about-org bands. Defaults to light / cream.
   };
   org: {
@@ -24,7 +25,6 @@ export interface AdultConfig extends BaseConfig {
     phoneLabel?: string;
     phone: string;
     email?: string;
-    privacyPolicyUrl: string | null;
     social: { network: 'twitter' | 'facebook' | 'instagram'; url: string }[];
   };
   study: { location: string };

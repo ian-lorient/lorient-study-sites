@@ -4,7 +4,7 @@ Astro templates for single-page clinical-study landing sites. Each site is a JSO
 
 | Template | Look | Sites |
 | --- | --- | --- |
-| `adult` | Giant uppercase headlines on a dark photo hero, General Sans | `neurocrine-adult-td`, `livanova-depression`, `biohaven-ocd` |
+| `adult` | Giant uppercase headlines on a dark photo hero, General Sans | `neurocrine-adult-td`, `livanova-depression`, `biohaven-ocd`, `maplight-autism` |
 | `children` | Split hero on a warm band, pixel-square decorations, Eudoxus Sans | `janssen-adolescent-mdd` |
 
 ## Quick start
@@ -61,7 +61,11 @@ An adult site lists the sections after its hero in order under `sections`. Each 
 
 A section on the same band as the one above it drops its top padding, so the band reads as one block.
 
-In any heading, `*word*` gets the `accent` colour (default `light`) and `\n` is a line break. `hero.headingSerif` and `questionnaire.headingSerif` add a serif line (highlights work there too), `hero.subheading` is optional, `org.phoneLabel` and `org.email` are optional footer lines, and `hero.intro` adds copy with an arrow button over the hero photo. `questionnaire.contact` swaps state for zip (`"location": "zip"`) and adds a preferred-contact-method select (`"askContactMethod": true`). The optional colours `accent` and `mid` default to `light`, and `mid` also colours the about band (default `cream`).
+In any heading, `*word*` gets the `accent` colour (default `light`), `~words~` switches to the serif face (it can contain `*accent*` words, as in `~*autism*~`), and `\n` is a line break. `hero.headingSerif` and `questionnaire.headingSerif` add a serif line (highlights work there too), `hero.subheading` is optional, `org.phoneLabel` and `org.email` are optional footer lines, and `hero.intro` adds copy with an arrow button over the hero photo. `questionnaire.contact` swaps state for zip (`"location": "zip"`) and adds a preferred-contact-method select (`"askContactMethod": true`). The optional colours `accent` and `mid` default to `light`, and `mid` also colours the about band (default `cream`). `accentOnLight` is the highlight colour on the light band (checklist, form), for when `accent` washes out there; it defaults to `accent`.
+
+### Privacy policy
+
+Every site serves `/privacy-policy` from one shared file, `src/legal/privacy-policy.md`, and both templates' footers link to it. Edit that file to change the policy everywhere. (The old per-site `privacyPolicyUrl` setting is gone.)
 
 ### Settings every site has (`BaseConfig` in `src/lib/site.ts`)
 
@@ -84,13 +88,16 @@ src/layouts/Base.astro            <head>, GTM, Klaviyo, FB verification, og tags
 src/styles/global.css             reset, spacing + type tokens, container, 12-col grid
 src/pages/index.astro             renders @template/Home.astro
 src/pages/questionnaire-submitted.astro   renders @template/ThankYou.astro
+src/pages/privacy-policy.astro    renders src/legal/privacy-policy.md in @template/Legal.astro
 src/pages/api/submit.ts           form endpoint (Monday.com stub), validates @template/form
+src/legal/privacy-policy.md       the privacy policy, shared by every site
 src/templates/<name>/
   config.ts                       the template's content type, `site` typed for it
   form.ts                         its form fields (rendered + validated from this list)
   theme.css                       its fonts, heading classes, token overrides
   Layout.astro                    Base + its navbar and footer
   Home.astro, ThankYou.astro      the two pages
+  Legal.astro                     title band + prose, for /privacy-policy
   components/, icons/, fonts/
 ```
 
@@ -98,7 +105,7 @@ src/templates/<name>/
 
 ### Adding a template
 
-Create `src/templates/<name>/` with the same entry points: `Home.astro`, `ThankYou.astro`, `form.ts` (exporting `fields`), plus a `config.ts` that extends `BaseConfig`. Templates don't share components yet. Copy what you need. `tsconfig.json` maps `@template` to `adult` for type-checking only.
+Create `src/templates/<name>/` with the same entry points: `Home.astro`, `ThankYou.astro`, `Legal.astro` (takes a `title` and the policy as its slot), `form.ts` (exporting `fields`), plus a `config.ts` that extends `BaseConfig`. Templates don't share components yet. Copy what you need. `tsconfig.json` maps `@template` to `adult` for type-checking only.
 
 ## Layout system
 

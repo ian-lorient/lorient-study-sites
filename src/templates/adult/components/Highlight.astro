@@ -1,18 +1,35 @@
 ---
 /*
-  Renders heading text from the site JSON: *words* get the accent colour,
-  and \n is a line break. Wrap it in the heading element you need.
+  Renders heading text from the site JSON:
+    *words*  accent colour
+    ~words~  serif face (may contain *accent* words)
+    \n       line break
+  Wrap it in the heading element you need.
 */
 interface Props {
   text: string;
 }
 
-const lines = Astro.props.text.split('\n').map((line) =>
+type Part = { text: string; hl: boolean; serif: boolean };
+
+const parse = (line: string, serif = false): Part[] =>
   line
-    .split(/(\*[^*]+\*)/)
+    .split(/(~[^~]+~|\*[^*]+\*)/)
     .filter(Boolean)
-    .map((part) => (part.length > 2 && part.startsWith('*') && part.endsWith('*') ? { text: part.slice(1, -1), hl: true } : { text: part, hl: false })),
-);
+    .flatMap((part) => {
+      if (part.length > 2 && part.startsWith('~') && part.endsWith('~')) return parse(part.slice(1, -1), true);
+      if (part.length > 2 && part.startsWith('*') && part.endsWith('*')) return [{ text: part.slice(1, -1), hl: true, serif }];
+      return [{ text: part, hl: false, serif }];
+    });
+
+const lines = Astro.props.text.split('\n').map((line) => parse(line));
 ---
 
-{lines.map((parts, i) => [i > 0 && <br />, parts.map((p) => (p.hl ? <span class="hl">{p.text}</span> : p.text))])}
+{
+  lines.map((parts, i) => [
+    i > 0 && <br />,
+    parts.map((p) =>
+      p.hl || p.serif ? <span class:list={{ hl: p.hl, serif: p.serif }}>{p.text}</span> : p.text,
+    ),
+  ])
+}

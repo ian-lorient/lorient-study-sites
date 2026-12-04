@@ -1,0 +1,117 @@
+{
+  "slug": "maplight-autism",
+  "template": "adult",
+  "lang": "en",
+  "meta": {
+    "title": "Study for Autism for Ages 12-45 | Compensation for Time & Uber may be Provided",
+    "description": "Does autism affect you or your child? Then our study may be a good option. Meet with a clinically certified psychiatrist",
+    "ogImage": "og.jpg",
+    "icon": "icon.png"
+  },
+  "tracking": {
+    "gtmId": "GTM-TBQVPXZ"
+  },
+  "colors": {
+    "dark": "#112d4a",
+    "light": "#69a1dd",
+    "cream": "#fbf4e6",
+    "ink": "#202020",
+    "highlight": "#ac5922",
+    "footer": "#181818",
+    "footerAccent": "#91722b",
+    "accent": "#5aa9f8",
+    "accentOnLight": "#1461ae",
+    "mid": "#488cd5"
+  },
+  "org": {
+    "name": "Baber Research Group",
+    "logo": "logo.png",
+    "logoAlt": "Baber Research Group",
+    "address": ["1460 Bond Street", "Suite 130", "Naperville, Illinois 60563"],
+    "phone": "630.272.4844",
+    "email": "Freeda@BaberResearchGroup.com",
+    "social": [
+      { "network": "twitter", "url": "https://twitter.com/baberresearch" },
+      { "network": "facebook", "url": "https://www.facebook.com/BaberResearchGroup/" },
+      { "network": "instagram", "url": "https://www.instagram.com/baberresearch/" }
+    ]
+  },
+  "study": {
+    "location": "Naperville, IL"
+  },
+  "loader": true,
+  "hero": {
+    "heading": "Does ~*autism*~ affect you, or someone you love?",
+    "ctaLabel": "Learn more",
+    "backgroundImage": "hero.jpg",
+    "intro": [
+      "We are looking for participants who are between the ages of 12 and 45 years old who have been diagnosed with autism spectrum disorder (ASD)",
+      "If you, or someone you care for, is struggling with autism - please consider our study.",
+      "Click below to learn more."
+    ]
+  },
+  "sections": [
+    { "type": "questionnaire" },
+    {
+      "type": "story",
+      "heading": "The *purpose* of\nthis study is to\n*advance* medicine",
+      "image": "story-street.jpg",
+      "imageAlt": "Man sitting alone in a crowded street",
+      "photo": "right",
+      "dropCap": true,
+      "paragraphs": [
+        "This is why finding new, and better, treatments for autism is so important. Participating in our study may be right for you."
+      ],
+      "cta": "If your medication is not helping, click below to speak with a physician today."
+    },
+    {
+      "type": "checklist",
+      "heading": "We are looking\nfor *participants*",
+      "image": "looking-for.jpg",
+      "imageAlt": "Young woman with glasses looking to the side",
+      "items": [
+        "12–45 years of age",
+        "Diagnosed with autism spectrum disorder (ASD)",
+        "Have a care partner willing to assist during the study"
+      ],
+      "aside": {
+        "paragraphs": [
+          "Compensation for time & travel as well as study related doctor visits at no cost may be available if eligible.",
+          "We may also be able to provide transportation if needed."
+        ],
+        "image": "compensation.jpg",
+        "imageAlt": "Man in a knit cap looking away, hand to his face"
+      }
+    }
+  ],
+  "questionnaire": {
+    "heading": "Sign *up*",
+    "headingSerif": "today",
+    "prompt": "Please fill out the questionnaire, and someone from our staff will contact you.",
+    "questions": [
+      { "name": "age_12_45", "label": "Are you, or your child, between 12-45 years old?" },
+      { "name": "asd_diagnosis", "label": "Are you, or your child, diagnosed with autism spectrum disorder (ASD)?" },
+      { "name": "willing_to_travel", "label": "Are you willing to travel to {location}?", "note": "* Uber/Lyft may be provided if needed" }
+    ],
+    "contact": { "location": "zip" },
+    "submitLabel": "Submit",
+    "submittingLabel": "Please wait...",
+    "errorMessage": "Oops! Something went wrong while submitting the form."
+  },
+  "aboutOrg": {
+    "heading": "About Baber Research Group",
+    "paragraphsHtml": [
+      "At <strong>Baber Research Group</strong> we are here to help you every step of the way in managing autism.",
+      "We understand what it’s like to live with autism and how debilitating it is. Our physicians have been helping people fight ASD for 20+ years, and we believe our study can help you or your loved one."
+    ]
+  },
+  "thankYou": {
+    "title": "Thank you",
+    "image": "hero.jpg",
+    "message": "Thank you for filling out our study form. Someone from our staff will be contacting you shortly."
+  },
+  "monday": {
+    "boardId": "TODO_MONDAY_BOARD_ID",
+    "boardName": "BRG"
+  }
+}

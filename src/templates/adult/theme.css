@@ -84,6 +84,11 @@ body {
   color: var(--c-accent, var(--c-light));
 }
 
+/* On the light band the dark-band accent can wash out, so it has its own colour. */
+.band-light .hl {
+  color: var(--c-accent-on-light, var(--c-accent, var(--c-dark)));
+}
+
 /* Serif continuation of a display heading, e.g. "of your life". */
 .serif {
   font-family: var(--font-serif);

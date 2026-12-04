@@ -10,6 +10,7 @@
     "neurocrine-adult-td": { "name": "neurocrine-adult-td" },
     "janssen-adolescent-mdd": { "name": "janssen-adolescent-mdd" },
     "livanova-depression": { "name": "livanova-depression" },
-    "biohaven-ocd": { "name": "biohaven-ocd" }
+    "biohaven-ocd": { "name": "biohaven-ocd" },
+    "maplight-autism": { "name": "maplight-autism" }
   }
 }

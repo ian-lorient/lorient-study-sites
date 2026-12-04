@@ -30,7 +30,6 @@
     "address": ["1460 Bond Street", "Suite 130", "Naperville, Illinois 60563"],
     "phone": "630.272.4844",
     "email": "Freeda@BaberResearchGroup.com",
-    "privacyPolicyUrl": null,
     "social": [
       { "network": "twitter", "url": "https://twitter.com/baberresearch" },
       { "network": "facebook", "url": "https://www.facebook.com/BaberResearchGroup/" },
