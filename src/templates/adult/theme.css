@@ -1,4 +1,4 @@
-/* bold-type: fonts and display classes. Loaded by this template's Layout only. */
+/* adult: fonts and display classes. Loaded by this template's Layout only. */
 
 @font-face {
   font-family: 'General Sans';
@@ -78,3 +78,22 @@ body {
 .text-cream {
   color: var(--c-cream);
 }
+
+/* Highlighted heading words (*like this* in the site JSON). */
+.hl {
+  color: var(--c-accent, var(--c-light));
+}
+
+/* Serif continuation of a display heading, e.g. "of your life". */
+.serif {
+  font-family: var(--font-serif);
+  font-size: 0.9em;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Section bands. A section on the same band as the one above it skips its top padding. */
+.band-dark { background: var(--c-dark); }
+.band-light { background: var(--c-light); }
+.band-mid { background: var(--c-mid, var(--c-light)); }
+.band-continues { padding-top: var(--space-5); }

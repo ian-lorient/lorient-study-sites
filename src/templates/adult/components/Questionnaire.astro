@@ -1,6 +1,7 @@
 ---
 import { site } from '../config';
 import { fields } from '../form';
+import Highlight from './Highlight.astro';
 import scribble from '../icons/scribble.svg';
 
 const { questionnaire: q } = site;
@@ -10,9 +11,11 @@ const { questionnaire: q } = site;
   <div class="container grid-12">
     <div class="heading-wrap">
       <h2 class="display-xl heading">
-        {q.headingLines.map((line, i) => (i === 0 ? line : [<br />, line]))}
+        <Highlight text={q.heading} />
+        {q.headingSerif && [<br />, <span class="serif">{q.headingSerif}</span>]}
       </h2>
       <img src={scribble.src} alt="" class="scribble" width={scribble.width} height={scribble.height} />
+      {q.prompt && <p class="prompt">{q.prompt}</p>}
     </div>
 
     <div id="questionnaire" class="form-card">
@@ -22,7 +25,10 @@ const { questionnaire: q } = site;
             fields.map((field) =>
               field.type === 'yes-no' ? (
                 <fieldset class="field">
-                  <legend>{field.label}</legend>
+                  <legend>
+                    {field.label}
+                    {field.hint && <span class="hint">{field.hint}</span>}
+                  </legend>
                   <label class="radio">
                     <input type="radio" name={field.name} value="Yes" required={field.required} />
                     <span>Yes</span>
@@ -33,6 +39,14 @@ const { questionnaire: q } = site;
                   </label>
                   {field.note && <p class="note">{field.note}</p>}
                 </fieldset>
+              ) : field.type === 'select' ? (
+                <div class="field">
+                  <label for={`f-${field.name}`}>{field.label}</label>
+                  <select id={`f-${field.name}`} name={field.name} required={field.required}>
+                    <option value="">Select one...</option>
+                    {field.options?.map((option) => <option value={option}>{option}</option>)}
+                  </select>
+                </div>
               ) : (
                 <div class="field">
                   <label for={`f-${field.name}`}>{field.label}</label>
@@ -81,6 +95,18 @@ const { questionnaire: q } = site;
 
   .heading {
     color: var(--c-dark);
+  }
+
+  .prompt {
+    position: relative;
+    margin-top: var(--space-4);
+    color: var(--c-dark);
+    font-size: var(--text-md);
+  }
+
+  .hint {
+    display: block;
+    font-weight: 400;
   }
 
   .scribble {
@@ -143,7 +169,8 @@ const { questionnaire: q } = site;
     line-height: 1.5;
   }
 
-  input:not([type='radio']) {
+  input:not([type='radio']),
+  select {
     display: block;
     width: 100%;
     height: 44px;
@@ -155,7 +182,8 @@ const { questionnaire: q } = site;
     font-size: var(--text-sm);
   }
 
-  input:not([type='radio']):focus {
+  input:not([type='radio']):focus,
+  select:focus {
     border-color: var(--c-dark);
     outline: 0;
   }

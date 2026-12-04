@@ -1,0 +1,123 @@
+---
+import { Picture } from 'astro:assets';
+import { siteImage } from '../../../lib/site';
+import type { TestimonialsSection } from '../config';
+import Highlight from './Highlight.astro';
+
+interface Props {
+  section: TestimonialsSection;
+  continues: boolean;
+}
+
+const { section, continues } = Astro.props;
+const quotes = await Promise.all(section.quotes.map(async (q) => ({ ...q, photo: await siteImage(q.image) })));
+---
+
+<section class:list={['section section-pad band-dark testimonials', { 'band-continues': continues }]}>
+  <div class="container">
+    <h2 class="display-md text-cream title"><Highlight text={section.heading} /></h2>
+    <div class="quotes">
+      {
+        quotes.map((q) => (
+          <figure class="grid-12 quote">
+            <svg class="mark" viewBox="0 0 91 58" aria-hidden="true">
+              <path
+                fill="currentColor"
+                transform="translate(91 0) scale(-1 1)"
+                d="M1.2,21.7 C2.5,30.4 9.9,36.6 18.3,37 C16.2,44.8 11.1,47.9 4.9,49.7 C4.3,49.9 4.4,50.5 4.4,50.5 L5.4,56.7 C5.4,56.7 5.5,57.2 6.3,57.1 C27.7,54.7 42.2,38.4 39.5,18.6 C37,4.9 26.3,-0.4 16.4,1 C6.5,2.6 -0.3,11.8 1.2,21.7 L1.2,21.7 Z M69.5,37 C67.5,44.8 62.2,47.9 56.1,49.7 C55.5,49.9 55.6,50.5 55.6,50.5 L56.5,56.7 C56.5,56.7 56.6,57.2 57.4,57.1 C78.9,54.7 93.2,38.4 90.7,18.6 C88.1,4.9 77.3,-0.4 67.5,1 C57.6,2.6 50.8,11.8 52.4,21.7 C53.7,30.5 61,36.7 69.5,37 Z"
+              />
+            </svg>
+            <div class="body">
+              <blockquote>{q.quote}</blockquote>
+              <figcaption>
+                <Picture src={q.photo} alt={q.imageAlt} formats={['avif', 'webp']} widths={[64, 128]} sizes="64px" />
+                <span>
+                  <strong>{q.name}</strong>
+                  <span class="detail">{q.detail}</span>
+                </span>
+              </figcaption>
+            </div>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .title {
+    margin-bottom: var(--stack);
+    text-align: center;
+  }
+
+  .quotes {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .quote {
+    margin: 0;
+  }
+
+  .mark {
+    grid-column: 1 / span 1;
+    width: 100%;
+    max-width: 64px;
+    justify-self: end;
+    color: color-mix(in srgb, var(--c-cream), var(--c-light) 30%);
+  }
+
+  .body {
+    grid-column: 2 / span 7;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  /* Alternate sides. */
+  .quote:nth-child(even) .mark { grid-column: 5 / span 1; }
+  .quote:nth-child(even) .body { grid-column: 6 / span 7; }
+
+  blockquote {
+    margin: 0;
+    color: var(--c-cream);
+    font-size: var(--display-sm);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--c-cream);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+
+  figcaption :global(img) {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  figcaption > span {
+    display: grid;
+  }
+
+  .detail {
+    opacity: 0.7;
+  }
+
+  @media (max-width: 991px) {
+    .body,
+    .quote:nth-child(even) .body { grid-column: 2 / -1; }
+    .quote:nth-child(even) .mark { grid-column: 1 / span 1; }
+  }
+
+  @media (max-width: 767px) {
+    .quotes { gap: var(--space-6); }
+    .mark { max-width: 48px; justify-self: start; }
+  }
+</style>

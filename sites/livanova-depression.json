@@ -1,0 +1,162 @@
+{
+  "slug": "livanova-depression",
+  "template": "adult",
+  "lang": "en",
+  "meta": {
+    "title": "Get Help with Depression Today",
+    "description": "There is hope for a brighter tomorrow. Get assistance with your depression with our study.",
+    "ogImage": "story-mirror.jpg"
+  },
+  "tracking": {
+    "gtmId": "GTM-KN3582C",
+    "facebookDomainVerification": ["6rv6339uw8ndmuv6wv6md6v1w2jtt0", "iwbor9yr9655mpvlp0przio5i4uf5v"]
+  },
+  "colors": {
+    "dark": "#112d4a",
+    "light": "#69a1dd",
+    "cream": "#fbf4e6",
+    "ink": "#202020",
+    "highlight": "#ac5922",
+    "footer": "#181818",
+    "footerAccent": "#91722b",
+    "accent": "#298cee",
+    "mid": "#5397e0"
+  },
+  "org": {
+    "name": "Baber Research Group",
+    "logo": "logo.png",
+    "logoAlt": "Baber Research Group",
+    "address": ["1460 Bond Street", "Suite 130", "Naperville, Illinois 60563"],
+    "phoneLabel": "Call or Text",
+    "phone": "312-379-9557",
+    "privacyPolicyUrl": null,
+    "social": [
+      { "network": "twitter", "url": "https://twitter.com/baberresearch" },
+      { "network": "facebook", "url": "https://www.facebook.com/BaberResearchGroup/" },
+      { "network": "instagram", "url": "https://www.instagram.com/baberresearch/" }
+    ]
+  },
+  "study": {
+    "location": "Naperville, IL"
+  },
+  "loader": true,
+  "hero": {
+    "heading": "Living with *depression* is hard",
+    "headingSerif": "Especially when treatments don’t work",
+    "subheading": "There is Hope with Our Study",
+    "ctaLabel": "Get help",
+    "backgroundImage": "hero.jpg",
+    "intro": [
+      "Having bipolar depression, or bipolar, impacts everything from reaching your potential to your relationships. When treatments don’t work, it just leaves you feeling more hopeless. Failed treatments are more common than you think. You are not alone.",
+      "If your bipolar depression treatments aren’t working, there is hope"
+    ]
+  },
+  "sections": [
+    {
+      "type": "story",
+      "heading": "Bipolar depression\nis *debilitating*",
+      "image": "story-mirror.jpg",
+      "imageAlt": "Man staring at himself in a broken mirror",
+      "dropCap": true,
+      "paragraphs": [
+        "From the moment you wake up in the morning, the exhaustion, feelings of worthlessness, lack of focus, and intense sadness takes over.",
+        "Most days it is a struggle getting out of bed, and it seems like the day is over before it even begins. With no energy, it becomes increasingly difficult to face the day."
+      ],
+      "cta": "Take the first step in regaining control of your life."
+    },
+    {
+      "type": "story",
+      "heading": "Don’t let your\nbipolar depression\n*define* you",
+      "image": "story-street.jpg",
+      "imageAlt": "Man sitting alone taking notes on the side of a busy street",
+      "photo": "right",
+      "dropCap": true,
+      "paragraphs": [
+        "Don’t let the feelings of worthlessness, despair, emptiness, and sadness define you. Furthermore, don’t let these feelings trap you into isolation, withdrawal, and contemplating the value of your own life."
+      ],
+      "cta": "Click here to get the help you need"
+    },
+    {
+      "type": "testimonials",
+      "heading": "You are *not* alone",
+      "quotes": [
+        {
+          "quote": "What is bipolar depression like? It’s like drowning even though you know how to swim.",
+          "name": "Taylor",
+          "detail": "Living with bipolar depression for 6 years",
+          "image": "taylor.jpg",
+          "imageAlt": "Headshot of a young blond woman"
+        },
+        {
+          "quote": "Bipolar Depression is feeling like you’ve lost something but having no clue when or where you last had it. Then one day you realize what you lost is yourself.",
+          "name": "Margaret",
+          "detail": "Living with bipolar depression for 15 years",
+          "image": "margaret.jpg",
+          "imageAlt": "Headshot of a brunette woman"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "heading": "There is always *hope*",
+      "text": "We are offering a research study for those suffering from bipolar depression. It is an opportunity to take part in a study for those who are treatment resistant, which has been designed by many of the nation’s leading experts."
+    },
+    {
+      "type": "checklist",
+      "heading": "We are looking\nfor *adults*",
+      "image": "looking-for.jpg",
+      "imageAlt": "Woman thinking deeply with her hands over her face",
+      "items": [
+        "18+ years of age",
+        "Have bipolar depression that has lasted for at least 2 years, or has recurred several times",
+        "Who have tried at least 4 antidepressants that have not worked",
+        "Be willing to receive mood-stabilizing medication"
+      ],
+      "aside": {
+        "paragraphs": [
+          "Compensation as well as doctor visits at no cost may be available if eligible.",
+          "We may also be able to provide transportation if needed."
+        ],
+        "image": "compensation.jpg",
+        "imageAlt": "Woman with black hair in a white turtleneck sweater, slightly smiling"
+      }
+    }
+  ],
+  "questionnaire": {
+    "heading": "Take back\n*control*",
+    "headingSerif": "of your life",
+    "prompt": "Please fill out the questionnaire to see if you’re eligible:",
+    "questions": [
+      { "name": "over_18", "label": "Are you over the age of 18?" },
+      { "name": "bipolar_diagnosis", "label": "Have you been diagnosed with bipolar depression by a doctor?" },
+      { "name": "recurring_episodes", "label": "Have you had recurring depression or bipolar episodes over the past 2 years?" },
+      { "name": "antidepressant_symptoms", "label": "Are you currently taking an antidepressant, but still have symptoms of bipolar depression?" },
+      {
+        "name": "tried_4_treatments",
+        "label": "Have you tried at least 4 depression treatments and not found them helpful?",
+        "hint": "(Can include medications, psychotherapy, magnetic stimulation or electroconvulsive therapy)"
+      },
+      { "name": "willing_to_travel", "label": "Are you willing to travel to {location}?", "note": "* Uber/Lyft may be provided if needed" }
+    ],
+    "contact": { "location": "zip", "askContactMethod": true },
+    "submitLabel": "Submit",
+    "submittingLabel": "Please wait...",
+    "errorMessage": "Oops! Something went wrong while submitting the form."
+  },
+  "aboutOrg": {
+    "heading": "About Baber Research Group",
+    "paragraphsHtml": [
+      "At <strong>Baber Research Group</strong>, we are here to help you every step of the way in overcoming your bipolar depression.",
+      "We understand what it’s like to live with bipolar depression, and how debilitating it is. Our physicians have been helping people fight bipolar depression for 40+ years, and we believe our study can help you get your life back."
+    ]
+  },
+  "thankYou": {
+    "title": "Thank you",
+    "image": "hero.jpg",
+    "message": "Thank you for filling out our study form. Someone from our staff will be contacting you shortly."
+  },
+  "monday": {
+    "boardId": "TODO_MONDAY_BOARD_ID",
+    "boardName": "BRG"
+  }
+}

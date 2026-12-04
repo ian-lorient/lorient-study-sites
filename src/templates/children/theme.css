@@ -1,4 +1,4 @@
-/* pixel-blocks: fonts, type sizes and shared bits. Loaded by this template's Layout only. */
+/* children: fonts, type sizes and shared bits. Loaded by this template's Layout only. */
 
 @font-face {
   font-family: 'Eudoxus Sans';
@@ -27,7 +27,7 @@
 
 :root {
   --font-sans: 'Eudoxus Sans', system-ui, sans-serif;
-  /* Calmer headings than bold-type: sentence case, smaller top end. */
+  /* Calmer headings than adult: sentence case, smaller top end. */
   --display-sm: clamp(22px, 1vw + 17px, 28px);
   --display-md: clamp(30px, 2vw + 22px, 48px);
   --display-lg: clamp(40px, 3.5vw + 26px, 72px);

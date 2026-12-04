@@ -1,6 +1,6 @@
 {
   "slug": "neurocrine-adult-td",
-  "template": "bold-type",
+  "template": "adult",
   "lang": "en",
   "meta": {
     "title": "Get Help with Tardive Dyskinesia (TD) Today",
@@ -38,35 +38,38 @@
   },
   "loader": true,
   "hero": {
-    "headingLead": "Have you been diagnosed with",
-    "headingHighlight": "tardive dyskinesia?",
+    "heading": "Have you been diagnosed with *tardive dyskinesia?*",
     "subheading": "Join a clinical study to help us learn more about an investigational drug for tardive dyskinesia",
     "ctaLabel": "Join now",
     "backgroundImage": "hero.jpg"
   },
-  "aboutStudy": {
-    "heading": "about the study",
-    "image": "about-study.jpg",
-    "imageAlt": "Doctor holding a stethoscope",
-    "paragraphs": [
-      "Participants will take either the investigational drug or placebo throughout the study.",
-      "You will answer questions about your mental health, TD symptoms, and daily life.",
-      "Participants may be compensated for their time related to participating in the study."
-    ]
-  },
-  "eligibility": {
-    "heading": "If Eligible..",
-    "image": "eligibility.jpg",
-    "imageAlt": "Two clinicians reviewing scans on a computer",
-    "intro": "Participants may receive:",
-    "benefits": [
-      "Compensation for time and participation",
-      "Uber or Lyft transportation provided, if needed",
-      "All study visits at no cost to you or your insurance"
-    ]
-  },
+  "sections": [
+    {
+      "type": "story",
+      "heading": "about the study",
+      "image": "about-study.jpg",
+      "imageAlt": "Doctor holding a stethoscope",
+      "paragraphs": [
+        "Participants will take either the investigational drug or placebo throughout the study.",
+        "You will answer questions about your mental health, TD symptoms, and daily life.",
+        "Participants may be compensated for their time related to participating in the study."
+      ]
+    },
+    {
+      "type": "checklist",
+      "heading": "If Eligible..",
+      "image": "eligibility.jpg",
+      "imageAlt": "Two clinicians reviewing scans on a computer",
+      "intro": "Participants may receive:",
+      "items": [
+        "Compensation for time and participation",
+        "Uber or Lyft transportation provided, if needed",
+        "All study visits at no cost to you or your insurance"
+      ]
+    }
+  ],
   "questionnaire": {
-    "headingLines": ["who we're", "looking for"],
+    "heading": "who we're\nlooking for",
     "questions": [
       { "name": "age_18_75", "label": "Are you between the ages of 18-75?" },
       { "name": "td_diagnosis", "label": "Are you diagnosed with Tardive Dyskinesia?" },

@@ -40,14 +40,21 @@ const { questionnaire: q } = site;
                     {field.label}
                     {!field.required && <span class="optional"> (optional)</span>}
                   </label>
-                  <input
-                    id={`f-${field.name}`}
-                    name={field.name}
-                    type={field.type}
-                    autocomplete={field.autocomplete}
-                    maxlength="256"
-                    required={field.required}
-                  />
+                  {field.type === 'select' ? (
+                    <select id={`f-${field.name}`} name={field.name} required={field.required}>
+                      <option value="">Select one...</option>
+                      {field.options?.map((option) => <option value={option}>{option}</option>)}
+                    </select>
+                  ) : (
+                    <input
+                      id={`f-${field.name}`}
+                      name={field.name}
+                      type={field.type}
+                      autocomplete={field.autocomplete}
+                      maxlength="256"
+                      required={field.required}
+                    />
+                  )}
                 </div>
               ),
             )
@@ -159,7 +166,8 @@ const { questionnaire: q } = site;
     font-style: italic;
   }
 
-  input:not([type='radio']) {
+  input:not([type='radio']),
+  select {
     display: block;
     width: 100%;
     height: 48px;
@@ -171,7 +179,8 @@ const { questionnaire: q } = site;
     font-size: var(--text-sm);
   }
 
-  input:not([type='radio']):focus {
+  input:not([type='radio']):focus,
+  select:focus {
     border-color: var(--c-ink);
     outline: 2px solid color-mix(in srgb, var(--c-cool), transparent 30%);
     outline-offset: 0;

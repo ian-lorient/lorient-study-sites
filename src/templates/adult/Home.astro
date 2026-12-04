@@ -1,0 +1,46 @@
+---
+import Layout from './Layout.astro';
+import Loader from './components/Loader.astro';
+import Hero from './components/Hero.astro';
+import Story from './components/Story.astro';
+import Checklist from './components/Checklist.astro';
+import Testimonials from './components/Testimonials.astro';
+import Statement from './components/Statement.astro';
+import Questionnaire from './components/Questionnaire.astro';
+import AboutOrg from './components/AboutOrg.astro';
+import { site, type Section } from './config';
+
+// Each section type sits on a fixed band. A section on the same band as the one
+// above it (the hero is dark) skips its top padding, so the band reads as one.
+const band: Record<Section['type'], string> = {
+  story: 'dark',
+  testimonials: 'dark',
+  statement: 'mid',
+  checklist: 'light',
+};
+const sections = site.sections.map((section, i) => ({
+  section,
+  continues: band[section.type] === (i === 0 ? 'dark' : band[site.sections[i - 1].type]),
+}));
+---
+
+<Layout title={site.meta.title} description={site.meta.description}>
+  {site.loader && <Loader slot="before-nav" />}
+  <Hero />
+  {
+    sections.map(({ section, continues }) => {
+      switch (section.type) {
+        case 'story':
+          return <Story section={section} continues={continues} />;
+        case 'checklist':
+          return <Checklist section={section} continues={continues} />;
+        case 'testimonials':
+          return <Testimonials section={section} continues={continues} />;
+        case 'statement':
+          return <Statement section={section} continues={continues} />;
+      }
+    })
+  }
+  <Questionnaire />
+  <AboutOrg />
+</Layout>

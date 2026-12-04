@@ -39,6 +39,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     const v = values[f.name];
     if (f.type === 'email' && v && !/^\S+@\S+\.\S+$/.test(v)) return fail(422, `Invalid ${f.name}`);
     if (f.type === 'yes-no' && v && v !== 'Yes' && v !== 'No') return fail(422, `Invalid ${f.name}`);
+    if (f.type === 'select' && v && !f.options?.includes(v)) return fail(422, `Invalid ${f.name}`);
   }
 
   const submission: Submission = {

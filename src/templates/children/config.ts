@@ -7,9 +7,9 @@ interface Photo {
   imageAlt: string;
 }
 
-/** Content shape for sites using the pixel-blocks template. */
-export interface PixelBlocksConfig extends BaseConfig {
-  template: 'pixel-blocks';
+/** Content shape for sites using the children template. */
+export interface ChildrenConfig extends BaseConfig {
+  template: 'children';
   colors: {
     ink: string; // text, buttons, footer background
     warm: string; // hero band
@@ -51,6 +51,6 @@ export interface PixelBlocksConfig extends BaseConfig {
   };
 }
 
-export const site = baseSite as PixelBlocksConfig;
+export const site = baseSite as ChildrenConfig;
 
 export const fillTemplate = (text: string) => text.replaceAll('{location}', site.study.location);

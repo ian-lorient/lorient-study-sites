@@ -4,8 +4,8 @@ Astro templates for single-page clinical-study landing sites. Each site is a JSO
 
 | Template | Look | Sites |
 | --- | --- | --- |
-| `bold-type` | Giant uppercase headlines on a dark photo hero, General Sans | `neurocrine-adult-td` |
-| `pixel-blocks` | Split hero on a warm band, pixel-square decorations, Eudoxus Sans | `janssen-adolescent-mdd` |
+| `adult` | Giant uppercase headlines on a dark photo hero, General Sans | `neurocrine-adult-td`, `livanova-depression` |
+| `children` | Split hero on a warm band, pixel-square decorations, Eudoxus Sans | `janssen-adolescent-mdd` |
 
 ## Quick start
 
@@ -47,6 +47,17 @@ To deploy from this machine instead: `$env:SITE = "<slug>"; npm run build; npx w
 
 The content shape for each template is the `*Config` interface in `src/templates/<name>/config.ts`, and `astro check` flags typos in the JSON's types.
 
+### Adult template sections
+
+An adult site lists its middle sections in order under `sections`, between the hero and the questionnaire. Each section has a `type`:
+
+- `story`: heading, photo and paragraphs on the dark band. Options: `dropCap`, a `cta` line above the arrow button, and `photo: "right"`.
+- `checklist`: heading, photo and checkmark list on the light band. Options: `intro`, and an `aside` (paragraphs beside a second photo). Put it last, because the questionnaire continues its band.
+- `testimonials`: quotes with a name, detail and round photo, on the dark band.
+- `statement`: a heading and one paragraph on the `mid` band.
+
+In any heading, `*word*` gets the `accent` colour (default `light`) and `\n` is a line break. `hero.headingSerif` and `questionnaire.headingSerif` add a serif line, and `hero.intro` adds copy with an arrow button over the hero photo. `questionnaire.contact` swaps state for zip (`"location": "zip"`) and adds a preferred-contact-method select (`"askContactMethod": true`). The optional colours `accent` and `mid` default to `light`, and `mid` also colours the about band (default `cream`).
+
 ### Settings every site has (`BaseConfig` in `src/lib/site.ts`)
 
 - `template`: a folder in `src/templates/`.
@@ -82,7 +93,7 @@ src/templates/<name>/
 
 ### Adding a template
 
-Create `src/templates/<name>/` with the same entry points: `Home.astro`, `ThankYou.astro`, `form.ts` (exporting `fields`), plus a `config.ts` that extends `BaseConfig`. Templates don't share components yet. Copy what you need. `tsconfig.json` maps `@template` to `bold-type` for type-checking only.
+Create `src/templates/<name>/` with the same entry points: `Home.astro`, `ThankYou.astro`, `form.ts` (exporting `fields`), plus a `config.ts` that extends `BaseConfig`. Templates don't share components yet. Copy what you need. `tsconfig.json` maps `@template` to `adult` for type-checking only.
 
 ## Layout system
 
@@ -98,7 +109,7 @@ Below 768px, every child of `.grid-12` spans the full width.
 Type uses one fluid scale, and sizes depend only on viewport width:
 
 - `--text-sm`, `--text-base`, `--text-md`, `--text-lg` for body text.
-- `--display-sm` through `--display-xl` for headings. Each template's `theme.css` defines the `.display-*` classes and may retune the sizes (pixel-blocks uses a smaller top end).
+- `--display-sm` through `--display-xl` for headings. Each template's `theme.css` defines the `.display-*` classes and may retune the sizes (children uses a smaller top end).
 
 Use these tokens rather than px or `vh` font sizes.
 
@@ -106,8 +117,8 @@ Use these tokens rather than px or `vh` font sizes.
 
 Each template's `form.ts` lists its fields: the Yes/No questions from the site JSON plus that template's contact fields. The form renders from that list, and `/api/submit` validates against it.
 
-- bold-type: questions, then `full_name`, `city`, `state`, `email`, `phone`.
-- pixel-blocks: `your_name`, `child_name` (optional), questions, `city`, `zip`, `email`, `phone`.
+- adult: questions, then `full_name`, `city`, `state` (or `zip`), the optional `contact_method` select (Phone or Email), `email`, `phone`.
+- children: `your_name`, `child_name` (optional), questions, `city`, `zip`, `email`, `phone`.
 - Both send `source` and `board_name`.
 
 How the form behaves:
@@ -115,13 +126,13 @@ How the form behaves:
 - `source` comes from the URL: `fbclid` gives "Facebook", `gclid` gives "Google Ads", otherwise the value of `utm_platform`.
 - With JS on, the form posts via `fetch`, shows "Please wait...", then goes to `/questionnaire-submitted` (or shows an inline error).
 - Without JS, it does a normal POST and the endpoint answers with a 303 redirect.
-- `/api/submit` checks the required fields, the email format and the Yes/No values, then calls `sendToMonday()`. That function is a **stub**: while `MONDAY_API_TOKEN` is unset or `monday.boardId` starts with `TODO`, it logs the answers (never fields marked `contact`) and accepts the lead. Once both are set, it throws until the real API call is written.
+- `/api/submit` checks the required fields, the email format, the Yes/No values and select options, then calls `sendToMonday()`. That function is a **stub**: while `MONDAY_API_TOKEN` is unset or `monday.boardId` starts with `TODO`, it logs the answers (never fields marked `contact`) and accepts the lead. Once both are set, it throws until the real API call is written.
 - The token is read with `astro:env/server` (`getSecret`), so it is never bundled into client code. Locally, copy `.dev.vars.example` to `.dev.vars`.
 
 ## What changed from the Webflow exports
 
 - jQuery, webflow.js, Finsweet query-param and Google Optimize are gone. Interactions are CSS plus a few lines of JS.
 - Spacing is rebuilt on the shared grid and tokens instead of copying Webflow's pixel fixes.
-- bold-type: contact fields sit in even pairs, and the thank-you page is `noindex` without the other site's meta.
-- pixel-blocks: the theme's leftover menu links (Home 1–3, Blog, Vacancy…) and the `/contact` page are dropped. "Contact us" scrolls to the footer contact details. The duplicate hidden Source/BoardName fields are gone. The submit button uses the site's ink colour instead of Webflow's default blue. The pixel-square decorations are drawn in `currentColor`, so they follow the palette. The share image (3.8MB PNG) is served as a resized JPEG.
+- adult: contact fields sit in even pairs, and the thank-you page is `noindex` without the other site's meta.
+- children: the theme's leftover menu links (Home 1–3, Blog, Vacancy…) and the `/contact` page are dropped. "Contact us" scrolls to the footer contact details. The duplicate hidden Source/BoardName fields are gone. The submit button uses the site's ink colour instead of Webflow's default blue. The pixel-square decorations are drawn in `currentColor`, so they follow the palette. The share image (3.8MB PNG) is served as a resized JPEG.
 - `_source/` holds the fetched original HTML, CSS and assets for reference. It is git-ignored.

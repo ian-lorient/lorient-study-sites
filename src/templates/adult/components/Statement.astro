@@ -1,0 +1,42 @@
+---
+import type { StatementSection } from '../config';
+import Highlight from './Highlight.astro';
+
+interface Props {
+  section: StatementSection;
+  continues: boolean;
+}
+
+const { section, continues } = Astro.props;
+---
+
+<section class:list={['section section-pad band-mid statement', { 'band-continues': continues }]}>
+  <div class="container grid-12">
+    <h2 class="display-md text-cream title"><Highlight text={section.heading} /></h2>
+    <p class="text">{section.text}</p>
+  </div>
+</section>
+
+<style>
+  .title {
+    grid-column: 1 / -1;
+    margin-bottom: calc(var(--stack) - var(--grid-gap));
+  }
+
+  /* The accent would sit too close to the mid band, so darken it. */
+  .title :global(.hl) {
+    color: color-mix(in srgb, var(--c-accent, var(--c-dark)), black 40%);
+  }
+
+  .text {
+    grid-column: 2 / span 10;
+    color: var(--c-ink);
+    font-size: var(--text-md);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 991px) {
+    .text { grid-column: 1 / -1; }
+  }
+</style>

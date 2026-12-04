@@ -1,0 +1,110 @@
+---
+import { Picture } from 'astro:assets';
+import { siteImage } from '../../../lib/site';
+import type { StorySection } from '../config';
+import Highlight from './Highlight.astro';
+import CircleButton from './CircleButton.astro';
+
+interface Props {
+  section: StorySection;
+  continues: boolean;
+}
+
+const { section, continues } = Astro.props;
+const photo = await siteImage(section.image);
+---
+
+<section class:list={['section section-pad band-dark story', { 'band-continues': continues, flip: section.photo === 'right' }]}>
+  <div class="container">
+    <h2 class="display-md text-cream title"><Highlight text={section.heading} /></h2>
+    <div class="grid-12 layout">
+      <div class="photo">
+        <Picture
+          src={photo}
+          alt={section.imageAlt}
+          formats={['avif', 'webp']}
+          widths={[400, 800, 1200]}
+          sizes="(max-width: 767px) 90vw, 33vw"
+        />
+      </div>
+      <div class:list={['copy', { 'drop-cap': section.dropCap }]}>
+        {section.paragraphs.map((text) => <p>{text}</p>)}
+        {section.cta && <p>{section.cta}</p>}
+        <CircleButton />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .title {
+    margin-bottom: var(--stack);
+  }
+
+  .layout {
+    align-items: center;
+  }
+
+  .photo {
+    grid-column: 2 / span 4;
+  }
+
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .copy {
+    grid-column: 7 / span 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .flip .photo {
+    grid-column: 8 / span 4;
+    order: 2;
+  }
+
+  .flip .copy {
+    grid-column: 2 / span 5;
+  }
+
+  .copy p {
+    color: var(--c-cream);
+    font-size: var(--text-md);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .drop-cap p:first-child::first-letter {
+    float: left;
+    margin: 0.08em 0.12em 0 0;
+    color: var(--c-highlight);
+    font-family: var(--font-serif);
+    font-size: 3.6em;
+    font-weight: 400;
+    line-height: 0.8;
+  }
+
+  @media (max-width: 991px) {
+    .photo { grid-column: 1 / span 5; }
+    .copy { grid-column: 6 / -1; }
+    .flip .photo { grid-column: 8 / -1; }
+    .flip .copy { grid-column: 1 / span 6; }
+  }
+
+  @media (max-width: 767px) {
+    .flip .photo { order: 0; }
+    .photo :global(img) {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: 50% 20%;
+    }
+    .copy {
+      gap: var(--space-3);
+    }
+  }
+</style>

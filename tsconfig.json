@@ -7,7 +7,7 @@
     // Type-checking only. The real target is chosen per site in astro.config.mjs;
     // every template exports the same entry points (Home, ThankYou, form).
     "paths": {
-      "@template/*": ["./src/templates/bold-type/*"]
+      "@template/*": ["./src/templates/adult/*"]
     }
   }
 }

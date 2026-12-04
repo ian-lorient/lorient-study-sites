@@ -1,0 +1,61 @@
+---
+/* Round arrow button to the questionnaire. Pops in (scale + rotate) the first time it scrolls into view. */
+import arrow from '../icons/arrow-white.svg';
+---
+
+<a href="#questionnaire" class="circle-btn" data-reveal aria-label="Go to the questionnaire">
+  <img src={arrow.src} alt="" width="38" height="18" />
+</a>
+
+<script>
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        }
+      }),
+    { threshold: 0.2 },
+  );
+  document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+</script>
+
+<style>
+  .circle-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: clamp(80px, 8vw, 120px);
+    aspect-ratio: 1;
+    margin-top: var(--space-2);
+    border-radius: 50%;
+    background: var(--c-highlight);
+    transform: scale(0.4) rotate(-45deg);
+    transition: background-color 0.2s, transform 500ms var(--ease-swing);
+  }
+
+  .circle-btn.is-revealed {
+    transform: none;
+  }
+
+  .circle-btn:hover,
+  .circle-btn:focus-visible {
+    background: color-mix(in srgb, var(--c-highlight), black 20%);
+  }
+
+  .circle-btn img {
+    height: 18px;
+    width: auto;
+    transition: transform 500ms var(--ease-swing);
+  }
+
+  .circle-btn:hover img,
+  .circle-btn:focus-visible img {
+    transform: rotate(-30deg) scale(1.2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .circle-btn { transform: none; }
+  }
+</style>
