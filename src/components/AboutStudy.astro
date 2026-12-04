@@ -9,7 +9,7 @@ const photo = await siteImage(aboutStudy.image);
 
 <section class="section section-pad about">
   <div class="container">
-    <h2 class="h-lg text-cream title">{aboutStudy.heading}</h2>
+    <h2 class="display-md text-cream title">{aboutStudy.heading}</h2>
     <div class="grid-12 layout">
       <div class="photo">
         <Picture
@@ -80,8 +80,9 @@ const photo = await siteImage(aboutStudy.image);
 
   .copy p {
     color: var(--c-cream);
-    font-size: 22px;
+    font-size: var(--text-md);
     font-weight: 500;
+    line-height: 1.45;
   }
 
   .circle-btn {
@@ -92,7 +93,7 @@ const photo = await siteImage(aboutStudy.image);
     aspect-ratio: 1;
     margin-top: var(--space-2);
     border-radius: 50%;
-    background: var(--c-circle-button);
+    background: var(--c-highlight);
     transform: scale(0.4) rotate(-45deg);
     transition: background-color 0.2s, transform 500ms var(--ease-swing);
   }
@@ -103,7 +104,7 @@ const photo = await siteImage(aboutStudy.image);
 
   .circle-btn:hover,
   .circle-btn:focus-visible {
-    background: var(--c-touch-hover);
+    background: color-mix(in srgb, var(--c-highlight), black 20%);
   }
 
   .circle-btn img {
@@ -130,16 +131,6 @@ const photo = await siteImage(aboutStudy.image);
     }
     .copy {
       gap: var(--space-3);
-    }
-  }
-
-  @media (max-width: 479px) {
-    .title {
-      font-size: 32px;
-    }
-    .copy p {
-      font-size: 19px;
-      line-height: 1.4;
     }
   }
 

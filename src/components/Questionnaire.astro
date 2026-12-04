@@ -8,7 +8,7 @@ const { questionnaire: q } = site;
 <section class="section section-pad questionnaire">
   <div class="container grid-12">
     <div class="heading-wrap">
-      <h2 class="h-xl heading">
+      <h2 class="display-xl heading">
         {q.headingLines.map((line, i) => (i === 0 ? line : [<br />, line]))}
       </h2>
       <img src={scribble.src} alt="" class="scribble" width={scribble.width} height={scribble.height} />
@@ -114,7 +114,7 @@ const { questionnaire: q } = site;
 
 <style>
   .questionnaire {
-    background: var(--c-section-light);
+    background: var(--c-light);
     /* Continues the eligibility band, so no extra gap above. */
     padding-top: 0;
   }
@@ -127,7 +127,6 @@ const { questionnaire: q } = site;
 
   .heading {
     color: var(--c-dark);
-    font-size: 7.2em;
   }
 
   .scribble {
@@ -184,7 +183,7 @@ const { questionnaire: q } = site;
 
   .note {
     margin-top: var(--space-1);
-    font-size: 16px;
+    font-size: var(--text-sm);
     font-weight: 300;
     font-style: italic;
     line-height: 1.5;
@@ -199,11 +198,11 @@ const { questionnaire: q } = site;
     border-radius: 0;
     background: #fff;
     color: #333;
-    font-size: 16px;
+    font-size: var(--text-sm);
   }
 
   input:not([type='radio']):focus {
-    border-color: var(--c-submit);
+    border-color: var(--c-dark);
     outline: 0;
   }
 
@@ -214,11 +213,16 @@ const { questionnaire: q } = site;
     padding: 12px var(--space-3);
     border: 0;
     border-radius: 0;
-    background: var(--c-submit);
+    background: var(--c-dark);
     color: #fff;
-    font-size: 18px;
+    font-size: var(--text-base);
     font-weight: 500;
     cursor: pointer;
+  }
+
+  .submit:hover,
+  .submit:focus-visible {
+    background: color-mix(in srgb, var(--c-dark), var(--c-light) 25%);
   }
 
   .submit:disabled {
@@ -240,21 +244,12 @@ const { questionnaire: q } = site;
   }
 
   @media (max-width: 767px) {
-    .heading {
-      font-size: 6.3em;
-    }
     .form-card {
       padding: var(--space-4) var(--space-3);
     }
     .fields {
       grid-template-columns: 1fr;
       gap: var(--space-3);
-    }
-  }
-
-  @media (max-width: 479px) {
-    .heading {
-      font-size: 3.2em;
     }
   }
 </style>

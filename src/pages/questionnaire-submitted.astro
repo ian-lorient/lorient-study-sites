@@ -22,7 +22,7 @@ const photo = await siteImage(thankYou.image);
         />
       </div>
       <div class="content">
-        <h1 class="h-regular text-cream">{thankYou.title}</h1>
+        <h1 class="display-sm text-cream">{thankYou.title}</h1>
         <p>{thankYou.message}</p>
         <p>
           If you have any further questions, please don't hesitate to call
@@ -66,8 +66,9 @@ const photo = await siteImage(thankYou.image);
 
   p {
     color: rgb(255 255 255 / 0.7);
-    font-size: 22px;
+    font-size: var(--text-md);
     font-weight: 400;
+    line-height: 1.5;
   }
 
   a {
@@ -83,13 +84,6 @@ const photo = await siteImage(thankYou.image);
     }
     .content {
       margin-top: var(--space-2);
-    }
-  }
-
-  @media (max-width: 479px) {
-    p {
-      font-size: 20px;
-      line-height: 1.4;
     }
   }
 </style>

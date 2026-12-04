@@ -14,8 +14,16 @@ export interface SiteConfig {
   lang: string;
   meta: { title: string; description: string };
   tracking: { gtmId?: string; facebookDomainVerification?: string[] };
-  /** Each key becomes a CSS custom property: `buttonHover` -> `--c-button-hover`. */
-  colors: Record<string, string>;
+  /** Each key becomes a CSS custom property: `footerAccent` -> `--c-footer-accent`. */
+  colors: {
+    dark: string; // hero, about, thank-you, submit button
+    light: string; // eligibility + form band, hero highlight + button, loader
+    cream: string; // text on dark, about-org band
+    ink: string; // body text
+    highlight: string; // circle button
+    footer: string;
+    footerAccent: string;
+  };
   org: {
     name: string;
     logo: string;

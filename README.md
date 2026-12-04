@@ -24,7 +24,7 @@ The pages are prerendered to static HTML in `dist/<slug>/client/`. Only `/api/su
 
 ### Config notes
 
-- `colors.*`: each key becomes a CSS variable (`buttonHover` becomes `--c-button-hover`).
+- `colors`: seven keys. `dark` (navy), `light` (light blue), `cream`, `ink`, `highlight` (the circle button), `footer` and `footerAccent`. Each one becomes a CSS variable, for example `footerAccent` becomes `--c-footer-accent`. Hover shades are derived in CSS with `color-mix()`.
 - `questionnaire.questions[]`: Yes/No questions. `name` is the form field name sent to the API, written in snake_case. `{location}` in a label is replaced with `study.location`.
 - `aboutOrg.paragraphsHtml`: trusted HTML, so `<strong>` works. Never put user input here.
 - `tracking.gtmId` and `tracking.facebookDomainVerification`: leave them out to disable.
@@ -54,6 +54,13 @@ Every section uses the same `.container` and `.grid-12`. Spacing comes from toke
 - `--grid-gap`: the column and row gap.
 
 Below 768px, every child of `.grid-12` spans the full width.
+
+Type uses one fluid scale, and sizes depend only on viewport width:
+
+- `--text-sm`, `--text-base`, `--text-md`, `--text-lg` for body text.
+- `--display-sm` through `--display-xl` for headings, applied with the `.display-*` classes.
+
+Headings need no breakpoint overrides. Use these tokens rather than px or `vh` font sizes.
 
 ## Form
 

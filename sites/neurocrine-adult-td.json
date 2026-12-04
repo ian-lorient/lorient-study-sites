@@ -11,19 +11,12 @@
   },
   "colors": {
     "dark": "#112d4a",
+    "light": "#69a1dd",
     "cream": "#fbf4e6",
     "ink": "#202020",
-    "accent": "#298cee",
-    "button": "#1461ae",
-    "buttonHover": "#7fa9cf",
-    "touchHover": "#708840",
-    "circleButton": "#ac5922",
-    "sectionLight": "#69a1dd",
-    "sectionOrg": "#5397e0",
+    "highlight": "#ac5922",
     "footer": "#181818",
-    "footerAccent": "#91722b",
-    "submit": "#3898ec",
-    "loaderMask": "#7fa9cf"
+    "footerAccent": "#91722b"
   },
   "org": {
     "name": "Baber Research Group",
