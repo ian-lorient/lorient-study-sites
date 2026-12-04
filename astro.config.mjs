@@ -1,24 +1,34 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
 import node from '@astrojs/node';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 // Which site to build. `SITE=neurocrine-adult-td npm run build`
 const site = process.env.SITE;
 if (!site) {
   throw new Error('Set SITE=<slug> (a file in sites/<slug>.json). Example: SITE=neurocrine-adult-td npm run dev');
 }
-if (!existsSync(new URL(`./sites/${site}.json`, import.meta.url))) {
+const configUrl = new URL(`./sites/${site}.json`, import.meta.url);
+if (!existsSync(configUrl)) {
   throw new Error(`No site config found at sites/${site}.json`);
 }
 
+// Which template that site uses: src/templates/<template>/.
+const { template, url } = JSON.parse(readFileSync(configUrl, 'utf8'));
+const templateUrl = new URL(`./src/templates/${template}/`, import.meta.url);
+if (!template || !existsSync(templateUrl)) {
+  throw new Error(`sites/${site}.json: "template" must name a folder in src/templates/ (got ${JSON.stringify(template)})`);
+}
+
 export default defineConfig({
+  // Production URL from the site JSON. Makes og:image absolute (Facebook needs that).
+  site: url || undefined,
   // Pages are prerendered to static HTML. Only /api/submit opts out
   // (prerender = false) so the Monday.com token can stay on the server.
   output: 'static',
   adapter: node({ mode: 'standalone' }),
   outDir: `./dist/${site}`,
-  // Astro 7 defaults to 'jsx' whitespace rules; keep normal HTML whitespace.
   compressHTML: true,
   build: { inlineStylesheets: 'auto' },
   env: {
@@ -31,6 +41,10 @@ export default defineConfig({
     define: {
       // Lets src/lib/site.ts pick the right sites/<slug>.json at build time.
       'import.meta.env.SITE_SLUG': JSON.stringify(site),
+    },
+    resolve: {
+      // src/pages/* and /api/submit import from "@template/...".
+      alias: { '@template': fileURLToPath(templateUrl).replace(/[\\/]$/, '') },
     },
   },
 });

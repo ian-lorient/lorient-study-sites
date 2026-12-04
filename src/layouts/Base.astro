@@ -1,18 +1,27 @@
 ---
+/*
+  Shared document shell for every template: <head>, tracking, colour variables.
+  Templates wrap this in their own Layout.astro to add navbar, footer and theme.
+*/
+import { getImage } from 'astro:assets';
 import '../styles/global.css';
-import { site } from '../lib/site';
+import { baseSite as site, siteImage } from '../lib/site';
 import favicon from '../assets/icons/favicon.png';
 import webclip from '../assets/icons/webclip.svg';
-import Navbar from '../components/Navbar.astro';
-import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
   description: string;
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
-const { gtmId, facebookDomainVerification = [] } = site.tracking;
+const { title, description, noindex = false } = Astro.props;
+const { gtmId, facebookDomainVerification = [], klaviyoCompanyId } = site.tracking;
+
+const ogImage = site.meta.ogImage
+  ? await getImage({ src: await siteImage(site.meta.ogImage), width: 1200, format: 'jpg' })
+  : null;
+const ogImageUrl = ogImage && Astro.site ? new URL(ogImage.src, Astro.site).href : ogImage?.src;
 
 // colors.footerAccent -> --c-footer-accent
 const cssVars = Object.entries(site.colors)
@@ -27,9 +36,11 @@ const cssVars = Object.entries(site.colors)
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -52,6 +63,15 @@ const cssVars = Object.entries(site.colors)
         </script>
       )
     }
+    {
+      klaviyoCompanyId && (
+        <script
+          is:inline
+          async
+          src={`https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=${encodeURIComponent(klaviyoCompanyId)}`}
+        />
+      )
+    }
     <slot name="head" />
   </head>
   <body>
@@ -68,11 +88,6 @@ const cssVars = Object.entries(site.colors)
         </noscript>
       )
     }
-    <slot name="before-nav" />
-    <Navbar />
-    <main>
-      <slot />
-    </main>
-    <Footer />
+    <slot />
   </body>
 </html>

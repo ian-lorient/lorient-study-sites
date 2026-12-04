@@ -1,5 +1,6 @@
 {
   "slug": "neurocrine-adult-td",
+  "template": "bold-type",
   "lang": "en",
   "meta": {
     "title": "Get Help with Tardive Dyskinesia (TD) Today",
@@ -74,8 +75,7 @@
     ],
     "submitLabel": "Submit",
     "submittingLabel": "Please wait...",
-    "errorMessage": "Oops! Something went wrong while submitting the form.",
-    "boardName": "BRG"
+    "errorMessage": "Oops! Something went wrong while submitting the form."
   },
   "aboutOrg": {
     "heading": "About Baber Research Group",
@@ -91,6 +91,7 @@
     "message": "Thank you for filling out our study form. Someone from our staff will be contacting you shortly."
   },
   "monday": {
-    "boardId": "TODO_MONDAY_BOARD_ID"
+    "boardId": "TODO_MONDAY_BOARD_ID",
+    "boardName": "BRG"
   }
 }

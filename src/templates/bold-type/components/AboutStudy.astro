@@ -1,7 +1,8 @@
 ---
 import { Picture } from 'astro:assets';
-import { site, siteImage } from '../lib/site';
-import arrow from '../assets/icons/arrow-white.svg';
+import { siteImage } from '../../../lib/site';
+import { site } from '../config';
+import arrow from '../icons/arrow-white.svg';
 
 const { aboutStudy } = site;
 const photo = await siteImage(aboutStudy.image);

@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { getSecret } from 'astro:env/server';
-import { site, contactFields } from '../../lib/site';
+import { baseSite as site } from '../../lib/site';
+// The same field list the template's form renders.
+import { fields } from '@template/form';
 
 // Rendered on demand (the rest of the site is static), so the token never
 // reaches the browser.
@@ -9,8 +11,8 @@ export const prerender = false;
 const THANK_YOU = '/questionnaire-submitted';
 
 export interface Submission {
-  answers: Record<string, string>; // question name -> "Yes" | "No" | ""
-  contact: Record<string, string>; // full_name, city, state, email, phone
+  answers: Record<string, string>; // non-personal fields, e.g. question name -> "Yes" | "No" | ""
+  contact: Record<string, string>; // personal fields (FormField.contact)
   source: string;
   boardName: string;
 }
@@ -28,17 +30,23 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   }
 
   const text = (key: string) => String(form.get(key) ?? '').trim().slice(0, 256);
+  const values = Object.fromEntries(fields.map((f) => [f.name, text(f.name)]));
+
+  const missing = fields.filter((f) => f.required && !values[f.name]).map((f) => f.name);
+  if (missing.length) return fail(422, `Missing: ${missing.join(', ')}`);
+
+  for (const f of fields) {
+    const v = values[f.name];
+    if (f.type === 'email' && v && !/^\S+@\S+\.\S+$/.test(v)) return fail(422, `Invalid ${f.name}`);
+    if (f.type === 'yes-no' && v && v !== 'Yes' && v !== 'No') return fail(422, `Invalid ${f.name}`);
+  }
 
   const submission: Submission = {
-    answers: Object.fromEntries(site.questionnaire.questions.map((q) => [q.name, text(q.name)])),
-    contact: Object.fromEntries(contactFields.map((f) => [f.name, text(f.name)])),
+    answers: Object.fromEntries(fields.filter((f) => !f.contact).map((f) => [f.name, values[f.name]])),
+    contact: Object.fromEntries(fields.filter((f) => f.contact).map((f) => [f.name, values[f.name]])),
     source: text('source'),
-    boardName: text('board_name') || site.questionnaire.boardName,
+    boardName: text('board_name') || site.monday.boardName,
   };
-
-  const missing = contactFields.filter((f) => !submission.contact[f.name]).map((f) => f.name);
-  if (missing.length) return fail(422, `Missing: ${missing.join(', ')}`);
-  if (!/^\S+@\S+\.\S+$/.test(submission.contact.email)) return fail(422, 'Invalid email');
 
   try {
     await sendToMonday(submission);
@@ -56,7 +64,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
  * Sketch:
  *   POST https://api.monday.com/v2
  *   Authorization: <MONDAY_API_TOKEN>
- *   mutation create_item(board_id: site.monday.boardId, item_name: contact.full_name,
+ *   mutation create_item(board_id: site.monday.boardId, item_name: <name field>,
  *                        column_values: JSON.stringify({ ...mapped columns }))
  *
  * The column ID mapping per board should live in sites/<slug>.json under `monday`.

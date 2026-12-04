@@ -1,0 +1,99 @@
+{
+  "slug": "janssen-adolescent-mdd",
+  "template": "pixel-blocks",
+  "lang": "en",
+  "meta": {
+    "title": "Study for Depression in Children 12-17 | Compensation for Time & Uber may be Provided",
+    "description": "If your child is struggling with depression, then our study may be a good option. Meet with a child psychiatrist for free. Compensation may be available.",
+    "ogImage": "og.png"
+  },
+  "tracking": {
+    "gtmId": "GTM-5VD4TT8",
+    "facebookDomainVerification": ["7n38iz15b7cm3vd7xpatov7ebk5nak"],
+    "klaviyoCompanyId": "VrKnWX"
+  },
+  "colors": {
+    "ink": "#1b222b",
+    "warm": "#ffedd7",
+    "cool": "#bde5fe",
+    "surface": "#efefef",
+    "paper": "#ffffff"
+  },
+  "org": {
+    "name": "Baber Research Group",
+    "logo": "logo.png",
+    "logoAlt": "Baber Research Group",
+    "address": ["1460 Bond Street", "Suite 130", "Naperville, Illinois 60563"],
+    "phone": "630-272-4844",
+    "email": "Freeda@BaberResearchGroup.com"
+  },
+  "study": {
+    "location": "Naperville, IL"
+  },
+  "nav": {
+    "ctaLabel": "Contact us",
+    "ctaHref": "#contact"
+  },
+  "hero": {
+    "heading": "Is Your Adolescent Struggling with Depression?",
+    "paragraphs": [
+      "At Baber Research Group, we understand that coping with depression may be frustrating & difficult to manage for your child.",
+      "We are currently conducting a research study for adolescents diagnosed with depression."
+    ],
+    "ctaLabel": "Get Started",
+    "image": "hero.jpg",
+    "imageAlt": "Sad girl dressed in pink resting her head on her hands"
+  },
+  "lookingFor": {
+    "heading": "We are looking for adolescents:",
+    "items": [
+      "Diagnosed with Depression",
+      "Ages 12-17",
+      "Who have taken 1-2 antidepressants that have not worked well",
+      "Willing to travel to {location}"
+    ],
+    "note": "* Travel Expenses may be reimbursed",
+    "image": "looking-for.jpg",
+    "imageAlt": "Short haired boy wearing a backpack walking away scratching his head"
+  },
+  "benefits": {
+    "heading": "If your child is eligible for this Study, you may receive:",
+    "items": [
+      "Compensation for time & travel",
+      "Dedicated study related exams by our psychiatrist at no cost to you and your insurance"
+    ],
+    "image": "benefits.jpg",
+    "imageAlt": "Smiling blond girl with glasses and braces, wearing all blue with a jean jacket"
+  },
+  "questionnaire": {
+    "intro": "Depression is difficult to diagnose, and at times difficult to understand. The purpose of our research is to find out how to improve the effect of antidepressants on adolescents. Your child's safety and well-being is our top priority.",
+    "prompt": "To see if you qualify, please fill out the questionnaire. Someone from our staff will contact you as soon as possible.",
+    "questions": [
+      { "name": "willing_to_travel", "label": "Are you willing to travel to {location}?", "note": "* Travel expenses may be reimbursed." },
+      { "name": "prior_treatment", "label": "Has your child had any psychotherapy, and been prescribed antidepressants that haven’t worked?" }
+    ],
+    "submitLabel": "Submit",
+    "submittingLabel": "Please wait...",
+    "errorMessage": "Oops! Something went wrong while submitting the form."
+  },
+  "aboutOrg": {
+    "heading": "About Baber Research Group",
+    "paragraphs": [
+      "Baber Research Group is a distinguished leader in Clinical Research, advancing medicine and science. Our passion is improving the quality of life, finding cures, and preventing diseases.",
+      "Each Investigator, Clinical Research Coordinator, and staff member are trained and managed with a set of stringent protocols outlined in our Standard Operating Procedures of Baber Research Group.",
+      "Our dedicated team of highly trained professionals has countless years of experience in medical research. We are focused on conducting sound research and ensuring the safety and care for each research participant."
+    ]
+  },
+  "thankYou": {
+    "title": "Questionnaire Submitted",
+    "heading": "Thank you",
+    "message": "Thank you for filling out our children and teen depression study form. Someone from our staff will be contacting you shortly.",
+    "ctaLabel": "Back to Home",
+    "image": "thank-you.jpg",
+    "imageAlt": ""
+  },
+  "monday": {
+    "boardId": "TODO_MONDAY_BOARD_ID",
+    "boardName": "BRG"
+  }
+}

@@ -3,6 +3,11 @@
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist", "_source"],
   "compilerOptions": {
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    // Type-checking only. The real target is chosen per site in astro.config.mjs;
+    // every template exports the same entry points (Home, ThankYou, form).
+    "paths": {
+      "@template/*": ["./src/templates/bold-type/*"]
+    }
   }
 }

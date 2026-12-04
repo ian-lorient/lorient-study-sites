@@ -1,7 +1,8 @@
 ---
 import { getImage } from 'astro:assets';
-import { site, siteImage } from '../lib/site';
-import arrow from '../assets/icons/arrow-black.svg';
+import { siteImage } from '../../../lib/site';
+import { site } from '../config';
+import arrow from '../icons/arrow-black.svg';
 
 const { hero } = site;
 const bg = await siteImage(hero.backgroundImage);

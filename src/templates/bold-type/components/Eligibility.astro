@@ -1,7 +1,8 @@
 ---
 import { Picture } from 'astro:assets';
-import { site, siteImage } from '../lib/site';
-import check from '../assets/icons/checkmark.svg';
+import { siteImage } from '../../../lib/site';
+import { site } from '../config';
+import check from '../icons/checkmark.svg';
 
 const { eligibility } = site;
 const photo = await siteImage(eligibility.image);

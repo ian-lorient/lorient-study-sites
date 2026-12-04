@@ -1,44 +1,13 @@
 /*
-  Shared foundation for every study site.
+  Shared foundation for every template: reset, tokens, container and 12-col grid.
   Colours come from sites/<slug>.json and are set on :root by Base.astro as --c-*.
-  Component styles live in each component (scoped). Breakpoints: 991 / 767 / 479px.
+  Fonts and heading classes live in src/templates/<name>/theme.css; component
+  styles are scoped in each component. Templates may retune the --display-* sizes. Breakpoints: 991 / 767 / 479px.
 */
 
-@font-face {
-  font-family: 'General Sans';
-  src: url('../assets/fonts/GeneralSans-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'General Sans';
-  src: url('../assets/fonts/GeneralSans-Medium.ttf') format('truetype');
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'General Sans';
-  src: url('../assets/fonts/GeneralSans-Semibold.ttf') format('truetype');
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'General Sans';
-  src: url('../assets/fonts/GeneralSans-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-display: swap;
-}
-/* Only downloaded if something uses var(--font-serif). */
-@font-face {
-  font-family: 'New York';
-  src: url('../assets/fonts/NewYork.otf') format('opentype');
-  font-weight: 400;
-  font-display: swap;
-}
-
 :root {
-  --font-sans: 'General Sans', system-ui, sans-serif;
-  --font-serif: 'New York', Georgia, serif;
+  /* Templates set their own font in theme.css. */
+  --font-sans: system-ui, sans-serif;
   /* Spacing scale (8px base). Use these instead of ad-hoc values. */
   --space-1: 8px;
   --space-2: 16px;
@@ -92,7 +61,7 @@ body {
   background: #fff;
   font-family: var(--font-sans);
   font-size: var(--text-base);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.55;
 }
 
@@ -123,7 +92,8 @@ strong {
 }
 
 button,
-input {
+input,
+textarea {
   font: inherit;
 }
 
@@ -169,46 +139,6 @@ input {
   .grid-12 > * {
     grid-column: 1 / -1 !important;
   }
-}
-
-/* ---------- Display type ---------- */
-
-/* One class per --display-* token. Sizes are fluid, so no breakpoints. */
-.display-xl,
-.display-lg,
-.display-md {
-  position: relative;
-  z-index: 2;
-  font-weight: 500;
-  text-transform: uppercase;
-}
-
-.display-xl {
-  font-size: var(--display-xl);
-  line-height: 0.85;
-  letter-spacing: -0.025em;
-}
-
-.display-lg {
-  font-size: var(--display-lg);
-  line-height: 0.9;
-  letter-spacing: -0.025em;
-}
-
-.display-md {
-  font-size: var(--display-md);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-}
-
-.display-sm {
-  font-size: var(--display-sm);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.text-cream {
-  color: var(--c-cream);
 }
 
 @media (prefers-reduced-motion: reduce) {

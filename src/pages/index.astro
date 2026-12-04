@@ -1,19 +1,7 @@
 ---
-import Base from '../layouts/Base.astro';
-import Loader from '../components/Loader.astro';
-import Hero from '../components/Hero.astro';
-import AboutStudy from '../components/AboutStudy.astro';
-import Eligibility from '../components/Eligibility.astro';
-import Questionnaire from '../components/Questionnaire.astro';
-import AboutOrg from '../components/AboutOrg.astro';
-import { site } from '../lib/site';
+// "@template" points at src/templates/<site.template>/ (set in astro.config.mjs),
+// so only the chosen template's components and CSS end up in the build.
+import Home from '@template/Home.astro';
 ---
 
-<Base title={site.meta.title} description={site.meta.description}>
-  {site.loader && <Loader slot="before-nav" />}
-  <Hero />
-  <AboutStudy />
-  <Eligibility />
-  <Questionnaire />
-  <AboutOrg />
-</Base>
+<Home />

@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import { siteImage } from '../../../lib/site';
+import { site } from '../config';
+import Arrow from './Arrow.astro';
+
+const logo = await siteImage(site.org.logo);
+---
+
+<header class="nav">
+  <div class="container">
+    <a href="/" class="brand" aria-label={`${site.org.name} home`}>
+      <Image src={logo} alt={site.org.logoAlt} height={80} loading="eager" class="logo" />
+    </a>
+    <a href={site.nav.ctaHref} class="pill pill-light">{site.nav.ctaLabel}<Arrow /></a>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: relative;
+    z-index: 10;
+    background: var(--c-paper);
+  }
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 80px;
+    padding-block: var(--space-2);
+  }
+
+  .logo {
+    width: auto;
+    height: 40px;
+  }
+
+  @media (max-width: 479px) {
+    .container {
+      min-height: 64px;
+    }
+    .logo {
+      height: 32px;
+    }
+    .pill {
+      padding: 12px var(--space-3);
+    }
+  }
+</style>

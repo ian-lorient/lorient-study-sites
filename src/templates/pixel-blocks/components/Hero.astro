@@ -1,0 +1,138 @@
+---
+/* Split hero: copy on the warm band, photo bleeding to the right edge. Used by Home and ThankYou. */
+import { Picture } from 'astro:assets';
+import { siteImage } from '../../../lib/site';
+import Blocks from './Blocks.astro';
+import Arrow from './Arrow.astro';
+
+interface Props {
+  heading: string;
+  image: string;
+  imageAlt: string;
+  cta: { label: string; href: string };
+}
+
+const { heading, image, imageAlt, cta } = Astro.props;
+const photo = await siteImage(image);
+---
+
+<section class="section hero">
+  <Blocks shape="row" class="deco-top" />
+  <Blocks shape="tall" class="deco-bottom" />
+  <div class="container grid-12">
+    <div class="content" data-reveal="left">
+      <h1 class="display-lg">{heading}</h1>
+      <div class="copy"><slot /></div>
+      <a href={cta.href} class="pill">{cta.label}<Arrow /></a>
+    </div>
+  </div>
+  <div class="photo" data-reveal="right">
+    <Picture
+      src={photo}
+      alt={imageAlt}
+      formats={['avif', 'webp']}
+      widths={[480, 800, 1200]}
+      sizes="(max-width: 767px) 100vw, 42vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <Blocks shape="scatter" class="deco-photo" />
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: clamp(560px, 50vw + 120px, 880px);
+    background: var(--c-warm);
+    color: var(--c-paper); /* pixel blocks */
+  }
+
+  .content {
+    grid-column: 1 / span 6;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding-block: var(--section-pad);
+    color: var(--c-ink);
+  }
+
+  .copy {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 30em;
+    font-size: var(--text-md);
+    line-height: 1.5;
+  }
+
+  .copy :global(a) {
+    font-weight: 700;
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 42%;
+    overflow: hidden;
+  }
+
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero :global(.deco-top) {
+    top: 0;
+    left: 0;
+  }
+
+  .hero :global(.deco-bottom) {
+    bottom: 0;
+    left: 0;
+  }
+
+  .hero :global(.deco-photo) {
+    top: 0;
+    left: 0;
+    color: var(--c-warm);
+  }
+
+  @media (max-width: 991px) {
+    .content {
+      grid-column: 1 / span 7;
+    }
+    .photo {
+      width: 36%;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      flex-direction: column;
+      align-items: stretch;
+      min-height: 0;
+    }
+    .content {
+      padding-block: var(--space-6);
+    }
+    .photo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+    }
+    .photo :global(img) {
+      object-position: 50% 30%;
+    }
+    .hero :global(.deco-bottom) {
+      display: none;
+    }
+    .hero :global(.deco-photo) {
+      width: 72px;
+      height: auto;
+    }
+  }
+</style>

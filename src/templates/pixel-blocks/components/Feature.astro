@@ -1,0 +1,180 @@
+---
+/*
+  Photo + heading + checklist. `photo` says which side the photo sits on.
+  `list="stacked"` is a single column of filled checks (who we're looking for);
+  `list="columns"` puts outlined checks side by side (what you may receive).
+*/
+import { Picture } from 'astro:assets';
+import { siteImage } from '../../../lib/site';
+import Blocks from './Blocks.astro';
+import checkFilled from '../icons/check-filled.svg';
+import checkOutline from '../icons/check-outline.svg';
+
+interface Props {
+  heading: string;
+  image: string;
+  imageAlt: string;
+  items: string[];
+  note?: string;
+  photo: 'left' | 'right';
+  list: 'stacked' | 'columns';
+}
+
+const { heading, image, imageAlt, items, note, photo, list } = Astro.props;
+const img = await siteImage(image);
+const check = list === 'stacked' ? checkFilled : checkOutline;
+---
+
+<section class:list={['section section-pad feature', `photo-${photo}`]}>
+  <div class="container grid-12">
+    <div class="photo" data-reveal={photo}>
+      <Picture
+        src={img}
+        alt={imageAlt}
+        formats={['avif', 'webp']}
+        widths={[400, 600, 900]}
+        sizes="(max-width: 767px) 100vw, 40vw"
+      />
+      <Blocks shape={photo === 'left' ? 'tall' : 'corner'} class="deco-a" />
+      <Blocks shape={photo === 'left' ? 'small' : 'wide'} class="deco-b" />
+    </div>
+    <div class="content" data-reveal={photo === 'left' ? 'right' : 'left'}>
+      <h2 class="display-md">{heading}</h2>
+      <ul class:list={['list', list]} role="list">
+        {
+          items.map((item) => (
+            <li>
+              <img src={check.src} alt="" width={list === 'stacked' ? 28 : 20} height={list === 'stacked' ? 28 : 20} />
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+      {note && <p class="note">{note}</p>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature {
+    color: var(--c-paper); /* pixel blocks */
+  }
+
+  .grid-12 {
+    align-items: center;
+  }
+
+  .photo {
+    position: relative;
+    aspect-ratio: 23 / 30;
+    overflow: hidden;
+  }
+
+  .photo-right .photo {
+    grid-column: 8 / span 5;
+    grid-row: 1;
+  }
+
+  .photo-left .photo {
+    grid-column: 1 / span 5;
+    grid-row: 1;
+  }
+
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .photo-right :global(.deco-a) {
+    top: 0;
+    right: 0;
+  }
+  .photo-right :global(.deco-b) {
+    bottom: 0;
+    left: 0;
+  }
+  .photo-left :global(.deco-a) {
+    bottom: 0;
+    left: 0;
+  }
+  .photo-left :global(.deco-b) {
+    top: 0;
+    right: 0;
+  }
+
+  .content {
+    display: grid;
+    gap: var(--space-4);
+    color: var(--c-ink);
+  }
+
+  .photo-right .content {
+    grid-column: 1 / span 6;
+  }
+
+  .photo-left .content {
+    grid-column: 7 / span 6;
+  }
+
+  h2 {
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid color-mix(in srgb, var(--c-ink), transparent 85%);
+  }
+
+  .list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .list li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .list img {
+    flex: none;
+  }
+
+  .stacked li {
+    align-items: center;
+    font-size: var(--text-md);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-4);
+  }
+
+  .columns img {
+    margin-top: 4px;
+  }
+
+  .note {
+    font-size: var(--text-sm);
+    font-style: italic;
+  }
+
+  @media (max-width: 767px) {
+    .photo {
+      aspect-ratio: 4 / 3;
+      grid-row: auto !important;
+    }
+    .photo-right .photo {
+      order: 2;
+    }
+    .photo :global(img) {
+      object-position: 50% 25%;
+    }
+    .columns {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

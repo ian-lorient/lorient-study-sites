@@ -1,0 +1,44 @@
+---
+/*
+  Decorative pixel-square clusters (from the Webflow design). Drawn in
+  currentColor, so set `color` on the element to match what sits behind it,
+  usually the page colour so they look like bites out of a photo.
+*/
+interface Props {
+  shape: 'row' | 'tall' | 'corner' | 'wide' | 'small' | 'scatter';
+  class?: string;
+}
+
+const shapes = {
+  row: { w: 110, h: 64, rects: [[23.67, 40, 24], [85.67, 40, 24], [0, 16, 24], [45.67, 0, 40]] },
+  tall: { w: 104, h: 144, rects: [[0, 88, 56], [16, 24, 40], [56, 64, 24], [56, 0, 24], [80, 88, 24]] },
+  scatter: { w: 110, h: 124, rects: [[0, 0, 55], [13.75, 82.5, 41.25], [55, 55, 27.5], [82.5, 82.5, 27.5]] },
+  corner: { w: 88, h: 112, rects: [[0, 24, 40], [40, 64, 24], [40, 0, 24], [64, 88, 24]] },
+  wide: { w: 160, h: 72, rects: [[24, 8, 40], [0, 48, 24], [64, 48, 24], [88, 24, 24], [112, 0, 24], [136, 24, 24]] },
+  small: { w: 88, h: 64, rects: [[24, 0, 40], [0, 40, 24], [64, 40, 24]] },
+} as const;
+
+const { shape, class: className } = Astro.props;
+const s = shapes[shape];
+---
+
+<svg
+  class:list={['blocks', className]}
+  width={s.w}
+  height={s.h}
+  viewBox={`0 0 ${s.w} ${s.h}`}
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+>
+  {s.rects.map(([x, y, size]) => <rect x={x} y={y} width={size} height={size} />)}
+</svg>
+
+<style>
+  .blocks {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    max-width: none;
+  }
+</style>

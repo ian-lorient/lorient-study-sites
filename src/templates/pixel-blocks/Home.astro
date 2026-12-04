@@ -1,0 +1,40 @@
+---
+import Layout from './Layout.astro';
+import Hero from './components/Hero.astro';
+import Feature from './components/Feature.astro';
+import Questionnaire from './components/Questionnaire.astro';
+import AboutOrg from './components/AboutOrg.astro';
+import { site, fillTemplate } from './config';
+
+const { hero, lookingFor, benefits } = site;
+---
+
+<Layout title={site.meta.title} description={site.meta.description}>
+  <Hero
+    heading={hero.heading}
+    image={hero.image}
+    imageAlt={hero.imageAlt}
+    cta={{ label: hero.ctaLabel, href: '#questionnaire' }}
+  >
+    {hero.paragraphs.map((p) => <p>{p}</p>)}
+  </Hero>
+  <Feature
+    heading={lookingFor.heading}
+    image={lookingFor.image}
+    imageAlt={lookingFor.imageAlt}
+    items={lookingFor.items.map(fillTemplate)}
+    note={lookingFor.note}
+    photo="right"
+    list="stacked"
+  />
+  <Feature
+    heading={benefits.heading}
+    image={benefits.image}
+    imageAlt={benefits.imageAlt}
+    items={benefits.items}
+    photo="left"
+    list="columns"
+  />
+  <Questionnaire />
+  <AboutOrg />
+</Layout>

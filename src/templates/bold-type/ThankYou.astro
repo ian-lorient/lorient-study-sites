@@ -1,0 +1,89 @@
+---
+import { Picture } from 'astro:assets';
+import Layout from './Layout.astro';
+import { siteImage, telHref } from '../../lib/site';
+import { site } from './config';
+
+const { thankYou } = site;
+const phone = thankYou.phone ?? site.org.phone;
+const photo = await siteImage(thankYou.image);
+---
+
+<Layout title={thankYou.title} description={site.meta.description} noindex>
+  <section class="section section-pad thank-you">
+    <div class="container grid-12">
+      <div class="photo">
+        <Picture
+          src={photo}
+          alt=""
+          formats={['avif', 'webp']}
+          widths={[500, 800, 1200]}
+          sizes="(max-width: 767px) 90vw, 50vw"
+        />
+      </div>
+      <div class="content">
+        <h1 class="display-sm text-cream">{thankYou.title}</h1>
+        <p>{thankYou.message}</p>
+        <p>
+          If you have any further questions, please don't hesitate to call
+          <a href={telHref(phone)}>{phone}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .thank-you {
+    padding-top: calc(var(--space-8) + var(--space-3));
+    background: var(--c-dark);
+  }
+
+  .grid-12 {
+    align-items: center;
+  }
+
+  .photo {
+    grid-column: 1 / span 6;
+    aspect-ratio: 4 / 5;
+    max-height: 680px;
+    overflow: hidden;
+    background: var(--c-dark);
+  }
+
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .content {
+    grid-column: 8 / span 5;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  p {
+    color: rgb(255 255 255 / 0.7);
+    font-size: var(--text-md);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  a {
+    color: var(--c-cream);
+  }
+
+  @media (max-width: 767px) {
+    .thank-you {
+      padding-top: var(--space-7);
+    }
+    .photo {
+      aspect-ratio: 4 / 3;
+    }
+    .content {
+      margin-top: var(--space-2);
+    }
+  }
+</style>

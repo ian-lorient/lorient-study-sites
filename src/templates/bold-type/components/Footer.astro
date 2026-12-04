@@ -1,12 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import { site, siteImage, telHref } from '../lib/site';
-import twitterWhite from '../assets/icons/twitter-white.svg';
-import twitterColor from '../assets/icons/twitter-color.svg';
-import facebookWhite from '../assets/icons/facebook-white.svg';
-import facebookColor from '../assets/icons/facebook-color.svg';
-import instagramWhite from '../assets/icons/instagram-white.svg';
-import instagramColor from '../assets/icons/instagram-color.svg';
+import { siteImage, telHref } from '../../../lib/site';
+import { site } from '../config';
+import twitterWhite from '../icons/twitter-white.svg';
+import twitterColor from '../icons/twitter-color.svg';
+import facebookWhite from '../icons/facebook-white.svg';
+import facebookColor from '../icons/facebook-color.svg';
+import instagramWhite from '../icons/instagram-white.svg';
+import instagramColor from '../icons/instagram-color.svg';
 
 const { org } = site;
 const logo = await siteImage(org.logo);

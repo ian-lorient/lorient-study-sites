@@ -1,6 +1,11 @@
 # Lorient study sites
 
-One Astro template for single-page clinical-study landing sites. Each site is a JSON file plus a folder of images. A build produces one site.
+Astro templates for single-page clinical-study landing sites. Each site is a JSON file plus a folder of images, and names the template it uses. A build produces one site.
+
+| Template | Look | Sites |
+| --- | --- | --- |
+| `bold-type` | Giant uppercase headlines on a dark photo hero, General Sans | `neurocrine-adult-td` |
+| `pixel-blocks` | Split hero on a warm band, pixel-square decorations, Eudoxus Sans | `janssen-adolescent-mdd` |
 
 ## Quick start
 
@@ -8,41 +13,60 @@ Needs Node 22.12 or later.
 
 ```powershell
 npm install
-$env:SITE = "neurocrine-adult-td"
+$env:SITE = "neurocrine-adult-td"   # or janssen-adolescent-mdd
 npm run dev        # http://localhost:4321
-npm run build      # astro check + build to dist/neurocrine-adult-td/
-node dist/neurocrine-adult-td/server/entry.mjs   # serve the production build (pages + /api/submit)
+npm run build      # astro check + build to dist/<slug>/
+node dist/<slug>/server/entry.mjs   # serve the production build (pages + /api/submit)
 ```
+
+Astro runs one dev server per project. To switch sites, stop it, then set `SITE` and run `npm run dev` again (or `npm run dev -- --force`).
 
 The pages are prerendered to static HTML in `dist/<slug>/client/`. Only `/api/submit` runs on the server, through the `@astrojs/node` adapter. To deploy on Netlify, Vercel or similar, swap the adapter in `astro.config.mjs`.
 
 ## Adding a site
 
-1. Copy `sites/neurocrine-adult-td.json` to `sites/<new-slug>.json` and edit the copy, colours, org details, questions, GTM ID and Monday board ID.
-2. Create `sites/<new-slug>/` with the images the JSON names (`hero.jpg`, `about-study.jpg`, `eligibility.jpg`, `logo.png`, ...). Astro resizes them and generates AVIF/WebP versions.
+1. Copy the JSON of a site that uses the template you want to `sites/<new-slug>.json`. Edit the copy, colours, org details, questions, tracking IDs and Monday board.
+2. Create `sites/<new-slug>/` with the images the JSON names. Astro resizes them and generates AVIF/WebP versions.
 3. Run `$env:SITE = "<new-slug>"; npm run build`.
 
-### Config notes
+The content shape for each template is the `*Config` interface in `src/templates/<name>/config.ts`, and `astro check` flags typos in the JSON's types.
 
-- `colors`: seven keys. `dark` (navy), `light` (light blue), `cream`, `ink`, `highlight` (the circle button), `footer` and `footerAccent`. Each one becomes a CSS variable, for example `footerAccent` becomes `--c-footer-accent`. Hover shades are derived in CSS with `color-mix()`.
-- `questionnaire.questions[]`: Yes/No questions. `name` is the form field name sent to the API, written in snake_case. `{location}` in a label is replaced with `study.location`.
-- `aboutOrg.paragraphsHtml`: trusted HTML, so `<strong>` works. Never put user input here.
-- `tracking.gtmId` and `tracking.facebookDomainVerification`: leave them out to disable.
+### Settings every site has (`BaseConfig` in `src/lib/site.ts`)
+
+- `template`: a folder in `src/templates/`.
+- `url`: the production URL. Optional, but needed for an absolute `og:image`.
+- `meta`: title and description. `ogImage` is an optional share image in the site folder, resized to a 1200px JPEG.
+- `tracking`: `gtmId`, `facebookDomainVerification`, `klaviyoCompanyId`. Leave any of them out to disable.
+- `colors`: each key becomes a CSS variable, for example `footerAccent` becomes `--c-footer-accent`. Which keys exist depends on the template.
+- `monday`: `boardId` and `boardName` (the hidden `board_name` field).
 
 ## Structure
 
 ```
-sites/<slug>.json            per-site content + settings
-sites/<slug>/                per-site images
-src/lib/site.ts              config types + loader (picks the site from SITE)
-src/layouts/Base.astro       <head>, GTM, FB verification, navbar, footer
-src/components/              Loader, Navbar, Hero, AboutStudy, Eligibility,
-                             Questionnaire, AboutOrg, Footer
-src/pages/index.astro        landing page
-src/pages/questionnaire-submitted.astro   thank-you page
-src/pages/api/submit.ts      form endpoint (Monday.com stub)
-src/styles/global.css        fonts, spacing tokens, 12-col grid, type scale
+sites/<slug>.json                 per-site content + settings (incl. "template")
+sites/<slug>/                     per-site images
+src/lib/site.ts                   base config type + loader (picks the site from SITE)
+src/lib/form.ts                   FormField type shared by forms and the API
+src/lib/study-form.ts             client JS for every form: Source, fetch submit
+src/layouts/Base.astro            <head>, GTM, Klaviyo, FB verification, og tags, colours
+src/styles/global.css             reset, spacing + type tokens, container, 12-col grid
+src/pages/index.astro             renders @template/Home.astro
+src/pages/questionnaire-submitted.astro   renders @template/ThankYou.astro
+src/pages/api/submit.ts           form endpoint (Monday.com stub), validates @template/form
+src/templates/<name>/
+  config.ts                       the template's content type, `site` typed for it
+  form.ts                         its form fields (rendered + validated from this list)
+  theme.css                       its fonts, heading classes, token overrides
+  Layout.astro                    Base + its navbar and footer
+  Home.astro, ThankYou.astro      the two pages
+  components/, icons/, fonts/
 ```
+
+`astro.config.mjs` reads `template` from the site JSON and points the `@template` alias at that folder. Only the chosen template's components, CSS and fonts end up in the build.
+
+### Adding a template
+
+Create `src/templates/<name>/` with the same entry points: `Home.astro`, `ThankYou.astro`, `form.ts` (exporting `fields`), plus a `config.ts` that extends `BaseConfig`. Templates don't share components yet. Copy what you need. `tsconfig.json` maps `@template` to `bold-type` for type-checking only.
 
 ## Layout system
 
@@ -58,24 +82,30 @@ Below 768px, every child of `.grid-12` spans the full width.
 Type uses one fluid scale, and sizes depend only on viewport width:
 
 - `--text-sm`, `--text-base`, `--text-md`, `--text-lg` for body text.
-- `--display-sm` through `--display-xl` for headings, applied with the `.display-*` classes.
+- `--display-sm` through `--display-xl` for headings. Each template's `theme.css` defines the `.display-*` classes and may retune the sizes (pixel-blocks uses a smaller top end).
 
-Headings need no breakpoint overrides. Use these tokens rather than px or `vh` font sizes.
+Use these tokens rather than px or `vh` font sizes.
 
 ## Form
 
-Field names: `age_18_75`, `td_diagnosis`, `td_medication`, `willing_to_travel`, `full_name`, `city`, `state`, `email`, `phone`, `source`, `board_name`.
+Each template's `form.ts` lists its fields: the Yes/No questions from the site JSON plus that template's contact fields. The form renders from that list, and `/api/submit` validates against it.
+
+- bold-type: questions, then `full_name`, `city`, `state`, `email`, `phone`.
+- pixel-blocks: `your_name`, `child_name` (optional), questions, `city`, `zip`, `email`, `phone`.
+- Both send `source` and `board_name`.
+
+How the form behaves:
 
 - `source` comes from the URL: `fbclid` gives "Facebook", `gclid` gives "Google Ads", otherwise the value of `utm_platform`.
 - With JS on, the form posts via `fetch`, shows "Please wait...", then goes to `/questionnaire-submitted` (or shows an inline error).
 - Without JS, it does a normal POST and the endpoint answers with a 303 redirect.
-- `/api/submit` checks the contact fields, then calls `sendToMonday()`. That function is a **stub**: while `MONDAY_API_TOKEN` is unset or `monday.boardId` starts with `TODO`, it logs the answers (never contact details) and accepts the lead. Once both are set, it throws until the real API call is written.
+- `/api/submit` checks the required fields, the email format and the Yes/No values, then calls `sendToMonday()`. That function is a **stub**: while `MONDAY_API_TOKEN` is unset or `monday.boardId` starts with `TODO`, it logs the answers (never fields marked `contact`) and accepts the lead. Once both are set, it throws until the real API call is written.
 - The token is read with `astro:env/server` (`getSecret`), so it is never bundled into client code. Copy `.env.example` to `.env` locally.
 
-## What changed from the Webflow export
+## What changed from the Webflow exports
 
-- jQuery, webflow.js, Finsweet query-param and Google Optimize (shut down in 2023) are gone. The loader, the button and social-icon hovers, and the circle-button reveal are now CSS with a few lines of JS.
-- Spacing is rebuilt on the shared grid and tokens instead of copying Webflow's pixel fixes. Colours, type sizes and imagery are kept.
-- Contact fields now sit in even pairs. Webflow had State alone on its row.
-- The thank-you page no longer carries the old "depression" meta description or the og:image from another site. It is also `noindex`.
+- jQuery, webflow.js, Finsweet query-param and Google Optimize are gone. Interactions are CSS plus a few lines of JS.
+- Spacing is rebuilt on the shared grid and tokens instead of copying Webflow's pixel fixes.
+- bold-type: contact fields sit in even pairs, and the thank-you page is `noindex` without the other site's meta.
+- pixel-blocks: the theme's leftover menu links (Home 1–3, Blog, Vacancy…) and the `/contact` page are dropped. "Contact us" scrolls to the footer contact details. The duplicate hidden Source/BoardName fields are gone. The submit button uses the site's ink colour instead of Webflow's default blue. The pixel-square decorations are drawn in `currentColor`, so they follow the palette. The share image (3.8MB PNG) is served as a resized JPEG.
 - `_source/` holds the fetched original HTML, CSS and assets for reference. It is git-ignored.
