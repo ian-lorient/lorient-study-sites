@@ -1,0 +1,103 @@
+{
+  "slug": "neurocrine-adult-td",
+  "lang": "en",
+  "meta": {
+    "title": "Get Help with Tardive Dyskinesia (TD) Today",
+    "description": "Living with Tardive Dyskinesia (TD) can be exhausting, frustrating, and isolating. The involuntary movements, the self-consciousness, and the impact on daily life are things many people don’t fully understand — but we do. That’s why we’re conducting a clinical research study focused on adults living with TD, and we’re looking for individuals who may be interested in participating."
+  },
+  "tracking": {
+    "gtmId": "GTM-KN3582C",
+    "facebookDomainVerification": ["6rv6339uw8ndmuv6wv6md6v1w2jtt0", "iwbor9yr9655mpvlp0przio5i4uf5v"]
+  },
+  "colors": {
+    "dark": "#112d4a",
+    "cream": "#fbf4e6",
+    "ink": "#202020",
+    "accent": "#298cee",
+    "button": "#1461ae",
+    "buttonHover": "#7fa9cf",
+    "touchHover": "#708840",
+    "circleButton": "#ac5922",
+    "sectionLight": "#69a1dd",
+    "sectionOrg": "#5397e0",
+    "footer": "#181818",
+    "footerAccent": "#91722b",
+    "submit": "#3898ec",
+    "loaderMask": "#7fa9cf"
+  },
+  "org": {
+    "name": "Baber Research Group",
+    "logo": "logo.png",
+    "logoAlt": "Baber Research Group",
+    "address": ["1460 Bond Street", "Suite 130", "Naperville, Illinois 60563"],
+    "phoneLabel": "Call or Text",
+    "phone": "312-379-9557",
+    "privacyPolicyUrl": null,
+    "social": [
+      { "network": "twitter", "url": "https://twitter.com/baberresearch" },
+      { "network": "facebook", "url": "https://www.facebook.com/BaberResearchGroup/" },
+      { "network": "instagram", "url": "https://www.instagram.com/baberresearch/" }
+    ]
+  },
+  "study": {
+    "location": "Naperville, IL"
+  },
+  "loader": true,
+  "hero": {
+    "headingLead": "Have you been diagnosed with",
+    "headingHighlight": "tardive dyskinesia?",
+    "subheading": "Join a clinical study to help us learn more about an investigational drug for tardive dyskinesia",
+    "ctaLabel": "Join now",
+    "backgroundImage": "hero.jpg"
+  },
+  "aboutStudy": {
+    "heading": "about the study",
+    "image": "about-study.jpg",
+    "imageAlt": "Doctor holding a stethoscope",
+    "paragraphs": [
+      "Participants will take either the investigational drug or placebo throughout the study.",
+      "You will answer questions about your mental health, TD symptoms, and daily life.",
+      "Participants may be compensated for their time related to participating in the study."
+    ]
+  },
+  "eligibility": {
+    "heading": "If Eligible..",
+    "image": "eligibility.jpg",
+    "imageAlt": "Two clinicians reviewing scans on a computer",
+    "intro": "Participants may receive:",
+    "benefits": [
+      "Compensation for time and participation",
+      "Uber or Lyft transportation provided, if needed",
+      "All study visits at no cost to you or your insurance"
+    ]
+  },
+  "questionnaire": {
+    "headingLines": ["who we're", "looking for"],
+    "questions": [
+      { "name": "age_18_75", "label": "Are you between the ages of 18-75?" },
+      { "name": "td_diagnosis", "label": "Are you diagnosed with Tardive Dyskinesia?" },
+      { "name": "td_medication", "label": "Are you currently taking, or have you previously taken, any medication for Tardive Dyskinesia?" },
+      { "name": "willing_to_travel", "label": "Are you willing to travel to {location}?", "note": "* Uber/Lyft may be provided if needed" }
+    ],
+    "submitLabel": "Submit",
+    "submittingLabel": "Please wait...",
+    "errorMessage": "Oops! Something went wrong while submitting the form.",
+    "boardName": "BRG"
+  },
+  "aboutOrg": {
+    "heading": "About Baber Research Group",
+    "paragraphsHtml": [
+      "At <strong>Baber Research Group</strong>, we believe research should feel supportive, respectful, and human.",
+      "Our physicians have over 20 years of experience working with individuals affected by Tardive Dyskinesia and related neurological conditions. We understand how challenging TD can be, and our team is committed to walking alongside you with compassion, clarity, and care throughout the entire research process.",
+      "From your first conversation with us to your final study visit, our goal is to ensure you feel heard, respected, and supported every step of the way."
+    ]
+  },
+  "thankYou": {
+    "title": "Thank you",
+    "image": "hero.jpg",
+    "message": "Thank you for filling out our study form. Someone from our staff will be contacting you shortly."
+  },
+  "monday": {
+    "boardId": "TODO_MONDAY_BOARD_ID"
+  }
+}

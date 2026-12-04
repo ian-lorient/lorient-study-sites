@@ -1,0 +1,260 @@
+---
+import { site, fillTemplate, contactFields } from '../lib/site';
+import scribble from '../assets/icons/scribble.svg';
+
+const { questionnaire: q } = site;
+---
+
+<section class="section section-pad questionnaire">
+  <div class="container grid-12">
+    <div class="heading-wrap">
+      <h2 class="h-xl heading">
+        {q.headingLines.map((line, i) => (i === 0 ? line : [<br />, line]))}
+      </h2>
+      <img src={scribble.src} alt="" class="scribble" width={scribble.width} height={scribble.height} />
+    </div>
+
+    <div id="questionnaire" class="form-card">
+      <form method="post" action="/api/submit" data-study-form>
+        <div class="fields">
+          {
+            q.questions.map((question) => (
+              <fieldset class="field">
+                <legend>{fillTemplate(question.label)}</legend>
+                <label class="radio">
+                  <input type="radio" name={question.name} value="Yes" />
+                  <span>Yes</span>
+                </label>
+                <label class="radio">
+                  <input type="radio" name={question.name} value="No" />
+                  <span>No</span>
+                </label>
+                {question.note && <p class="note">{question.note}</p>}
+              </fieldset>
+            ))
+          }
+          {
+            contactFields.map((field) => (
+              <div class="field">
+                <label for={`f-${field.name}`}>{field.label}</label>
+                <input
+                  id={`f-${field.name}`}
+                  name={field.name}
+                  type={field.type}
+                  autocomplete={field.autocomplete}
+                  maxlength="256"
+                  required
+                />
+              </div>
+            ))
+          }
+        </div>
+
+        <input type="hidden" name="source" value="" data-source />
+        <input type="hidden" name="board_name" value={q.boardName} />
+
+        <button type="submit" class="submit" data-label={q.submitLabel} data-wait={q.submittingLabel}>
+          {q.submitLabel}
+        </button>
+        <p class="error" role="alert" hidden data-error>{q.errorMessage}</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-study-form]');
+
+  if (form) {
+    // Lead source: fbclid -> Facebook, gclid -> Google Ads, else ?utm_platform=...
+    const params = new URLSearchParams(location.search);
+    const source = params.has('fbclid')
+      ? 'Facebook'
+      : params.has('gclid')
+        ? 'Google Ads'
+        : (params.get('utm_platform') ?? '');
+    const sourceInput = form.querySelector<HTMLInputElement>('[data-source]');
+    if (sourceInput) sourceInput.value = source;
+
+    // Submit with fetch so we can show "Please wait..." and an inline error.
+    // Without JS the form still posts and the endpoint redirects.
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const error = form.querySelector<HTMLElement>('[data-error]')!;
+    if (params.has('error')) error.hidden = false; // no-JS post bounced back
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      error.hidden = true;
+      button.disabled = true;
+      button.textContent = button.dataset.wait ?? '';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error ?? res.statusText);
+        window.dataLayer?.push({ event: 'study_form_submitted' });
+        location.assign(data.redirect ?? '/questionnaire-submitted');
+      } catch {
+        error.hidden = false;
+        button.disabled = false;
+        button.textContent = button.dataset.label ?? '';
+      }
+    });
+  }
+
+  declare global {
+    interface Window {
+      dataLayer?: unknown[];
+    }
+  }
+</script>
+
+<style>
+  .questionnaire {
+    background: var(--c-section-light);
+    /* Continues the eligibility band, so no extra gap above. */
+    padding-top: 0;
+  }
+
+  .heading-wrap {
+    grid-column: 1 / -1;
+    position: relative;
+    margin-bottom: calc(var(--stack) - var(--grid-gap));
+  }
+
+  .heading {
+    color: var(--c-dark);
+    font-size: 7.2em;
+  }
+
+  .scribble {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: 60%;
+    height: auto;
+    opacity: 0.49;
+    pointer-events: none;
+  }
+
+  .form-card {
+    grid-column: 2 / span 10;
+    padding: var(--space-5);
+    background: #fff;
+    scroll-margin-top: var(--space-3);
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-5);
+    align-items: start;
+  }
+
+  .field {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend,
+  label:not(.radio) {
+    display: block;
+    margin-bottom: var(--space-1);
+    padding: 0;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .radio {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  .radio input {
+    margin: 0;
+  }
+
+  .note {
+    margin-top: var(--space-1);
+    font-size: 16px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  input:not([type='radio']) {
+    display: block;
+    width: 100%;
+    height: 44px;
+    padding: var(--space-1) 12px;
+    border: 1px solid #ccc;
+    border-radius: 0;
+    background: #fff;
+    color: #333;
+    font-size: 16px;
+  }
+
+  input:not([type='radio']):focus {
+    border-color: var(--c-submit);
+    outline: 0;
+  }
+
+  .submit {
+    display: block;
+    width: min(100%, 360px);
+    margin: var(--space-5) auto 0;
+    padding: 12px var(--space-3);
+    border: 0;
+    border-radius: 0;
+    background: var(--c-submit);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  .error {
+    margin-top: var(--space-3);
+    padding: var(--space-2);
+    background: #ffdede;
+    text-align: center;
+  }
+
+  @media (max-width: 991px) {
+    .form-card {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .heading {
+      font-size: 6.3em;
+    }
+    .form-card {
+      padding: var(--space-4) var(--space-3);
+    }
+    .fields {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+  }
+
+  @media (max-width: 479px) {
+    .heading {
+      font-size: 3.2em;
+    }
+  }
+</style>

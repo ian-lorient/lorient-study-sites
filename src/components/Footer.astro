@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+import { site, siteImage, telHref } from '../lib/site';
+import twitterWhite from '../assets/icons/twitter-white.svg';
+import twitterColor from '../assets/icons/twitter-color.svg';
+import facebookWhite from '../assets/icons/facebook-white.svg';
+import facebookColor from '../assets/icons/facebook-color.svg';
+import instagramWhite from '../assets/icons/instagram-white.svg';
+import instagramColor from '../assets/icons/instagram-color.svg';
+
+const { org } = site;
+const logo = await siteImage(org.logo);
+
+const icons = {
+  twitter: { white: twitterWhite, color: twitterColor, label: 'Twitter' },
+  facebook: { white: facebookWhite, color: facebookColor, label: 'Facebook' },
+  instagram: { white: instagramWhite, color: instagramColor, label: 'Instagram' },
+};
+---
+
+<footer class="section footer">
+  <div class="container grid-12">
+    <div class="brand">
+      <Image src={logo} alt={org.logoAlt} width={300} class="logo" />
+      <div class="social">
+        {
+          org.social.map(({ network, url }) => (
+            <a href={url} target="_blank" rel="noopener" class="social-link" aria-label={icons[network].label}>
+              <img src={icons[network].white.src} alt="" class="icon" width="18" height="18" />
+              <img src={icons[network].color.src} alt="" class="icon-hover" width="18" height="18" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <address class="contact">
+      <p><span class="accent">{org.name}</span></p>
+      <p>{org.address.map((line, i) => (i === 0 ? line : [<br />, line]))}</p>
+      <p>
+        <span class="accent">{org.phoneLabel}</span><br />
+        <a href={telHref(org.phone)}>{org.phone}</a>
+      </p>
+    </address>
+
+    <div class="legal">
+      {org.privacyPolicyUrl ? <a href={org.privacyPolicyUrl}>Privacy Policy</a> : null}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--space-7);
+    background: var(--c-footer);
+    color: var(--c-cream);
+    font-size: 18px;
+    line-height: 1.3;
+  }
+
+  .brand {
+    grid-column: 1 / span 4;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .logo {
+    display: block;
+    width: 140px;
+    height: auto;
+  }
+
+  .contact {
+    grid-column: 5 / span 4;
+    display: grid;
+    gap: var(--space-3);
+    font-style: normal;
+  }
+
+  .legal {
+    grid-column: 10 / span 3;
+    justify-self: end;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .accent {
+    color: var(--c-footer-accent);
+  }
+
+  .social {
+    display: flex;
+    /* Pull the icon boxes flush with the logo's left edge. */
+    margin-left: -15px;
+  }
+
+  /* Hover swaps the white icon for the brand-coloured one, sliding up. */
+  .social-link {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+  }
+
+  .icon,
+  .icon-hover {
+    width: 38%;
+    height: auto;
+    transition: transform 200ms ease;
+  }
+
+  .icon-hover {
+    position: absolute;
+    transform: translateY(32px);
+  }
+
+  .social-link:hover .icon,
+  .social-link:focus-visible .icon {
+    transform: translateY(-32px);
+  }
+
+  .social-link:hover .icon-hover,
+  .social-link:focus-visible .icon-hover {
+    transform: translateY(0);
+  }
+
+  @media (max-width: 991px) {
+    .brand { grid-column: 1 / span 6; }
+    .contact { grid-column: 7 / -1; }
+    .legal {
+      grid-column: 7 / -1;
+      justify-self: start;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .footer {
+      padding-block: var(--space-6);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .grid-12 {
+      row-gap: var(--space-4);
+    }
+    .logo {
+      width: 100px;
+    }
+  }
+</style>

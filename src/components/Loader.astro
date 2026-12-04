@@ -1,0 +1,87 @@
+---
+// Page-load curtain: a progress line sweeps in, then the two halves split
+// open (top up, bottom down). Replaces the Webflow IX2 page-start/finish
+// interaction. Without JS it never shows.
+---
+
+<div class="loader" aria-hidden="true" data-loader>
+  <div class="mask top"></div>
+  <div class="bar-track"><div class="bar"></div></div>
+  <div class="mask bottom"></div>
+</div>
+<noscript><style>[data-loader]{display:none!important}</style></noscript>
+
+<script>
+  const loader = document.querySelector<HTMLElement>('[data-loader]');
+  if (loader) {
+    const started = performance.now();
+    const finish = () => {
+      // Let the intro sweep (500ms) complete before opening.
+      const wait = Math.max(0, 500 - (performance.now() - started));
+      setTimeout(() => {
+        loader.classList.add('is-done');
+        setTimeout(() => loader.remove(), 1400);
+      }, wait);
+    };
+    if (document.readyState === 'complete') finish();
+    else window.addEventListener('load', finish, { once: true });
+    // Never block the page for long on a slow asset.
+    setTimeout(finish, 4000);
+  }
+</script>
+
+<style>
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .mask {
+    flex: 1;
+    background: var(--c-loader-mask);
+  }
+
+  .bar-track {
+    height: 2px;
+    background: var(--c-dark);
+    overflow: hidden;
+  }
+
+  .bar {
+    height: 100%;
+    background: rgb(255 255 255 / 0.5);
+    animation: bar-in 500ms linear both;
+  }
+
+  .is-done .bar {
+    transform: translateX(100%);
+    transition: transform 500ms linear;
+    animation: none;
+  }
+  .is-done .bar-track {
+    opacity: 0;
+    transition: opacity 200ms 100ms;
+  }
+  .is-done .top {
+    transform: translateY(-100%);
+    transition: transform 800ms 150ms var(--ease-in-out-expo);
+  }
+  .is-done .bottom {
+    transform: translateY(100%);
+    transition: transform 1200ms 150ms var(--ease-in-out-expo);
+  }
+
+  @keyframes bar-in {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .loader { display: none; }
+  }
+</style>
