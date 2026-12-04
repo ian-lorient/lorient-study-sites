@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
-import node from '@astrojs/node';
+import netlify from '@astrojs/netlify';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -22,13 +22,17 @@ if (!template || !existsSync(templateUrl)) {
 }
 
 export default defineConfig({
-  // Production URL from the site JSON. Makes og:image absolute (Facebook needs that).
-  site: url || undefined,
-  // Pages are prerendered to static HTML. Only /api/submit opts out
-  // (prerender = false) so the Monday.com token can stay on the server.
+  // Production URL from the site JSON, else the Netlify deploy URL. Makes og:image
+  // absolute (Facebook needs that).
+  site: url || process.env.URL || undefined,
+  // Pages are prerendered to static HTML and served from Netlify's CDN. Only
+  // /api/submit opts out (prerender = false) and becomes a Netlify Function, so
+  // the Monday.com token stays on the server.
   output: 'static',
-  adapter: node({ mode: 'standalone' }),
-  outDir: `./dist/${site}`,
+  // No edge functions here, so skip their local emulation (it needs a recent Deno).
+  adapter: netlify({ devFeatures: { images: true, environmentVariables: false, edgeFunctions: false } }),
+  // Netlify publishes ./dist; local builds keep one folder per site.
+  outDir: process.env.NETLIFY ? './dist' : `./dist/${site}`,
   compressHTML: true,
   build: { inlineStylesheets: 'auto' },
   env: {

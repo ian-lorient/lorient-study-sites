@@ -16,12 +16,27 @@ npm install
 $env:SITE = "neurocrine-adult-td"   # or janssen-adolescent-mdd
 npm run dev        # http://localhost:4321
 npm run build      # astro check + build to dist/<slug>/
-node dist/<slug>/server/entry.mjs   # serve the production build (pages + /api/submit)
 ```
 
-Astro runs one dev server per project. To switch sites, stop it, then set `SITE` and run `npm run dev` again (or `npm run dev -- --force`).
+Astro runs one dev server per project. To switch sites, stop it, then set `SITE` and run `npm run dev` again (or `npm run dev -- --force`). The dev server also runs `/api/submit`, so the whole form flow can be tested locally.
 
-The pages are prerendered to static HTML in `dist/<slug>/client/`. Only `/api/submit` runs on the server, through the `@astrojs/node` adapter. To deploy on Netlify, Vercel or similar, swap the adapter in `astro.config.mjs`.
+## Deploying (Netlify)
+
+The pages are prerendered to static HTML and served from Netlify's CDN. `/api/submit` becomes a Netlify Function through the `@astrojs/netlify` adapter.
+
+Every site is its own Netlify project, all building from this one repo:
+
+1. In Netlify, add a new project from GitHub: `ian-lorient/lorient-study-sites`, branch `main`, base directory empty. The build command and publish folder come from `netlify.toml`.
+2. In the project's environment variables, set `SITE` to the site's slug (for example `janssen-adolescent-mdd`). Don't put `SITE` in `netlify.toml`: it would override every project's own value.
+3. Optional: set `MONDAY_API_TOKEN` as a secret. Without it, the form runs in stub mode and still accepts leads.
+
+Each push to `main` rebuilds every project. To rebuild a project only when its own site or the shared code changes, set its ignore command (Build settings) to, for example:
+
+```
+git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- sites/janssen-adolescent-mdd sites/janssen-adolescent-mdd.json src package.json package-lock.json astro.config.mjs netlify.toml
+```
+
+`og:image` uses the site JSON's `url`, or Netlify's deploy URL when `url` is unset.
 
 ## Adding a site
 
