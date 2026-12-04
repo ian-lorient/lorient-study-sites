@@ -24,7 +24,7 @@ Astro runs one dev server per project. To switch sites, stop it, then set `SITE`
 
 Each site is its own Cloudflare Worker, built through the `@astrojs/cloudflare` adapter. The pages are prerendered to static HTML and served as the Worker's static assets. Only `/api/submit` runs Worker code.
 
-`wrangler.jsonc` has one `env` per site, and the env's `name` is the Worker's name. `astro.config.mjs` sets `CLOUDFLARE_ENV` to `SITE`, so a build picks its own env. **A new site needs an entry there**, or it deploys as `lorient-study-sites`.
+`wrangler.jsonc` has one `env` per site, and the env's `name` is the Worker's name. `astro.config.mjs` sets `CLOUDFLARE_ENV` to `SITE`, so a build picks its own env. **A new site needs an entry there**, or its build stops with "No environment found in configuration".
 
 Connect each site in the Cloudflare dashboard (Workers & Pages → Create → Import a repository):
 
@@ -42,10 +42,11 @@ To deploy from this machine instead: `$env:SITE = "<slug>"; npm run build; npx w
 ## Adding a site
 
 1. Copy the JSON of a site that uses the template you want to `sites/<new-slug>.json`. Edit the copy, colours, org details, questions, tracking IDs and Monday board.
-2. Create `sites/<new-slug>/` with the images the JSON names. Astro resizes them and generates AVIF/WebP versions.
-3. Run `$env:SITE = "<new-slug>"; npm run build`.
+2. Create `sites/<new-slug>/` with the images the JSON names, including the square `icon`. Astro resizes them and generates AVIF/WebP versions.
+3. Add `"<new-slug>": { "name": "<new-slug>" }` under `env` in `wrangler.jsonc`.
+4. Run `$env:SITE = "<new-slug>"; npm run build`.
 
-The content shape for each template is the `*Config` interface in `src/templates/<name>/config.ts`, and `astro check` flags typos in the JSON's types.
+The content shape for each template is the `*Config` interface in `src/templates/<name>/config.ts`. `astro check` doesn't validate the JSON against it, so copy an existing site's JSON and keep its shape. A missing image or `meta.icon` stops the build with a message naming the file.
 
 ### Adult template sections
 
@@ -66,7 +67,7 @@ In any heading, `*word*` gets the `accent` colour (default `light`) and `\n` is 
 
 - `template`: a folder in `src/templates/`.
 - `url`: the production URL. Optional, but needed for an absolute `og:image`.
-- `meta`: title and description. `ogImage` is an optional share image in the site folder, resized to a 1200px JPEG. `icon` is an optional square image (at least 180px, on a solid background) that becomes the browser-tab icon and the iPhone home-screen icon. Without it, the tab shows the Lorient mark. The current sites use the BRG emblem, cut from the logo.
+- `meta`: title and description. `ogImage` is an optional share image in the site folder, resized to a 1200px JPEG. `icon` is **required**: a square image (at least 180px, on a solid background) that becomes the browser-tab icon and the iPhone home-screen icon. The build stops if it's missing. The BRG sites use the BRG emblem, cut from the logo.
 - `tracking`: `gtmId`, `facebookDomainVerification`, `klaviyoCompanyId`. Leave any of them out to disable.
 - `colors`: each key becomes a CSS variable, for example `footerAccent` becomes `--c-footer-accent`. Which keys exist depends on the template.
 - `monday`: `boardId` and `boardName` (the hidden `board_name` field).

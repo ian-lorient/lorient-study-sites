@@ -17,11 +17,10 @@ export interface BaseConfig {
     /** Share image, a file in sites/<slug>/. Resized to 1200px wide JPEG. */
     ogImage?: string;
     /**
-     * Square image in sites/<slug>/, at least 180px, ideally on a solid background
+     * Required. Square image in sites/<slug>/, at least 180px, on a solid background
      * (iOS shows transparency as black). Becomes the browser-tab and home-screen icons.
-     * Without it, the tab shows the Lorient mark and there's no home-screen icon.
      */
-    icon?: string;
+    icon: string;
   };
   tracking: {
     gtmId?: string;
@@ -43,6 +42,10 @@ const images = import.meta.glob<ImageMetadata>('/sites/*/*.{jpg,jpeg,png,webp,av
 const slug = import.meta.env.SITE_SLUG;
 const found = configs[`/sites/${slug}.json`];
 if (!found) throw new Error(`Unknown SITE "${slug}". Add sites/${slug}.json.`);
+// The JSON isn't type-checked, so check required settings here.
+if (!found.meta?.icon) {
+  throw new Error(`sites/${slug}.json: set meta.icon to a square image in sites/${slug}/ (the tab and home-screen icon).`);
+}
 
 /** The site being built. Templates re-export it with their own type. */
 export const baseSite: BaseConfig = found;
