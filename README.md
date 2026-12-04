@@ -4,7 +4,7 @@ Astro templates for single-page clinical-study landing sites. Each site is a JSO
 
 | Template | Look | Sites |
 | --- | --- | --- |
-| `adult` | Giant uppercase headlines on a dark photo hero, General Sans | `neurocrine-adult-td`, `livanova-depression` |
+| `adult` | Giant uppercase headlines on a dark photo hero, General Sans | `neurocrine-adult-td`, `livanova-depression`, `biohaven-ocd` |
 | `children` | Split hero on a warm band, pixel-square decorations, Eudoxus Sans | `janssen-adolescent-mdd` |
 
 ## Quick start
@@ -49,14 +49,18 @@ The content shape for each template is the `*Config` interface in `src/templates
 
 ### Adult template sections
 
-An adult site lists its middle sections in order under `sections`, between the hero and the questionnaire. Each section has a `type`:
+An adult site lists the sections after its hero in order under `sections`. Each section has a `type`:
 
 - `story`: heading, photo and paragraphs on the dark band. Options: `dropCap`, a `cta` line above the arrow button, and `photo: "right"`.
-- `checklist`: heading, photo and checkmark list on the light band. Options: `intro`, and an `aside` (paragraphs beside a second photo). Put it last, because the questionnaire continues its band.
+- `checklist`: heading, photo and checkmark list on the light band. Options: `intro`, and an `aside` (paragraphs beside a second photo).
 - `testimonials`: quotes with a name, detail and round photo, on the dark band.
 - `statement`: a heading and one paragraph on the `mid` band.
+- `video`: a heading and a Vimeo player (`vimeoId`, plus `vimeoHash` for an unlisted video), on the dark band. It loads only when scrolled near, and with Vimeo's do-not-track setting.
+- `questionnaire`: where the form goes, on the light band. Its content stays under `questionnaire`. Without this entry, the form comes after the last section.
 
-In any heading, `*word*` gets the `accent` colour (default `light`) and `\n` is a line break. `hero.headingSerif` and `questionnaire.headingSerif` add a serif line, and `hero.intro` adds copy with an arrow button over the hero photo. `questionnaire.contact` swaps state for zip (`"location": "zip"`) and adds a preferred-contact-method select (`"askContactMethod": true`). The optional colours `accent` and `mid` default to `light`, and `mid` also colours the about band (default `cream`).
+A section on the same band as the one above it drops its top padding, so the band reads as one block.
+
+In any heading, `*word*` gets the `accent` colour (default `light`) and `\n` is a line break. `hero.headingSerif` and `questionnaire.headingSerif` add a serif line (highlights work there too), `hero.subheading` is optional, `org.phoneLabel` and `org.email` are optional footer lines, and `hero.intro` adds copy with an arrow button over the hero photo. `questionnaire.contact` swaps state for zip (`"location": "zip"`) and adds a preferred-contact-method select (`"askContactMethod": true`). The optional colours `accent` and `mid` default to `light`, and `mid` also colours the about band (default `cream`).
 
 ### Settings every site has (`BaseConfig` in `src/lib/site.ts`)
 

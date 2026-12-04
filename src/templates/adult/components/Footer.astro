@@ -39,8 +39,9 @@ const icons = {
       <p><span class="accent">{org.name}</span></p>
       <p>{org.address.map((line, i) => (i === 0 ? line : [<br />, line]))}</p>
       <p>
-        <span class="accent">{org.phoneLabel}</span><br />
+        {org.phoneLabel && [<span class="accent">{org.phoneLabel}</span>, <br />]}
         <a href={telHref(org.phone)}>{org.phone}</a>
+        {org.email && [<br />, <a href={`mailto:${org.email}`}>{org.email}</a>]}
       </p>
     </address>
 

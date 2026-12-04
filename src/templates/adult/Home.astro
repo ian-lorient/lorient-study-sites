@@ -6,6 +6,7 @@ import Story from './components/Story.astro';
 import Checklist from './components/Checklist.astro';
 import Testimonials from './components/Testimonials.astro';
 import Statement from './components/Statement.astro';
+import Video from './components/Video.astro';
 import Questionnaire from './components/Questionnaire.astro';
 import AboutOrg from './components/AboutOrg.astro';
 import { site, type Section } from './config';
@@ -15,12 +16,20 @@ import { site, type Section } from './config';
 const band: Record<Section['type'], string> = {
   story: 'dark',
   testimonials: 'dark',
+  video: 'dark',
   statement: 'mid',
   checklist: 'light',
+  questionnaire: 'light',
 };
-const sections = site.sections.map((section, i) => ({
+
+// The form goes where the site puts it, or after the last section.
+const list: Section[] = site.sections.some((s) => s.type === 'questionnaire')
+  ? site.sections
+  : [...site.sections, { type: 'questionnaire' }];
+
+const sections = list.map((section, i) => ({
   section,
-  continues: band[section.type] === (i === 0 ? 'dark' : band[site.sections[i - 1].type]),
+  continues: band[section.type] === (i === 0 ? 'dark' : band[list[i - 1].type]),
 }));
 ---
 
@@ -38,9 +47,12 @@ const sections = site.sections.map((section, i) => ({
           return <Testimonials section={section} continues={continues} />;
         case 'statement':
           return <Statement section={section} continues={continues} />;
+        case 'video':
+          return <Video section={section} continues={continues} />;
+        case 'questionnaire':
+          return <Questionnaire continues={continues} />;
       }
     })
   }
-  <Questionnaire />
   <AboutOrg />
 </Layout>

@@ -1,0 +1,156 @@
+{
+  "slug": "biohaven-ocd",
+  "template": "adult",
+  "lang": "en",
+  "meta": {
+    "title": "Get Help with OCD Today",
+    "description": "Get the help you need with our OCD study.",
+    "ogImage": "story-mirror.jpg"
+  },
+  "tracking": {
+    "gtmId": "GTM-P4MDM7Z",
+    "facebookDomainVerification": ["ex6fgahxe44sqrod5fut19o382lo44"]
+  },
+  "colors": {
+    "dark": "#112d4a",
+    "light": "#69a1dd",
+    "cream": "#fbf4e6",
+    "ink": "#202020",
+    "highlight": "#ac5922",
+    "footer": "#181818",
+    "footerAccent": "#91722b",
+    "accent": "#1461ae",
+    "mid": "#488cd5"
+  },
+  "org": {
+    "name": "Baber Research Group",
+    "logo": "logo.png",
+    "logoAlt": "Baber Research Group",
+    "address": ["1460 Bond Street", "Suite 130", "Naperville, Illinois 60563"],
+    "phone": "630.272.4844",
+    "email": "Freeda@BaberResearchGroup.com",
+    "privacyPolicyUrl": null,
+    "social": [
+      { "network": "twitter", "url": "https://twitter.com/baberresearch" },
+      { "network": "facebook", "url": "https://www.facebook.com/BaberResearchGroup/" },
+      { "network": "instagram", "url": "https://www.instagram.com/baberresearch/" }
+    ]
+  },
+  "study": {
+    "location": "Naperville, IL"
+  },
+  "loader": true,
+  "hero": {
+    "heading": "Living with *OCD* is deeper than just",
+    "headingSerif": "*obsessive compulsive behavior*",
+    "ctaLabel": "Get help",
+    "backgroundImage": "hero.jpg",
+    "intro": [
+      "Going through life with OCD is having the constant burden of intrusive, unwanted and repetitive thoughts. From the moment when you wake up, you’re fighting a constant battle against the feelings of failure, or impending doom, in your mind.",
+      "If this describes your day, click below to find out how we can help."
+    ]
+  },
+  "sections": [
+    { "type": "questionnaire" },
+    {
+      "type": "story",
+      "heading": "OCD\ndoes *not*\ndefine you",
+      "image": "story-mirror.jpg",
+      "imageAlt": "Man looking at himself in a broken mirror",
+      "dropCap": true,
+      "paragraphs": [
+        "With virtually every moment filled with despair, anxiety, paranoia, and feeling trapped it takes a massive toll on any individual. These feelings begin to impact your life to the point where you are self isolating, not eating, highly irritable, losing sleep, or contemplating the value of your own life."
+      ],
+      "cta": "Don’t let OCD define you or your self worth. Click here to get the help you need."
+    },
+    {
+      "type": "story",
+      "heading": "Failed treatments are more *common* than\nyou think",
+      "image": "story-street.jpg",
+      "imageAlt": "Man sitting alone in a crowded street",
+      "photo": "right",
+      "dropCap": true,
+      "paragraphs": [
+        "Every facet of your life suffers while you’re feeling on the edge, and it can seem like there is no hope - especially since treatments mostly don’t work. This is why the research option is so important in finding treatment that can potentially improve the quality of life."
+      ],
+      "cta": "If your medication is not helping, than our research study may be the right fit for you"
+    },
+    {
+      "type": "testimonials",
+      "heading": "You are *not* alone",
+      "quotes": [
+        {
+          "quote": "My experience with OCD has been a journey. Not every day is going to be good, and not every day is going to be bad. I do want people to know that there is help available and you’re not alone in this.",
+          "name": "Genevieve",
+          "detail": "Dealing with OCD for 6 years",
+          "image": "genevieve.jpg",
+          "imageAlt": "Young blond woman smiling"
+        },
+        {
+          "quote": "I was unrecognizable to my family and friends. I had stopped being able to care for myself, brush my teeth, wash my face. I was completely debilitated by my intrusive thoughts and by rumination. I barely left my apartment.",
+          "name": "Tori",
+          "detail": "Dealing with OCD for 15 years",
+          "image": "tori.jpg",
+          "imageAlt": "Brunette woman"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "heading": "Why this\nstudy can *help* you",
+      "vimeoId": "767945810",
+      "vimeoHash": "14e9f3d3e9",
+      "title": "Why this study can help you (video)"
+    },
+    {
+      "type": "checklist",
+      "heading": "We are looking\nfor *adults*",
+      "image": "looking-for.jpg",
+      "imageAlt": "Young woman deep in thought",
+      "items": [
+        "18–65 years of age",
+        "Currently taking anti-OCD medications",
+        "Diagnosed with OCD, or have symptoms of OCD"
+      ],
+      "aside": {
+        "paragraphs": [
+          "Compensation for time & travel as well as study related doctor visits at no cost may be available if eligible.",
+          "We may also be able to provide transportation if needed."
+        ],
+        "image": "compensation.jpg",
+        "imageAlt": "Smiling young brunette woman"
+      }
+    }
+  ],
+  "questionnaire": {
+    "heading": "Take back\n*control*",
+    "headingSerif": "of your life",
+    "prompt": "Please fill out the questionnaire to see if you’re eligible:",
+    "questions": [
+      { "name": "age_18_65", "label": "Are you between 18-65 years old?" },
+      { "name": "ocd_symptoms", "label": "Do you think you have OCD, or symptoms of OCD?" },
+      { "name": "medication_not_working", "label": "Is your medication not working to your satisfaction?" },
+      { "name": "willing_to_travel", "label": "Are you willing to travel to {location}?", "note": "* Uber/Lyft may be provided if needed" }
+    ],
+    "contact": { "location": "zip", "askContactMethod": true },
+    "submitLabel": "Submit",
+    "submittingLabel": "Please wait...",
+    "errorMessage": "Oops! Something went wrong while submitting the form."
+  },
+  "aboutOrg": {
+    "heading": "About Baber Research Group",
+    "paragraphsHtml": [
+      "At <strong>Baber Research Group</strong>, we are here to help you every step of the way in overcoming your OCD.",
+      "We understand what it’s like to live with OCD, and how debilitating it is. Our physicians have been helping people fight OCD for 20+ years, and we believe our study can help you get your life back."
+    ]
+  },
+  "thankYou": {
+    "title": "Thank you",
+    "image": "hero.jpg",
+    "message": "Thank you for filling out our study form. Someone from our staff will be contacting you shortly."
+  },
+  "monday": {
+    "boardId": "TODO_MONDAY_BOARD_ID",
+    "boardName": "BRG"
+  }
+}

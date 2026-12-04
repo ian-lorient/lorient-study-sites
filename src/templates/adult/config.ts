@@ -20,8 +20,10 @@ export interface AdultConfig extends BaseConfig {
     logo: string;
     logoAlt: string;
     address: string[];
-    phoneLabel: string;
+    /** Small line above the phone number, e.g. "Call or Text". */
+    phoneLabel?: string;
     phone: string;
+    email?: string;
     privacyPolicyUrl: string | null;
     social: { network: 'twitter' | 'facebook' | 'instagram'; url: string }[];
   };
@@ -30,15 +32,18 @@ export interface AdultConfig extends BaseConfig {
   hero: {
     /** Headings mark highlighted words with *asterisks*; \n is a line break. */
     heading: string;
-    /** Continues the heading in the serif face. */
+    /** Continues the heading in the serif face. May use *highlights* too. */
     headingSerif?: string;
-    subheading: string;
+    subheading?: string;
     ctaLabel: string;
     backgroundImage: string;
     /** Copy on the hero photo, below the button, with a circle button. */
     intro?: string[];
   };
-  /** Rendered in order between the hero and the questionnaire. */
+  /**
+   * Rendered in order after the hero. Place the form with { "type": "questionnaire" };
+   * without one, it comes after the last section.
+   */
   sections: Section[];
   questionnaire: {
     heading: string;
@@ -108,7 +113,30 @@ export interface StatementSection {
   text: string;
 }
 
-export type Section = StorySection | ChecklistSection | TestimonialsSection | StatementSection;
+/** Heading + embedded Vimeo video, dark band. */
+export interface VideoSection {
+  type: 'video';
+  heading: string;
+  /** The number in vimeo.com/<id>. */
+  vimeoId: string;
+  /** The h= value of an unlisted video's link, if it has one. */
+  vimeoHash?: string;
+  /** Accessible name for the player. */
+  title: string;
+}
+
+/** Where the questionnaire goes, light band. Its content is under `questionnaire`. */
+export interface QuestionnaireSection {
+  type: 'questionnaire';
+}
+
+export type Section =
+  | StorySection
+  | ChecklistSection
+  | TestimonialsSection
+  | StatementSection
+  | VideoSection
+  | QuestionnaireSection;
 
 export const site = baseSite as AdultConfig;
 

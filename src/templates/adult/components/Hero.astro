@@ -20,9 +20,9 @@ const bgMobile = await getImage({ src: bg, width: 900, format: 'webp' });
     <div class="content">
       <h1 class="display-lg text-cream heading">
         <Highlight text={hero.heading} />
-        {hero.headingSerif && <span class="serif">{hero.headingSerif}</span>}
+        {hero.headingSerif && <span class="serif"><Highlight text={hero.headingSerif} /></span>}
       </h1>
-      <p class="sub">{hero.subheading}</p>
+      {hero.subheading && <p class="sub">{hero.subheading}</p>}
       <a href="#questionnaire" class="cta">
         <span class="cta-face">{hero.ctaLabel}</span>
         <span class="cta-face" aria-hidden="true"><img src={arrow.src} alt="" width="38" height="18" /></span>

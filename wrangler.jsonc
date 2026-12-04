@@ -9,6 +9,7 @@
   "env": {
     "neurocrine-adult-td": { "name": "neurocrine-adult-td" },
     "janssen-adolescent-mdd": { "name": "janssen-adolescent-mdd" },
-    "livanova-depression": { "name": "livanova-depression" }
+    "livanova-depression": { "name": "livanova-depression" },
+    "biohaven-ocd": { "name": "biohaven-ocd" }
   }
 }

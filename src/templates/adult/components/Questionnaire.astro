@@ -4,15 +4,21 @@ import { fields } from '../form';
 import Highlight from './Highlight.astro';
 import scribble from '../icons/scribble.svg';
 
+interface Props {
+  /** Follows another light-band section, so it skips its top padding. */
+  continues: boolean;
+}
+
+const { continues } = Astro.props;
 const { questionnaire: q } = site;
 ---
 
-<section class="section section-pad questionnaire">
+<section class:list={['section section-pad band-light questionnaire', { continues }]}>
   <div class="container grid-12">
     <div class="heading-wrap">
       <h2 class="display-xl heading">
         <Highlight text={q.heading} />
-        {q.headingSerif && [<br />, <span class="serif">{q.headingSerif}</span>]}
+        {q.headingSerif && [<br />, <span class="serif"><Highlight text={q.headingSerif} /></span>]}
       </h2>
       <img src={scribble.src} alt="" class="scribble" width={scribble.width} height={scribble.height} />
       {q.prompt && <p class="prompt">{q.prompt}</p>}
@@ -81,9 +87,8 @@ const { questionnaire: q } = site;
 </script>
 
 <style>
-  .questionnaire {
-    background: var(--c-light);
-    /* Continues the eligibility band, so no extra gap above. */
+  /* Continues the checklist band above, so no extra gap. */
+  .questionnaire.continues {
     padding-top: 0;
   }
 
