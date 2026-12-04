@@ -1,0 +1,69 @@
+# Deploys each site to its own Cloudflare Worker.
+# On a push to main, only the sites the changes affect are deployed
+# (rules in .github/scripts/affected-sites.mjs). "Run workflow" deploys one site or all.
+#
+# Needs repo secrets CLOUDFLARE_API_TOKEN (Workers Scripts: Edit) and CLOUDFLARE_ACCOUNT_ID.
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      site:
+        description: 'Site slug, or "all"'
+        required: true
+        default: all
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      sites: ${{ steps.sites.outputs.sites }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: sites
+        env:
+          EVENT: ${{ github.event_name }}
+          SITE_INPUT: ${{ inputs.site }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            node .github/scripts/affected-sites.mjs "$SITE_INPUT"
+          else
+            node .github/scripts/affected-sites.mjs "$BEFORE" "$AFTER"
+          fi
+
+  deploy:
+    needs: plan
+    if: needs.plan.outputs.sites != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJSON(needs.plan.outputs.sites) }}
+    concurrency:
+      group: deploy-${{ matrix.site }}
+      cancel-in-progress: false
+    name: ${{ matrix.site }}
+    env:
+      SITE: ${{ matrix.site }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

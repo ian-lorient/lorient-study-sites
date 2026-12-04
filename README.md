@@ -26,14 +26,24 @@ Each site is its own Cloudflare Worker, built through the `@astrojs/cloudflare` 
 
 `wrangler.jsonc` has one `env` per site, and the env's `name` is the Worker's name. `astro.config.mjs` sets `CLOUDFLARE_ENV` to `SITE`, so a build picks its own env. **A new site needs an entry there**, or its build stops with "No environment found in configuration".
 
-Connect each site in the Cloudflare dashboard (Workers & Pages → Create → Import a repository):
+GitHub Actions deploys (`.github/workflows/deploy.yml`). On a push to `main`, it deploys only the sites the push affects (`.github/scripts/affected-sites.mjs`):
 
-1. Repository `ian-lorient/lorient-study-sites`, production branch `main`.
-2. Project name: the site's slug, the same as its `name` in `wrangler.jsonc` (for example `janssen-adolescent-mdd`).
-3. Build command `npm run build`. Deploy command `npx wrangler deploy`.
-4. Under build variables, set `SITE` to the slug.
-5. Optional: under build watch paths, include only `sites/<slug>*`, `src/*`, `package.json`, `package-lock.json`, `astro.config.mjs` and `wrangler.jsonc`. Then pushes that touch only another site don't rebuild this one.
-6. Optional: add `MONDAY_API_TOKEN` as a **secret** (Worker → Settings → Variables and Secrets). Without it, the form runs in stub mode and still accepts leads.
+- `sites/<slug>.json` or `sites/<slug>/…`: that site.
+- `src/templates/<name>/…`: every site on that template.
+- `README.md`, `.github/`, `.gitignore`: nothing.
+- Anything else (shared `src/`, `astro.config.mjs`, `wrangler.jsonc`, dependencies): every site.
+
+Each site builds and deploys in its own job, so one failing site doesn't stop the others. To deploy by hand, open Actions → Deploy → Run workflow, and enter a slug or `all`.
+
+`wrangler deploy` creates a Worker the first time it deploys, so a new site needs no setup in Cloudflare.
+
+One-time setup:
+
+1. Create a Cloudflare API token (My Profile → API Tokens → Create Token → "Edit Cloudflare Workers" template).
+2. In GitHub (repo → Settings → Secrets and variables → Actions), add secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (shown on the Workers & Pages overview).
+3. On any Worker that was connected to the repo in Cloudflare, disconnect it (Worker → Settings → Build → Disconnect), or it deploys twice.
+
+Optional, per site: add `MONDAY_API_TOKEN` as a **secret** (Worker → Settings → Variables and Secrets, or `npx wrangler secret put MONDAY_API_TOKEN --name <slug>`). Deploys keep it. Without it, the form runs in stub mode and still accepts leads.
 
 To deploy from this machine instead: `$env:SITE = "<slug>"; npm run build; npx wrangler deploy` (needs `npx wrangler login` once).
 
