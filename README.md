@@ -20,23 +20,24 @@ npm run build      # astro check + build to dist/<slug>/
 
 Astro runs one dev server per project. To switch sites, stop it, then set `SITE` and run `npm run dev` again (or `npm run dev -- --force`). The dev server also runs `/api/submit`, so the whole form flow can be tested locally.
 
-## Deploying (Netlify)
+## Deploying (Cloudflare Workers)
 
-The pages are prerendered to static HTML and served from Netlify's CDN. `/api/submit` becomes a Netlify Function through the `@astrojs/netlify` adapter.
+Each site is its own Cloudflare Worker, built through the `@astrojs/cloudflare` adapter. The pages are prerendered to static HTML and served as the Worker's static assets. Only `/api/submit` runs Worker code.
 
-Every site is its own Netlify project, all building from this one repo:
+`wrangler.jsonc` has one `env` per site, and the env's `name` is the Worker's name. `astro.config.mjs` sets `CLOUDFLARE_ENV` to `SITE`, so a build picks its own env. **A new site needs an entry there**, or it deploys as `lorient-study-sites`.
 
-1. In Netlify, add a new project from GitHub: `ian-lorient/lorient-study-sites`, branch `main`, base directory empty. The build command and publish folder come from `netlify.toml`.
-2. In the project's environment variables, set `SITE` to the site's slug (for example `janssen-adolescent-mdd`). Don't put `SITE` in `netlify.toml`: it would override every project's own value.
-3. Optional: set `MONDAY_API_TOKEN` as a secret. Without it, the form runs in stub mode and still accepts leads.
+Connect each site in the Cloudflare dashboard (Workers & Pages → Create → Import a repository):
 
-Each push to `main` rebuilds every project. To rebuild a project only when its own site or the shared code changes, set its ignore command (Build settings) to, for example:
+1. Repository `ian-lorient/lorient-study-sites`, production branch `main`.
+2. Project name: the site's slug, the same as its `name` in `wrangler.jsonc` (for example `janssen-adolescent-mdd`).
+3. Build command `npm run build`. Deploy command `npx wrangler deploy`.
+4. Under build variables, set `SITE` to the slug.
+5. Optional: under build watch paths, include only `sites/<slug>*`, `src/*`, `package.json`, `package-lock.json`, `astro.config.mjs` and `wrangler.jsonc`. Then pushes that touch only another site don't rebuild this one.
+6. Optional: add `MONDAY_API_TOKEN` as a **secret** (Worker → Settings → Variables and Secrets). Without it, the form runs in stub mode and still accepts leads.
 
-```
-git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- sites/janssen-adolescent-mdd sites/janssen-adolescent-mdd.json src package.json package-lock.json astro.config.mjs netlify.toml
-```
+To deploy from this machine instead: `$env:SITE = "<slug>"; npm run build; npx wrangler deploy` (needs `npx wrangler login` once).
 
-`og:image` uses the site JSON's `url`, or Netlify's deploy URL when `url` is unset.
+`og:image` is absolute only when the site JSON has a `url`. Set it to the Worker's `*.workers.dev` address or the custom domain.
 
 ## Adding a site
 
@@ -115,7 +116,7 @@ How the form behaves:
 - With JS on, the form posts via `fetch`, shows "Please wait...", then goes to `/questionnaire-submitted` (or shows an inline error).
 - Without JS, it does a normal POST and the endpoint answers with a 303 redirect.
 - `/api/submit` checks the required fields, the email format and the Yes/No values, then calls `sendToMonday()`. That function is a **stub**: while `MONDAY_API_TOKEN` is unset or `monday.boardId` starts with `TODO`, it logs the answers (never fields marked `contact`) and accepts the lead. Once both are set, it throws until the real API call is written.
-- The token is read with `astro:env/server` (`getSecret`), so it is never bundled into client code. Copy `.env.example` to `.env` locally.
+- The token is read with `astro:env/server` (`getSecret`), so it is never bundled into client code. Locally, copy `.dev.vars.example` to `.dev.vars`.
 
 ## What changed from the Webflow exports
 

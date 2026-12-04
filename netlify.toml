@@ -1,6 +1,0 @@
-# Shared by every Netlify project that builds from this repo.
-# Each project sets SITE in its own environment variables. Don't set SITE here:
-# this file would override them, and every project would build the same site.
-[build]
-  command = "npm run build"
-  publish = "dist"

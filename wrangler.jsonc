@@ -1,0 +1,13 @@
+// Cloudflare Workers config, shared by every site in this repo.
+// Each site is its own Worker. astro.config.mjs sets CLOUDFLARE_ENV to the
+// SITE slug, so the build picks the matching env below. Add one per new site.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "lorient-study-sites",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+  "env": {
+    "neurocrine-adult-td": { "name": "neurocrine-adult-td" },
+    "janssen-adolescent-mdd": { "name": "janssen-adolescent-mdd" }
+  }
+}

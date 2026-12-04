@@ -1,8 +1,10 @@
-node_modules/
+﻿node_modules/
 dist/
 .astro/
-.netlify/
+.wrangler/
 .env
 .env.*
-!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
 _source/

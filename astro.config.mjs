@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
-import netlify from '@astrojs/netlify';
+import cloudflare from '@astrojs/cloudflare';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -21,18 +21,27 @@ if (!template || !existsSync(templateUrl)) {
   throw new Error(`sites/${site}.json: "template" must name a folder in src/templates/ (got ${JSON.stringify(template)})`);
 }
 
+// Each site deploys as its own Cloudflare Worker, named after its slug. That name
+// comes from the matching env in wrangler.jsonc.
+process.env.CLOUDFLARE_ENV ??= site;
+
 export default defineConfig({
-  // Production URL from the site JSON, else the Netlify deploy URL. Makes og:image
-  // absolute (Facebook needs that).
-  site: url || process.env.URL || undefined,
-  // Pages are prerendered to static HTML and served from Netlify's CDN. Only
-  // /api/submit opts out (prerender = false) and becomes a Netlify Function, so
-  // the Monday.com token stays on the server.
+  // Production URL from the site JSON. Makes og:image absolute (Facebook needs that).
+  site: url || undefined,
+  // Pages are prerendered to static HTML and served as Worker static assets. Only
+  // /api/submit opts out (prerender = false) and runs in the Worker, so the
+  // Monday.com token stays on the server.
   output: 'static',
-  // No edge functions here, so skip their local emulation (it needs a recent Deno).
-  adapter: netlify({ devFeatures: { images: true, environmentVariables: false, edgeFunctions: false } }),
-  // Netlify publishes ./dist; local builds keep one folder per site.
-  outDir: process.env.NETLIFY ? './dist' : `./dist/${site}`,
+  adapter: cloudflare({
+    // Resize images with Sharp at build time; every page is prerendered, so no
+    // Cloudflare Images binding is needed.
+    imageService: 'compile',
+    // Build pages in Node, as before (Sharp and import.meta.glob of images).
+    prerenderEnvironment: 'node',
+  }),
+  // No sessions, so no KV namespace gets provisioned.
+  session: false,
+  outDir: `./dist/${site}`,
   compressHTML: true,
   build: { inlineStylesheets: 'auto' },
   env: {
