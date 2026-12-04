@@ -5,7 +5,8 @@
   "meta": {
     "title": "Study for Depression in Children 12-17 | Compensation for Time & Uber may be Provided",
     "description": "If your child is struggling with depression, then our study may be a good option. Meet with a child psychiatrist for free. Compensation may be available.",
-    "ogImage": "og.png"
+    "ogImage": "og.png",
+    "icon": "icon.png"
   },
   "tracking": {
     "gtmId": "GTM-5VD4TT8",

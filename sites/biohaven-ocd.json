@@ -5,7 +5,8 @@
   "meta": {
     "title": "Get Help with OCD Today",
     "description": "Get the help you need with our OCD study.",
-    "ogImage": "story-mirror.jpg"
+    "ogImage": "story-mirror.jpg",
+    "icon": "icon.png"
   },
   "tracking": {
     "gtmId": "GTM-P4MDM7Z",

@@ -6,8 +6,7 @@
 import { getImage } from 'astro:assets';
 import '../styles/global.css';
 import { baseSite as site, siteImage } from '../lib/site';
-import favicon from '../assets/icons/favicon.png';
-import webclip from '../assets/icons/webclip.svg';
+import defaultFavicon from '../assets/icons/favicon.png';
 
 interface Props {
   title: string;
@@ -22,6 +21,11 @@ const ogImage = site.meta.ogImage
   ? await getImage({ src: await siteImage(site.meta.ogImage), width: 1200, format: 'jpg' })
   : null;
 const ogImageUrl = ogImage && Astro.site ? new URL(ogImage.src, Astro.site).href : ogImage?.src;
+
+// Tab and home-screen icons from the site's square icon. iOS needs a 180px PNG.
+const iconSrc = site.meta.icon ? await siteImage(site.meta.icon) : null;
+const favicon = iconSrc ? await getImage({ src: iconSrc, width: 48, height: 48, format: 'png' }) : defaultFavicon;
+const touchIcon = iconSrc ? await getImage({ src: iconSrc, width: 180, height: 180, format: 'png' }) : null;
 
 // colors.footerAccent -> --c-footer-accent
 const cssVars = Object.entries(site.colors)
@@ -45,7 +49,7 @@ const cssVars = Object.entries(site.colors)
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <link rel="icon" type="image/png" href={favicon.src} />
-    <link rel="apple-touch-icon" href={webclip.src} />
+    {touchIcon && <link rel="apple-touch-icon" sizes="180x180" href={touchIcon.src} />}
     {facebookDomainVerification.map((code) => <meta name="facebook-domain-verification" content={code} />)}
     {
       gtmId && (

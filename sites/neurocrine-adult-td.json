@@ -4,7 +4,8 @@
   "lang": "en",
   "meta": {
     "title": "Get Help with Tardive Dyskinesia (TD) Today",
-    "description": "Living with Tardive Dyskinesia (TD) can be exhausting, frustrating, and isolating. The involuntary movements, the self-consciousness, and the impact on daily life are things many people don’t fully understand — but we do. That’s why we’re conducting a clinical research study focused on adults living with TD, and we’re looking for individuals who may be interested in participating."
+    "description": "Living with Tardive Dyskinesia (TD) can be exhausting, frustrating, and isolating. The involuntary movements, the self-consciousness, and the impact on daily life are things many people don’t fully understand — but we do. That’s why we’re conducting a clinical research study focused on adults living with TD, and we’re looking for individuals who may be interested in participating.",
+    "icon": "icon.png"
   },
   "tracking": {
     "gtmId": "GTM-KN3582C",

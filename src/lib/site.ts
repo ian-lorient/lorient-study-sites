@@ -16,6 +16,12 @@ export interface BaseConfig {
     description: string;
     /** Share image, a file in sites/<slug>/. Resized to 1200px wide JPEG. */
     ogImage?: string;
+    /**
+     * Square image in sites/<slug>/, at least 180px, ideally on a solid background
+     * (iOS shows transparency as black). Becomes the browser-tab and home-screen icons.
+     * Without it, the tab shows the Lorient mark and there's no home-screen icon.
+     */
+    icon?: string;
   };
   tracking: {
     gtmId?: string;

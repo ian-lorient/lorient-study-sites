@@ -66,7 +66,7 @@ In any heading, `*word*` gets the `accent` colour (default `light`) and `\n` is 
 
 - `template`: a folder in `src/templates/`.
 - `url`: the production URL. Optional, but needed for an absolute `og:image`.
-- `meta`: title and description. `ogImage` is an optional share image in the site folder, resized to a 1200px JPEG.
+- `meta`: title and description. `ogImage` is an optional share image in the site folder, resized to a 1200px JPEG. `icon` is an optional square image (at least 180px, on a solid background) that becomes the browser-tab icon and the iPhone home-screen icon. Without it, the tab shows the Lorient mark. The current sites use the BRG emblem, cut from the logo.
 - `tracking`: `gtmId`, `facebookDomainVerification`, `klaviyoCompanyId`. Leave any of them out to disable.
 - `colors`: each key becomes a CSS variable, for example `footerAccent` becomes `--c-footer-accent`. Which keys exist depends on the template.
 - `monday`: `boardId` and `boardName` (the hidden `board_name` field).

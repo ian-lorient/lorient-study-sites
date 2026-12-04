@@ -5,7 +5,8 @@
   "meta": {
     "title": "Get Help with Depression Today",
     "description": "There is hope for a brighter tomorrow. Get assistance with your depression with our study.",
-    "ogImage": "story-mirror.jpg"
+    "ogImage": "story-mirror.jpg",
+    "icon": "icon.png"
   },
   "tracking": {
     "gtmId": "GTM-KN3582C",
