@@ -1,0 +1,388 @@
+---
+import { site } from '../config';
+import { fields } from '../form';
+import { telHref } from '../../../lib/site';
+import Highlight from './Highlight.astro';
+
+const { questionnaire: q, org } = site;
+const questions = fields.filter((f) => f.type === 'yes-no');
+const details = fields.filter((f) => f.type !== 'yes-no');
+---
+
+<section id="questionnaire" class="section-pad band-sand questionnaire" data-form-section>
+  <div class="container grid-12">
+    <div class="intro">
+      <h2 class="display-md">
+        <Highlight text={q.heading} />
+        {q.headingSerif && <span class="it line"><Highlight text={q.headingSerif} /></span>}
+      </h2>
+      {q.prompt && <p class="lead">{q.prompt}</p>}
+      <ul class="meta">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"
+            ><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path
+              d="M12 7v5l3 2"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"></path></svg
+          >
+          Takes about 2 minutes
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"
+            ><path
+              fill="currentColor"
+              d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"
+            ></path></svg
+          >
+          <span>Prefer to talk? <a href={telHref(org.phone)} class="phone-link">{org.phone}</a></span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <form method="post" action="/api/submit" data-study-form>
+        <h3 class="group-title"><span class="step">1</span> A few quick questions</h3>
+        <ol class="questions">
+          {
+            questions.map((field) => (
+              <li>
+                <fieldset class="question">
+                  <legend>
+                    {field.label}
+                    {field.hint && <span class="hint">{field.hint}</span>}
+                  </legend>
+                  <div class="choices">
+                    <label class="choice">
+                      <input type="radio" name={field.name} value="Yes" required={field.required} />
+                      <span>Yes</span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name={field.name} value="No" />
+                      <span>No</span>
+                    </label>
+                  </div>
+                  {field.note && <p class="note">{field.note}</p>}
+                </fieldset>
+              </li>
+            ))
+          }
+        </ol>
+
+        <h3 class="group-title"><span class="step">2</span> How can we reach you?</h3>
+        <div class="details">
+          {
+            details.map((field) => (
+              <div class:list={['field', { wide: field.name === 'full_name' }]}>
+                <label for={`f-${field.name}`}>
+                  {field.label}
+                  {!field.required && <span class="optional">(optional)</span>}
+                </label>
+                {field.type === 'select' ? (
+                  <select id={`f-${field.name}`} name={field.name} required={field.required}>
+                    <option value="">Select one...</option>
+                    {field.options?.map((option) => (
+                      <option value={option}>{option}</option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    id={`f-${field.name}`}
+                    name={field.name}
+                    type={field.type as 'text' | 'email' | 'tel'}
+                    autocomplete={field.autocomplete}
+                    inputmode={field.type === 'tel' ? 'tel' : field.name === 'zip' ? 'numeric' : undefined}
+                    maxlength="256"
+                    required={field.required}
+                  />
+                )}
+              </div>
+            ))
+          }
+        </div>
+
+        <input type="hidden" name="source" value="" data-source />
+        <input type="hidden" name="board_name" value={site.monday.boardName} />
+
+        <button type="submit" class="btn submit" data-label={q.submitLabel} data-wait={q.submittingLabel}>
+          {q.submitLabel}
+        </button>
+        <p class="error" role="alert" hidden data-error>{q.errorMessage}</p>
+        <p class="fine">
+          Your answers go to our study team. <a href="/privacy-policy">Privacy Policy</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../../lib/study-form';
+</script>
+
+<style>
+  .questionnaire {
+    scroll-margin-top: 0;
+  }
+
+  .grid-12 {
+    align-items: start;
+  }
+
+  .intro {
+    grid-column: 1 / span 4;
+    display: grid;
+    gap: var(--space-3);
+    position: sticky;
+    top: var(--space-4);
+  }
+
+  .meta {
+    display: grid;
+    gap: 12px;
+    margin: var(--space-1) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+  }
+
+  .meta li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .meta svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+  }
+
+  .card {
+    grid-column: 6 / span 7;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+
+  .group-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 var(--space-3);
+    color: var(--c-dark);
+    font-family: var(--font-serif);
+    font-size: var(--display-sm);
+    font-weight: 450;
+    line-height: 1.2;
+  }
+
+  .group-title:not(:first-child) {
+    margin-top: var(--space-5);
+  }
+
+  .step {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .questions {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Padding on the item, not the fieldset: a legend ignores fieldset padding-top. */
+  .questions li {
+    padding: var(--space-3) 0;
+  }
+
+  .questions li:first-child {
+    padding-top: 0;
+  }
+
+  .questions li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .question {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+    margin-bottom: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .hint {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .choices {
+    display: flex;
+    gap: 12px;
+  }
+
+  .choice {
+    position: relative;
+    flex: 0 1 140px;
+    cursor: pointer;
+  }
+
+  /* The radio stays in the page for keyboard and screen readers; the pill is what shows. */
+  .choice input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .choice span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    font-weight: 600;
+    transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+  }
+
+  .choice:hover span {
+    border-color: var(--accent);
+  }
+
+  .choice input:checked + span {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+  }
+
+  .choice input:checked + span::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .choice input:focus-visible + span {
+    outline: 3px solid color-mix(in srgb, var(--c-highlight), transparent 50%);
+    outline-offset: 2px;
+  }
+
+  .note {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-style: italic;
+  }
+
+  .details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-2);
+  }
+
+  .field.wide {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .optional {
+    margin-left: 6px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  input:not([type='radio']),
+  select {
+    display: block;
+    width: 100%;
+    height: 54px;
+    padding: 0 16px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    color: var(--c-ink);
+    font: inherit;
+    font-size: 17px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input:not([type='radio']):focus,
+  select:focus {
+    border-color: var(--accent);
+    outline: 0;
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  .submit {
+    width: 100%;
+    margin-top: var(--space-5);
+    font-size: 19px;
+  }
+
+  .error {
+    margin-top: var(--space-2);
+    padding: 12px var(--space-2);
+    border-radius: var(--radius-sm);
+    background: #fde4df;
+    color: #7a2414;
+    text-align: center;
+  }
+
+  .fine {
+    margin-top: var(--space-2);
+    color: var(--muted);
+    font-size: 15px;
+    text-align: center;
+  }
+
+  @media (max-width: 991px) {
+    .intro {
+      grid-column: 1 / -1;
+      position: static;
+    }
+    .card { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 767px) {
+    .card {
+      margin-inline: calc(var(--gutter) * -0.5);
+      padding: var(--space-4) var(--space-3);
+    }
+    .choice { flex: 1 1 0; }
+    .details { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+/*
+  Phones only: a bar at the bottom of the screen with the CTA and a call button.
+  Hidden while the hero or the form is on screen, so it never covers either.
+*/
+import { site } from '../config';
+import { telHref } from '../../../lib/site';
+
+const { hero, org } = site;
+---
+
+<div class="sticky" data-sticky-cta hidden>
+  <a href="#questionnaire" class="btn">{hero.ctaLabel}</a>
+  <a href={telHref(org.phone)} class="call" aria-label={`Call ${org.phone}`}>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"
+      ></path>
+    </svg>
+  </a>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
+  const watched = [...document.querySelectorAll('[data-hero], [data-form-section]')];
+  if (bar && watched.length) {
+    const onScreen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target);
+      bar.classList.toggle('show', onScreen.size === 0);
+    });
+    watched.forEach((el) => io.observe(el));
+    bar.hidden = false;
+  }
+</script>
+
+<style>
+  .sticky {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    /* Room for the bar, so it never covers the end of the footer. */
+    :global(body) {
+      padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    }
+
+    .sticky {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      display: flex;
+      gap: var(--space-1);
+      padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+      background: color-mix(in srgb, var(--paper), transparent 6%);
+      box-shadow: 0 -8px 24px -12px rgb(70 45 20 / 0.3);
+      backdrop-filter: blur(8px);
+      transform: translateY(110%);
+      transition: transform 0.25s ease;
+    }
+
+    .sticky[hidden] {
+      display: none;
+    }
+
+    .sticky.show {
+      transform: none;
+    }
+
+    .btn {
+      flex: 1;
+      min-height: 52px;
+    }
+
+    .call {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--c-dark);
+      color: var(--c-cream);
+    }
+
+    .call svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+</style>

@@ -6,7 +6,8 @@
 //
 // Rules for each changed file:
 //   sites/<slug>.json, sites/<slug>/...   that site
-//   src/templates/<name>/...              every site using that template
+//   src/templates/<name>/...              every site using that template (or one that
+//                                         builds on it, see TEMPLATE_DEPS)
 //   README.md, .github/, .gitignore, ...  nothing (see IGNORED)
 //   anything else (src/, config, deps)    every site
 //
@@ -15,7 +16,10 @@
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, readdirSync, readFileSync } from 'node:fs';
 
-const IGNORED = [/^README\.md$/, /^\.github\//, /^\.gitignore$/, /^\.dev\.vars\.example$/, /^\.vscode\//];
+// Templates that import from another template's folder: a change there affects them too.
+const TEMPLATE_DEPS = { 'adult-warm': ['adult'] };
+
+const IGNORED =[/^README\.md$/, /^\.github\//, /^\.gitignore$/, /^\.dev\.vars\.example$/, /^\.vscode\//];
 
 const sites = Object.fromEntries(
   readdirSync('sites')
@@ -43,7 +47,9 @@ function affected(base, head) {
     }
     const template = file.match(/^src\/templates\/([^/]+)\//);
     if (template) {
-      for (const [slug, t] of Object.entries(sites)) if (t === template[1]) out.add(slug);
+      for (const [slug, t] of Object.entries(sites)) {
+        if (t === template[1] || TEMPLATE_DEPS[t]?.includes(template[1])) out.add(slug);
+      }
       continue;
     }
     return all; // shared code or config

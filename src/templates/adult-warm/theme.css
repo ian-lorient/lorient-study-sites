@@ -1,0 +1,193 @@
+/* adult-warm: fonts, palette, shared pieces. Loaded by this template's Layout only. */
+
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/fraunces/wght-italic.css';
+@import '@fontsource-variable/figtree';
+
+:root {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-serif: 'Fraunces Variable', Georgia, serif;
+
+  /* Warm neutrals, built from the site's cream and highlight colours. */
+  --paper: var(--c-cream);
+  --sand: color-mix(in srgb, var(--c-cream), var(--c-highlight) 10%);
+  --card: #fff;
+  --line: color-mix(in srgb, var(--c-ink), transparent 86%);
+  --muted: color-mix(in srgb, var(--c-ink), var(--c-cream) 30%);
+  --accent: var(--c-highlight);
+  --accent-hover: color-mix(in srgb, var(--c-highlight), #000 18%);
+  --accent-soft: color-mix(in srgb, var(--c-highlight), #fff 85%);
+
+  --radius-lg: 28px;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 1px 2px rgb(70 45 20 / 0.06), 0 18px 40px -18px rgb(70 45 20 / 0.28);
+
+  /* Serif headings read large, so the top end is calmer than adult's. */
+  --display-sm: clamp(22px, 1vw + 17px, 30px);
+  --display-md: clamp(30px, 2.4vw + 18px, 54px);
+  --display-lg: clamp(36px, 3.4vw + 20px, 70px);
+}
+
+body {
+  background: var(--paper);
+  color: var(--c-ink);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+/* ---------- Headings ---------- */
+
+.display-sm,
+.display-md,
+.display-lg {
+  color: var(--c-dark);
+  font-family: var(--font-serif);
+  font-weight: 450;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.display-lg { font-size: var(--display-lg); line-height: 1.04; }
+.display-md { font-size: var(--display-md); line-height: 1.08; }
+.display-sm { font-size: var(--display-sm); line-height: 1.2; }
+
+/* Site JSON headings are often lower case (adult uppercases them). */
+.display-sm::first-letter,
+.display-md::first-letter,
+.display-lg::first-letter {
+  text-transform: uppercase;
+}
+
+/* *highlighted* words: italic in the warm accent. */
+.hl {
+  color: var(--accent);
+  font-style: italic;
+}
+
+/* ~serif~ words (already serif here): italic. */
+.it {
+  font-style: italic;
+}
+
+/* headingSerif: a second line of the heading. */
+.line {
+  display: block;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: var(--text-md);
+  line-height: 1.55;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--accent-hover);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s;
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--c-highlight), transparent 50%);
+  outline-offset: 3px;
+}
+
+.phone-link {
+  color: var(--c-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--c-highlight), transparent 50%);
+  text-underline-offset: 4px;
+}
+
+/* ---------- Bands and photos ---------- */
+
+/* --surface is the colour of cards inside the band, so they always stand out. */
+.band-paper { background: var(--paper); --surface: var(--card); }
+.band-sand { background: var(--sand); --surface: var(--card); }
+.band-card { background: var(--card); --surface: var(--paper); }
+
+.rounded-photo {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--sand);
+}
+
+.rounded-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.section-head {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 40rem;
+  margin-bottom: var(--stack);
+}
+
+.section-head.center {
+  margin-inline: auto;
+  text-align: center;
+}

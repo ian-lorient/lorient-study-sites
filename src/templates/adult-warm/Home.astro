@@ -1,0 +1,44 @@
+---
+import Layout from './Layout.astro';
+import Hero from './components/Hero.astro';
+import Questionnaire from './components/Questionnaire.astro';
+import Story from './components/Story.astro';
+import Checklist from './components/Checklist.astro';
+import Testimonials from './components/Testimonials.astro';
+import Statement from './components/Statement.astro';
+import Video from './components/Video.astro';
+import CtaBand from './components/CtaBand.astro';
+import AboutOrg from './components/AboutOrg.astro';
+import StickyCta from './components/StickyCta.astro';
+import { site } from './config';
+
+// The form always sits right under the hero here, so its place in `sections` is skipped.
+// The rest alternate between the paper and white bands.
+const sections = site.sections
+  .filter((s) => s.type !== 'questionnaire')
+  .map((section, i) => ({ section, band: i % 2 === 0 ? 'paper' : 'card' }));
+---
+
+<Layout title={site.meta.title} description={site.meta.description}>
+  <Hero />
+  <Questionnaire />
+  {
+    sections.map(({ section, band }) => {
+      switch (section.type) {
+        case 'story':
+          return <Story section={section} band={band} />;
+        case 'checklist':
+          return <Checklist section={section} band={band} />;
+        case 'testimonials':
+          return <Testimonials section={section} band={band} />;
+        case 'statement':
+          return <Statement section={section} band={band} />;
+        case 'video':
+          return <Video section={section} band={band} />;
+      }
+    })
+  }
+  <CtaBand />
+  <AboutOrg />
+  <StickyCta slot="after-footer" />
+</Layout>

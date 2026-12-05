@@ -1,0 +1,101 @@
+---
+import { Picture } from 'astro:assets';
+import { siteImage } from '../../../lib/site';
+import type { TestimonialsSection } from '../config';
+import Highlight from './Highlight.astro';
+
+interface Props {
+  section: TestimonialsSection;
+  band: string;
+}
+
+const { section, band } = Astro.props;
+const quotes = await Promise.all(section.quotes.map(async (q) => ({ ...q, photo: await siteImage(q.image) })));
+---
+
+<section class:list={['section-pad testimonials', `band-${band}`]}>
+  <div class="container">
+    <div class="section-head center">
+      <h2 class="display-md"><Highlight text={section.heading} /></h2>
+    </div>
+    <div class="quotes">
+      {
+        quotes.map((q) => (
+          <figure class="quote">
+            <span class="mark" aria-hidden="true">
+              “
+            </span>
+            <blockquote>{q.quote}</blockquote>
+            <figcaption>
+              <Picture src={q.photo} alt={q.imageAlt} formats={['avif', 'webp']} widths={[64, 128]} sizes="56px" />
+              <span>
+                <strong>{q.name}</strong>
+                <span class="detail">{q.detail}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .quotes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: var(--grid-gap);
+  }
+
+  .quote {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  .mark {
+    height: 0.5em;
+    color: var(--accent);
+    font-family: var(--font-serif);
+    font-size: 72px;
+    line-height: 0.9;
+  }
+
+  blockquote {
+    flex: 1;
+    margin: 0;
+    color: var(--c-dark);
+    font-family: var(--font-serif);
+    font-size: var(--display-sm);
+    font-style: italic;
+    line-height: 1.35;
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--text-sm);
+    line-height: 1.35;
+  }
+
+  figcaption :global(img) {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  figcaption > span {
+    display: grid;
+  }
+
+  .detail {
+    color: var(--muted);
+  }
+</style>

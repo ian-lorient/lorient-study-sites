@@ -1,0 +1,102 @@
+---
+import { Picture } from 'astro:assets';
+import { siteImage } from '../../../lib/site';
+import { site, type StorySection } from '../config';
+import Highlight from './Highlight.astro';
+import Arrow from './Arrow.astro';
+
+interface Props {
+  section: StorySection;
+  band: string;
+}
+
+const { section, band } = Astro.props;
+const photo = await siteImage(section.image);
+---
+
+<section class:list={['section-pad story', `band-${band}`, { flip: section.photo === 'right' }]}>
+  <div class="container grid-12">
+    <div class="photo rounded-photo">
+      <Picture
+        src={photo}
+        alt={section.imageAlt}
+        formats={['avif', 'webp']}
+        widths={[480, 720, 960]}
+        sizes="(max-width: 767px) 92vw, 40vw"
+      />
+    </div>
+    <div class="copy">
+      <h2 class="display-md"><Highlight text={section.heading} /></h2>
+      <div class:list={['text', { 'drop-cap': section.dropCap }]}>
+        {section.paragraphs.map((text) => <p>{text}</p>)}
+      </div>
+      {
+        section.cta && (
+          <div class="cta">
+            <p>{section.cta}</p>
+            <a href="#questionnaire" class="btn">
+              {site.hero.ctaLabel} <Arrow />
+            </a>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid-12 {
+    align-items: center;
+  }
+
+  .photo {
+    grid-column: 1 / span 5;
+    aspect-ratio: 4 / 5;
+  }
+
+  .copy {
+    grid-column: 7 / span 6;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .flip .photo { grid-column: 8 / span 5; order: 2; }
+  .flip .copy { grid-column: 1 / span 6; }
+
+  .text {
+    display: grid;
+    gap: var(--space-2);
+    color: var(--muted);
+    font-size: var(--text-md);
+    line-height: 1.6;
+  }
+
+  .drop-cap p:first-child::first-letter {
+    float: left;
+    margin: 6px 12px 0 0;
+    color: var(--accent);
+    font-family: var(--font-serif);
+    font-size: 4.2em;
+    font-weight: 500;
+    line-height: 0.8;
+  }
+
+  .cta {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+    margin-top: var(--space-1);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line);
+    font-weight: 600;
+  }
+
+  @media (max-width: 767px) {
+    .photo,
+    .flip .photo {
+      order: -1;
+      aspect-ratio: 3 / 2;
+    }
+    .cta .btn { width: 100%; }
+  }
+</style>

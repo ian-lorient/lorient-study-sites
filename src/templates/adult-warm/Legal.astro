@@ -1,0 +1,59 @@
+---
+/* A text page (the privacy policy): title on a sand band, then the text on paper. */
+import Layout from './Layout.astro';
+import { site } from './config';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<Layout title={`${title} | ${site.org.name}`} description={site.meta.description} noindex>
+  <section class="band-sand title-band">
+    <div class="container">
+      <h1 class="display-lg">{title}</h1>
+    </div>
+  </section>
+  <section class="section-pad band-paper">
+    <div class="container grid-12">
+      <div class="prose"><slot /></div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .title-band {
+    padding-block: var(--space-7) var(--space-6);
+  }
+
+  .prose {
+    grid-column: 2 / span 9;
+    display: grid;
+    gap: var(--space-3);
+    line-height: 1.7;
+  }
+
+  .prose :global(h2) {
+    margin-top: var(--space-4);
+    color: var(--c-dark);
+    font-family: var(--font-serif);
+    font-size: var(--display-sm);
+    font-weight: 450;
+    line-height: 1.25;
+  }
+
+  .prose :global(a) {
+    color: var(--c-dark);
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 991px) {
+    .prose { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 767px) {
+    .title-band { padding-block: var(--space-5); }
+  }
+</style>

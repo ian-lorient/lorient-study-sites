@@ -5,6 +5,7 @@ Astro templates for single-page clinical-study landing sites. Each site is a JSO
 | Template | Look | Sites |
 | --- | --- | --- |
 | `adult` | Giant uppercase headlines on a dark photo hero, General Sans | `neurocrine-adult-td`, `livanova-depression`, `biohaven-ocd`, `maplight-autism` |
+| `adult-warm` | Warm and human: cream and terracotta, Fraunces serif headings, Figtree body, form straight under the hero, sticky mobile CTA. Reads the same JSON as `adult` | none yet (preview any adult site with `TEMPLATE=adult-warm`) |
 | `children` | Split hero on a warm band, pixel-square decorations, Eudoxus Sans | `janssen-adolescent-mdd` |
 
 ## Quick start
@@ -17,6 +18,8 @@ $env:SITE = "neurocrine-adult-td"   # or janssen-adolescent-mdd
 npm run dev        # http://localhost:4321
 npm run build      # astro check + build to dist/<slug>/
 ```
+
+To see a site in another template without editing its JSON, set `TEMPLATE` too, for example `$env:TEMPLATE = "adult-warm"` (clear it with `Remove-Item Env:TEMPLATE`). It only affects local builds; deploys use the JSON's `template`.
 
 Astro runs one dev server per project. To switch sites, stop it, then set `SITE` and run `npm run dev` again (or `npm run dev -- --force`). The dev server also runs `/api/submit`, so the whole form flow can be tested locally.
 
@@ -72,6 +75,17 @@ An adult site lists the sections after its hero in order under `sections`. Each 
 A section on the same band as the one above it drops its top padding, so the band reads as one block.
 
 In any heading, `*word*` gets the `accent` colour (default `light`), `~words~` switches to the serif face (it can contain `*accent*` words, as in `~*autism*~`), and `\n` is a line break. `hero.headingSerif` and `questionnaire.headingSerif` add a serif line (highlights work there too), `hero.subheading` is optional, `org.phoneLabel` and `org.email` are optional footer lines, and `hero.intro` adds copy with an arrow button over the hero photo. `questionnaire.contact` swaps state for zip (`"location": "zip"`) and adds a preferred-contact-method select (`"askContactMethod": true`). The optional colours `accent` and `mid` default to `light`, and `mid` also colours the about band (default `cream`). `accentOnLight` is the highlight colour on the light band (checklist, form), for when `accent` washes out there; it defaults to `accent`.
+
+### adult-warm
+
+Uses the adult content shape unchanged (its `config.ts` re-exports adult's types, and `form.ts` re-exports adult's fields), so switching a site is one line: `"template": "adult-warm"`. That also makes it easy to A/B the two templates on the same ad traffic. How it reads the same JSON differently:
+
+- The form always comes straight after the hero. A `{ "type": "questionnaire" }` entry in `sections` is skipped.
+- Sections alternate between cream and white bands. A closing "See if this study is right for you" panel and the about band come after them.
+- `\n` in headings is read as a space (serif headings wrap better on their own), and a lower-case first letter is capitalised. `*word*` is italic in the accent colour, `~words~` is italic, and `headingSerif` becomes an italic second line.
+- `loader` is ignored.
+- Colours used: `dark` (headings, header, footer), `cream` (page), `ink` (text), and `highlight` (accent, buttons). The logo sits on `dark`, so it must be legible on a dark background.
+- On phones, a bar with the CTA and a call button appears at the bottom once the hero and the form are off screen.
 
 ### Privacy policy
 

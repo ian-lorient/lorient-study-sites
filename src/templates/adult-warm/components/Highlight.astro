@@ -1,0 +1,27 @@
+---
+/*
+  Renders heading text from the site JSON (same markup as the adult template):
+    *words*  italic in the accent colour
+    ~words~  italic (may contain *accent* words)
+    \n       read as a space: serif headings wrap better on their own
+*/
+interface Props {
+  text: string;
+}
+
+type Part = { text: string; hl: boolean; it: boolean };
+
+const parse = (line: string, it = false): Part[] =>
+  line
+    .split(/(~[^~]+~|\*[^*]+\*)/)
+    .filter(Boolean)
+    .flatMap((part) => {
+      if (part.length > 2 && part.startsWith('~') && part.endsWith('~')) return parse(part.slice(1, -1), true);
+      if (part.length > 2 && part.startsWith('*') && part.endsWith('*')) return [{ text: part.slice(1, -1), hl: true, it }];
+      return [{ text: part, hl: false, it }];
+    });
+
+const parts = parse(Astro.props.text.replace(/\s*\n\s*/g, ' '));
+---
+
+{parts.map((p) => (p.hl || p.it ? <span class:list={{ hl: p.hl, it: p.it }}>{p.text}</span> : p.text))}

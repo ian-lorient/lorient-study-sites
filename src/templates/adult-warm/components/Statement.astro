@@ -1,0 +1,45 @@
+---
+import type { StatementSection } from '../config';
+import Highlight from './Highlight.astro';
+
+interface Props {
+  section: StatementSection;
+  band: string;
+}
+
+const { section, band } = Astro.props;
+---
+
+<section class:list={['section-pad statement', `band-${band}`]}>
+  <div class="container">
+    <div class="panel">
+      <h2 class="display-md"><Highlight text={section.heading} /></h2>
+      <p class="lead">{section.text}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+    padding: var(--space-7) var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--accent-soft);
+    text-align: center;
+  }
+
+  h2,
+  .lead {
+    max-width: 44rem;
+  }
+
+  .lead {
+    color: var(--c-ink);
+  }
+
+  @media (max-width: 767px) {
+    .panel { padding: var(--space-5) var(--space-3); }
+  }
+</style>

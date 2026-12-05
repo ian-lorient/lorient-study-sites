@@ -1,0 +1,129 @@
+---
+import { Picture } from 'astro:assets';
+import { siteImage, telHref } from '../../../lib/site';
+import { site } from '../config';
+import Highlight from './Highlight.astro';
+import Arrow from './Arrow.astro';
+
+const { hero, org, study } = site;
+const photo = await siteImage(hero.backgroundImage);
+---
+
+<section class="hero" data-hero>
+  <div class="container grid-12">
+    <div class="copy">
+      <p class="eyebrow">Clinical research study · {study.location}</p>
+      <h1 class="display-lg">
+        <Highlight text={hero.heading} />
+        {hero.headingSerif && <span class="it line"><Highlight text={hero.headingSerif} /></span>}
+      </h1>
+      {hero.subheading && <p class="lead sub">{hero.subheading}</p>}
+      {hero.intro && <div class="intro">{hero.intro.map((text) => <p>{text}</p>)}</div>}
+      <div class="actions">
+        <a href="#questionnaire" class="btn">{hero.ctaLabel} <Arrow /></a>
+        <p class="or">or call <a href={telHref(org.phone)} class="phone-link">{org.phone}</a></p>
+      </div>
+    </div>
+
+    <div class="visual">
+      <span class="blob" aria-hidden="true"></span>
+      <div class="rounded-photo arch">
+        <Picture
+          src={photo}
+          alt=""
+          formats={['avif', 'webp']}
+          widths={[480, 720, 960, 1280]}
+          sizes="(max-width: 767px) 92vw, 42vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-7) var(--space-7);
+    overflow: clip;
+    background: var(--paper);
+  }
+
+  .grid-12 {
+    align-items: center;
+  }
+
+  .copy {
+    grid-column: 1 / span 6;
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+  }
+
+  .sub {
+    max-width: 34rem;
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 34rem;
+    color: var(--muted);
+    font-size: var(--text-md);
+    line-height: 1.55;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin-top: var(--space-1);
+  }
+
+  .or {
+    color: var(--muted);
+  }
+
+  .visual {
+    grid-column: 8 / span 5;
+    position: relative;
+  }
+
+  /* Soft warm circle behind the photo. */
+  .blob {
+    position: absolute;
+    inset: auto -8% -6% auto;
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--sand);
+  }
+
+  .arch {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+
+  @media (max-width: 991px) {
+    .copy { grid-column: 1 / span 7; }
+    .visual { grid-column: 8 / -1; }
+  }
+
+  /* Phones: a short photo first, then the copy, so the form is close. */
+  @media (max-width: 767px) {
+    .hero { padding-block: var(--space-3) var(--space-5); }
+    .visual { order: -1; }
+    .blob { display: none; }
+    .arch {
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-lg);
+      box-shadow: none;
+    }
+    .copy { gap: var(--space-2); }
+    .actions .btn { width: 100%; }
+    .or { width: 100%; text-align: center; }
+  }
+</style>

@@ -14,8 +14,11 @@ if (!existsSync(configUrl)) {
   throw new Error(`No site config found at sites/${site}.json`);
 }
 
-// Which template that site uses: src/templates/<template>/.
-const { template, url } = JSON.parse(readFileSync(configUrl, 'utf8'));
+// Which template that site uses: src/templates/<template>/. TEMPLATE=<name> overrides
+// it for a local preview, e.g. to see a site in another template with the same JSON.
+const json = JSON.parse(readFileSync(configUrl, 'utf8'));
+const { url } = json;
+const template = process.env.TEMPLATE || json.template;
 const templateUrl = new URL(`./src/templates/${template}/`, import.meta.url);
 if (!template || !existsSync(templateUrl)) {
   throw new Error(`sites/${site}.json: "template" must name a folder in src/templates/ (got ${JSON.stringify(template)})`);

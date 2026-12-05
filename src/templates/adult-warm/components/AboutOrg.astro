@@ -1,0 +1,38 @@
+---
+import { site } from '../config';
+import Highlight from './Highlight.astro';
+
+const { aboutOrg } = site;
+---
+
+<section class="section-pad band-sand about">
+  <div class="container grid-12">
+    <h2 class="display-md"><Highlight text={aboutOrg.heading} /></h2>
+    <div class="text">
+      {aboutOrg.paragraphsHtml.map((html) => <p set:html={html} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  h2 {
+    grid-column: 1 / span 5;
+  }
+
+  .text {
+    grid-column: 7 / span 6;
+    display: grid;
+    gap: var(--space-2);
+    font-size: var(--text-md);
+    line-height: 1.6;
+  }
+
+  .text :global(strong) {
+    color: var(--c-dark);
+  }
+
+  @media (max-width: 991px) {
+    h2 { grid-column: 1 / -1; }
+    .text { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+/* Closing prompt after the content, pointing back up to the form. */
+import { site } from '../config';
+import { telHref } from '../../../lib/site';
+import Arrow from './Arrow.astro';
+
+const { hero, org } = site;
+---
+
+<section class="section-pad band-paper cta-band">
+  <div class="container">
+    <div class="panel">
+      <h2 class="display-md">See if this study is <span class="hl">right for you</span></h2>
+      <p>It only takes a couple of minutes, and there's no obligation to take part.</p>
+      <div class="actions">
+        <a href="#questionnaire" class="btn">{hero.ctaLabel} <Arrow /></a>
+        <a href={telHref(org.phone)} class="call">or call {org.phone}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+    padding: var(--space-7) var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--c-dark);
+    color: var(--c-cream);
+    text-align: center;
+  }
+
+  h2 {
+    color: var(--c-cream);
+  }
+
+  /* The accent is too dark on navy, so lighten it here. */
+  .hl {
+    color: color-mix(in srgb, var(--c-highlight), #fff 45%);
+  }
+
+  p {
+    max-width: 34rem;
+    font-size: var(--text-md);
+    opacity: 0.85;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin-top: var(--space-1);
+  }
+
+  .call {
+    color: inherit;
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 767px) {
+    .panel { padding: var(--space-6) var(--space-3); }
+    .actions .btn { width: 100%; }
+  }
+</style>

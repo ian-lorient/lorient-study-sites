@@ -1,0 +1,91 @@
+---
+import { Picture } from 'astro:assets';
+import Layout from './Layout.astro';
+import { siteImage, telHref } from '../../lib/site';
+import { site } from './config';
+
+const { thankYou } = site;
+const phone = thankYou.phone ?? site.org.phone;
+const photo = await siteImage(thankYou.image);
+---
+
+<Layout title={thankYou.title} description={site.meta.description} noindex>
+  <section class="section-pad band-paper thank-you">
+    <div class="container grid-12">
+      <div class="content">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 20 20">
+            <path
+              d="m5 10.5 3.2 3L15 6.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </span>
+        <h1 class="display-lg">{thankYou.title}</h1>
+        <p class="lead">{thankYou.message}</p>
+        <p>
+          If you have any questions in the meantime, please call
+          <a href={telHref(phone)} class="phone-link">{phone}</a>.
+        </p>
+      </div>
+      <div class="photo rounded-photo">
+        <Picture
+          src={photo}
+          alt=""
+          formats={['avif', 'webp']}
+          widths={[480, 720, 960]}
+          sizes="(max-width: 767px) 92vw, 40vw"
+        />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .thank-you {
+    min-height: 70vh;
+  }
+
+  .grid-12 {
+    align-items: center;
+  }
+
+  .content {
+    grid-column: 1 / span 6;
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+  }
+
+  .badge {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .badge svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .photo {
+    grid-column: 8 / span 5;
+    aspect-ratio: 4 / 5;
+    border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+  }
+
+  @media (max-width: 767px) {
+    .photo {
+      order: -1;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-lg);
+    }
+  }
+</style>
