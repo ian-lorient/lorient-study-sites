@@ -8,6 +8,8 @@
 //   sites/<slug>.json, sites/<slug>/...   that site
 //   src/templates/<name>/...              every site using that template (or one that
 //                                         builds on it, see TEMPLATE_DEPS)
+//   wrangler.jsonc                        the sites whose "env" entry changed; a change
+//                                         anywhere else in the file means every site
 //   README.md, .github/, .gitignore, ...  nothing (see IGNORED)
 //   anything else (src/, config, deps)    every site
 //
@@ -28,6 +30,30 @@ const sites = Object.fromEntries(
 );
 const all = Object.keys(sites).sort();
 
+// wrangler.jsonc at a commit, parsed. Only whole-line // comments are stripped,
+// so a comment after a value makes this fail (and the caller deploy everything).
+function readWrangler(sha) {
+  try {
+    const text = execFileSync('git', ['show', `${sha}:wrangler.jsonc`], { encoding: 'utf8' });
+    return JSON.parse(text.replace(/^\s*\/\/.*$/gm, ''));
+  } catch {
+    return null;
+  }
+}
+
+// Slugs whose env entry was added, removed or changed. null when anything outside
+// "env" changed too (or the file can't be read), which affects every site.
+function wranglerEnvChanges(base, head) {
+  const a = readWrangler(base);
+  const b = readWrangler(head);
+  if (!a || !b) return null;
+  const { env: envA = {}, ...restA } = a;
+  const { env: envB = {}, ...restB } = b;
+  if (JSON.stringify(restA) !== JSON.stringify(restB)) return null;
+  const slugs = new Set([...Object.keys(envA), ...Object.keys(envB)]);
+  return [...slugs].filter((s) => JSON.stringify(envA[s]) !== JSON.stringify(envB[s]));
+}
+
 function affected(base, head) {
   // A new branch or a rewritten history has no usable base: deploy everything.
   if (!base || /^0+$/.test(base)) return all;
@@ -43,6 +69,12 @@ function affected(base, head) {
     const site = file.match(/^sites\/([^/]+?)(?:\.json$|\/)/);
     if (site) {
       if (sites[site[1]]) out.add(site[1]); // a deleted site has nothing to deploy
+      continue;
+    }
+    if (file === 'wrangler.jsonc') {
+      const changed = wranglerEnvChanges(base, head);
+      if (!changed) return all;
+      changed.filter((slug) => sites[slug]).forEach((slug) => out.add(slug));
       continue;
     }
     const template = file.match(/^src\/templates\/([^/]+)\//);
