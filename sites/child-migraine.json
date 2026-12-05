@@ -1,0 +1,96 @@
+{
+  "slug": "child-migraine",
+  "template": "children",
+  "lang": "en",
+  "meta": {
+    "title": "Migraine Study for Children Ages 6-17 | Compensation for Time & Uber may be Provided",
+    "description": "If your child is struggling with constant migraines, then our study may be a good option. Meet with a child psychiatrist for free. Compensation may be available.",
+    "ogImage": "og.jpg",
+    "icon": "icon.png"
+  },
+  "tracking": {
+    "gtmId": "GTM-TJ48DF2",
+    "facebookDomainVerification": ["3rjgwrz87ux1lbcamz7xprwqz2qi9w"]
+  },
+  "colors": {
+    "ink": "#1b222b",
+    "warm": "#ffedd7",
+    "cool": "#bde5fe",
+    "surface": "#efefef",
+    "paper": "#ffffff"
+  },
+  "org": {
+    "name": "Baber Research Group",
+    "logo": "logo.png",
+    "logoAlt": "Baber Research Group",
+    "address": ["1460 Bond Street", "Suite 130", "Naperville, Illinois 60563"],
+    "phone": "630-272-4844",
+    "email": "Freeda@BaberResearchGroup.com"
+  },
+  "study": {
+    "location": "Naperville, IL"
+  },
+  "nav": {
+    "ctaLabel": "Contact us",
+    "ctaHref": "#contact"
+  },
+  "hero": {
+    "heading": "Is Your Child Suffering from Migraine Headaches?",
+    "subheading": "Consider a BRG Research Study",
+    "paragraphs": [
+      "As a parent, your child's migraine headaches can be debilitating & difficult to manage for them. At BRG, we understand how frustrating this can be.",
+      "Our migraine study for children + teens may be the right fit for you."
+    ],
+    "ctaLabel": "Get Started",
+    "image": "hero.jpg",
+    "imageAlt": "Mother holding her young son close as he rests his head on her"
+  },
+  "lookingFor": {
+    "heading": "We are looking for children:",
+    "items": ["Who have at least 1 migraine per month", "Ages 6-17", "Willing to travel to {location}"],
+    "note": "* Uber/Lyft may be provided if needed",
+    "image": "looking-for.jpg",
+    "imageAlt": "Teenager in a blue hoodie covering his face with his hands"
+  },
+  "benefits": {
+    "heading": "If your child is eligible for this study, you may receive:",
+    "items": [
+      "Compensation for time & travel",
+      "Dedicated study related care & exams by our psychiatrist at no cost to you or your insurance"
+    ],
+    "image": "benefits.jpg",
+    "imageAlt": "Young girl pulling her sweater collar up to her chin, looking to the side"
+  },
+  "questionnaire": {
+    "intro": "The purpose of our research is to advance the quality of migraine treatments. Your child's safety and well-being is our top priority.",
+    "prompt": "To see if you qualify, please fill out the questionnaire. Someone from our staff will contact you as soon as possible.",
+    "questions": [
+      { "name": "age_6_17", "label": "Is the child under your care between the ages of 6 and 17 years old?" },
+      { "name": "migraines_monthly", "label": "Does the child under your care have at least 1 migraine per month?" },
+      { "name": "willing_to_travel", "label": "Are you willing to travel to {location}?", "note": "* Uber/Lyft may be provided if needed" }
+    ],
+    "submitLabel": "Submit",
+    "submittingLabel": "Please wait...",
+    "errorMessage": "Oops! Something went wrong while submitting the form."
+  },
+  "aboutOrg": {
+    "heading": "About Baber Research Group",
+    "paragraphs": [
+      "Baber Research Group is a distinguished leader in Clinical Research, advancing medicine and science. Our passion is improving the quality of life, finding cures, and preventing diseases.",
+      "Each Investigator, Clinical Research Coordinator, and staff member are trained and managed with a set of stringent protocols outlined in our Standard Operating Procedures of Baber Research Group.",
+      "Our dedicated team of highly trained professionals has countless years of experience in medical research. We are focused on conducting sound research and ensuring the safety and care for each research participant."
+    ]
+  },
+  "thankYou": {
+    "title": "Questionnaire Submitted",
+    "heading": "Thank you",
+    "message": "Thank you for filling out our children and teen migraine study form. Someone from our staff will be contacting you shortly.",
+    "ctaLabel": "Back to Home",
+    "image": "thank-you.jpg",
+    "imageAlt": ""
+  },
+  "monday": {
+    "boardId": "TODO_MONDAY_BOARD_ID",
+    "boardName": "BRG"
+  }
+}

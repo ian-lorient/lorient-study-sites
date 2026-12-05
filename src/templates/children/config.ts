@@ -27,7 +27,13 @@ export interface ChildrenConfig extends BaseConfig {
   };
   study: { location: string };
   nav: { ctaLabel: string; ctaHref: string };
-  hero: Photo & { heading: string; paragraphs: string[]; ctaLabel: string };
+  hero: Photo & {
+    heading: string;
+    /** Bold line under the heading, before the paragraphs. */
+    subheading?: string;
+    paragraphs: string[];
+    ctaLabel: string;
+  };
   lookingFor: Photo & { heading: string; items: string[]; note?: string };
   benefits: Photo & { heading: string; items: string[] };
   questionnaire: {

@@ -10,6 +10,7 @@
     "neurocrine-adult-td": { "name": "neurocrine-adult-td" },
     "neurocrine-adult-td-warm": { "name": "neurocrine-adult-td-warm" },
     "janssen-adolescent-mdd": { "name": "janssen-adolescent-mdd" },
+    "child-migraine": { "name": "child-migraine" },
     "livanova-depression": { "name": "livanova-depression" },
     "biohaven-ocd": { "name": "biohaven-ocd" },
     "maplight-autism": { "name": "maplight-autism" }

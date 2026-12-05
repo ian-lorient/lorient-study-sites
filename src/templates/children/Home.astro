@@ -16,6 +16,7 @@ const { hero, lookingFor, benefits } = site;
     imageAlt={hero.imageAlt}
     cta={{ label: hero.ctaLabel, href: '#questionnaire' }}
   >
+    {hero.subheading && <p><strong>{hero.subheading}</strong></p>}
     {hero.paragraphs.map((p) => <p>{p}</p>)}
   </Hero>
   <Feature
