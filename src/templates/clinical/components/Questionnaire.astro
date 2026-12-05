@@ -1,0 +1,212 @@
+---
+import { site, toneVar, type QuestionnaireSection } from '../config';
+import { fields } from '../form';
+
+interface Props {
+  section: QuestionnaireSection;
+}
+
+const { section: q } = Astro.props;
+---
+
+<section id="questionnaire" class="section questionnaire" style={`background:${toneVar(q.tone ?? 'yellow')}`}>
+  <div class="container grid-12">
+    <div class="form-card" data-reveal>
+      <div class="intro">
+        <h2 class="display-md">{q.heading}</h2>
+        <p>{q.prompt}</p>
+      </div>
+      <form method="post" action="/api/submit" data-study-form>
+        <div class="fields">
+          {
+            fields.map((field) =>
+              field.type === 'yes-no' ? (
+                <fieldset class="field">
+                  <legend>{field.label}</legend>
+                  <div class="radios">
+                    <label class="radio">
+                      <input type="radio" name={field.name} value="Yes" required={field.required} />
+                      <span>Yes</span>
+                    </label>
+                    <label class="radio">
+                      <input type="radio" name={field.name} value="No" />
+                      <span>No</span>
+                    </label>
+                  </div>
+                  {field.note && <p class="note">{field.note}</p>}
+                </fieldset>
+              ) : (
+                <div class="field">
+                  <label for={`f-${field.name}`}>
+                    {field.label}
+                    {!field.required && <span class="optional"> (optional)</span>}
+                  </label>
+                  {field.type === 'select' ? (
+                    <select id={`f-${field.name}`} name={field.name} required={field.required}>
+                      <option value="">Select one...</option>
+                      {field.options?.map((option) => <option value={option}>{option}</option>)}
+                    </select>
+                  ) : (
+                    <input
+                      id={`f-${field.name}`}
+                      name={field.name}
+                      type={field.type}
+                      autocomplete={field.autocomplete}
+                      maxlength="256"
+                      required={field.required}
+                    />
+                  )}
+                </div>
+              ),
+            )
+          }
+        </div>
+
+        <input type="hidden" name="source" value="" data-source />
+        <input type="hidden" name="board_name" value={site.monday.boardName} />
+
+        <button type="submit" class="btn submit" data-label={q.submitLabel} data-wait={q.submittingLabel}>
+          {q.submitLabel}
+        </button>
+        <p class="error" role="alert" hidden data-error>{q.errorMessage}</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../../lib/study-form';
+</script>
+
+<style>
+  .questionnaire {
+    padding-block: var(--space-6);
+    scroll-margin-top: 72px; /* sticky navbar */
+  }
+
+  .form-card {
+    grid-column: 2 / span 10;
+    padding: var(--space-5) var(--space-6);
+    border-radius: var(--radius);
+    background: var(--c-paper);
+    box-shadow: 0 16px 40px -24px color-mix(in srgb, var(--c-ink), transparent 60%);
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-1);
+    margin-bottom: var(--space-5);
+    text-align: center;
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-5);
+    align-items: start;
+  }
+
+  .field {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend,
+  label:not(.radio) {
+    display: block;
+    margin-bottom: var(--space-1);
+    padding: 0;
+    color: var(--c-ink);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .optional {
+    font-weight: 400;
+    opacity: 0.7;
+  }
+
+  .radios {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .radio {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    cursor: pointer;
+  }
+
+  .radio input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--c-accent);
+  }
+
+  .note {
+    margin-top: var(--space-1);
+    font-size: 15px;
+    font-style: italic;
+  }
+
+  input:not([type='radio']),
+  select {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--c-blue), var(--c-paper) 30%);
+    color: var(--c-ink);
+    font-size: var(--text-sm);
+  }
+
+  input:not([type='radio']):focus,
+  select:focus {
+    border-color: var(--c-accent);
+    outline: 2px solid color-mix(in srgb, var(--c-accent), transparent 70%);
+    outline-offset: 0;
+  }
+
+  .submit {
+    display: flex;
+    width: min(100%, 280px);
+    margin: var(--space-5) auto 0;
+  }
+
+  .submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  .error {
+    margin-top: var(--space-3);
+    padding: var(--space-2);
+    border-radius: var(--radius);
+    background: #ffdede;
+    color: var(--c-ink);
+    text-align: center;
+  }
+
+  @media (max-width: 991px) {
+    .form-card {
+      grid-column: 1 / -1;
+      padding: var(--space-5) var(--space-4);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .form-card {
+      padding: var(--space-4) var(--space-3);
+    }
+    .fields {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+  }
+</style>

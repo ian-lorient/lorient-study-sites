@@ -7,6 +7,7 @@ Astro templates for single-page clinical-study landing sites. Each site is a JSO
 | `adult` | Giant uppercase headlines on a dark photo hero, General Sans | `neurocrine-adult-td`, `livanova-depression`, `biohaven-ocd`, `maplight-autism` |
 | `adult-warm` | Warm and human: cream and terracotta, Fraunces serif headings, Figtree body, form straight under the hero, sticky mobile CTA. Reads the same JSON as `adult` | `neurocrine-adult-td-warm` (A/B variant of `neurocrine-adult-td`: same content, own Worker) |
 | `children` | Split hero on a warm band, pixel-square decorations, Eudoxus Sans | `janssen-adolescent-mdd`, `child-migraine`, `child-autism` |
+| `clinical` | Research-site page built from a list of sections: pastel bands, photos a coloured panel slides off, a hero with a wave along the bottom, Open Sans. Covers an organisation page (no form) and a study page | `baber-research-group`, `aesthetic-dermatology` |
 
 ## Quick start
 
@@ -87,6 +88,20 @@ Uses the adult content shape unchanged (its `config.ts` re-exports adult's types
 - Colours used: `dark` (headings, header, footer), `cream` (page), `ink` (text), and `highlight` (accent, buttons). The logo sits on `dark`, so it must be legible on a dark background.
 - On phones, a bar with the CTA and a call button appears at the bottom once the hero and the form are off screen.
 
+### clinical sections
+
+A clinical site lists the sections after its hero in order under `sections`. Each has a `type`, an optional `tone` (the band colour: `pink`, `blue`, `yellow`, `grey` or `paper`, the default) and an optional `id` for in-page links:
+
+- `split`: photo beside a heading, `paragraphs`, `items` (dot list) and a bold `note`, all optional but the heading. `photo: "left" | "right"`. `headingAbove: true` centres the heading over both columns. The band stops short of the photo's outer edge.
+- `text`: heading and paragraphs, `align: "center"` optional.
+- `areas`: a grid of cards, each a `name` and its `items`, with an optional `intro`.
+- `questionnaire`: the form, with its `heading`, `prompt`, `questions` and button labels. A site without one has no form, and its `/api/submit` answers 404.
+- `people`: portraits with name, role and bio.
+- `testimonials`: quote cards, each with a name, optional role and optional round photo.
+- `contact`: photo with the org's phone and email beside it, then address and `hours`. Its anchor is `#contact`.
+
+Other options: `nav` (navbar button) is optional, `hero.cta` is optional and `hero.ctaStyle: "outline"` makes it a white outlined button for a coloured hero. `org.phone` and `org.email` are optional, and `org.social` takes `facebook` and `instagram` links. `thankYou` is only needed with a questionnaire. Colours: `ink` (headings), `text` (body), `accent` (buttons, dots, icons), `hero`, `surface` (navbar and footer), `paper`, and the four tones.
+
 ### Privacy policy
 
 Every site serves `/privacy-policy` from one shared file, `src/legal/privacy-policy.md`, and both templates' footers link to it. Edit that file to change the policy everywhere. (The old per-site `privacyPolicyUrl` setting is gone.)
@@ -155,7 +170,8 @@ Each template's `form.ts` lists its fields: the Yes/No questions from the site J
 
 - adult: questions, then `full_name`, `city`, `state` (or `zip`), the optional `contact_method` select (Phone or Email), `email`, `phone`.
 - children: `your_name`, `child_name` (optional), questions, `city`, `zip`, `email`, `phone`.
-- Both send `source` and `board_name`.
+- clinical: questions, then `first_name`, `last_name`, `city`, `zip`, `email`, `phone`. No fields without a `questionnaire` section.
+- All send `source` and `board_name`.
 
 How the form behaves:
 
@@ -171,4 +187,5 @@ How the form behaves:
 - Spacing is rebuilt on the shared grid and tokens instead of copying Webflow's pixel fixes.
 - adult: contact fields sit in even pairs, and the thank-you page is `noindex` without the other site's meta.
 - children: the theme's leftover menu links (Home 1–3, Blog, Vacancy…) and the `/contact` page are dropped. "Contact us" scrolls to the footer contact details. The duplicate hidden Source/BoardName fields are gone. The submit button uses the site's ink colour instead of Webflow's default blue. The pixel-square decorations are drawn in `currentColor`, so they follow the palette. The share image (3.8MB PNG) is served as a resized JPEG.
+- clinical: both Webflow sites were built on a spa theme, and its leftovers are dropped: the treatments dropdown and prices, the `/studies/*` and `/treatment/*` pages (theme placeholder text), the newsletter pop-up, and the footer "Learn more" link that pointed Baber at the dermatology site. The research areas are plain cards, not links. Body text is a shade darker than Webflow's #7f7f7f, for contrast.
 - `_source/` holds the fetched original HTML, CSS and assets for reference. It is git-ignored.

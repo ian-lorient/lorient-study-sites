@@ -1,0 +1,30 @@
+---
+/* After the questionnaire. Sites without one never link here, so it falls back to the hero. */
+import Layout from './Layout.astro';
+import Hero from './components/Hero.astro';
+import { telHref } from '../../lib/site';
+import { site } from './config';
+
+const t = site.thankYou ?? {
+  title: 'Thank you',
+  heading: 'Thank you',
+  message: 'Someone from our staff will be contacting you shortly.',
+  ctaLabel: 'Back to Home',
+  image: site.hero.image,
+  imageAlt: site.hero.imageAlt,
+};
+const phone = t.phone ?? site.org.phone;
+---
+
+<Layout title={t.title} description={site.meta.description} noindex>
+  <Hero heading={t.heading} image={t.image} imageAlt={t.imageAlt} cta={{ label: t.ctaLabel, href: '/' }} ctaStyle={site.hero.ctaStyle}>
+    <p>{t.message}</p>
+    {
+      phone && (
+        <p>
+          If you have any further questions, please don't hesitate to call <a href={telHref(phone)}>{phone}</a>.
+        </p>
+      )
+    }
+  </Hero>
+</Layout>

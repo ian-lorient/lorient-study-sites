@@ -1,0 +1,156 @@
+{
+  "slug": "baber-research-group",
+  "template": "clinical",
+  "lang": "en",
+  "meta": {
+    "title": "Baber Research Group | Advancing Mental Health Through Research",
+    "description": "At Baber Research Group, we are driving the future of mental health through innovative and compassionate clinical research.",
+    "ogImage": "og.jpg",
+    "icon": "icon.png"
+  },
+  "tracking": {},
+  "colors": {
+    "ink": "#393939",
+    "text": "#666666",
+    "accent": "#9c7a35",
+    "hero": "#f3b77b",
+    "surface": "#f8f9f9",
+    "paper": "#ffffff",
+    "pink": "#ffe6f1",
+    "blue": "#e7f6fd",
+    "yellow": "#fdf2d6",
+    "grey": "#f3f4f7"
+  },
+  "org": {
+    "name": "Baber Research Group",
+    "logo": "logo.png",
+    "logoAlt": "Baber Research Group",
+    "address": ["1460 Bond St, Suite 130", "Naperville, IL 60563"],
+    "phone": "630-272-4844",
+    "email": "Freeda@BaberResearchGroup.com",
+    "social": {
+      "facebook": "https://www.facebook.com/BaberResearchGroup",
+      "instagram": "https://www.instagram.com/baberresearchgroup"
+    }
+  },
+  "hero": {
+    "heading": "Advancing Mental Health Through Research",
+    "paragraphs": [
+      "At Baber Research Group, we are driving the future of mental health through innovative and compassionate clinical research."
+    ],
+    "cta": { "label": "Contact Us", "href": "#contact" },
+    "ctaStyle": "outline",
+    "image": "hero.png",
+    "imageAlt": "Two smiling clinicians in grey scrubs"
+  },
+  "sections": [
+    {
+      "type": "split",
+      "tone": "pink",
+      "photo": "left",
+      "heading": "Pioneering Breakthroughs",
+      "paragraphs": [
+        "Our mission is to pioneer breakthrough treatments, improve diagnostic accuracy, and deepen the scientific understanding of mental health conditions—empowering individuals and families to live healthier, more fulfilling lives."
+      ],
+      "image": "pioneer.jpg",
+      "imageAlt": "Doctor reviewing a brain scan at her desk"
+    },
+    {
+      "type": "text",
+      "align": "center",
+      "heading": "Our Mission",
+      "paragraphs": [
+        "Guided by empathy and scientific excellence, we partner with Sponsors, participants, clinicians, and researchers to drive meaningful change. Every study we conduct reflects our commitment to reshaping mental health care—making it more effective, more accessible, and more deeply informed by real-world experience."
+      ]
+    },
+    {
+      "type": "split",
+      "tone": "blue",
+      "photo": "right",
+      "heading": "Mental health challenges impact millions of lives",
+      "paragraphs": ["Access to effective, personalized care remains out of reach for many."],
+      "image": "challenges.jpg",
+      "imageAlt": "Clinician talking with a patient"
+    },
+    {
+      "type": "text",
+      "align": "center",
+      "heading": "At Baber Research Group",
+      "paragraphs": [
+        "We’re working to change that. As a leading clinical research center, we connect cutting-edge science with real-world care—bridging the gap between discovery and impact.",
+        "Through rigorous research, compassionate care, and close collaboration with participants, clinicians, and top scientists, we’re reimagining what mental healthcare can be: more personal, more effective, and available to those who need it most.",
+        "Together, we’re not just advancing research—we’re building a future where mental health is better understood, better treated, and better supported."
+      ]
+    },
+    {
+      "type": "split",
+      "tone": "yellow",
+      "photo": "left",
+      "heading": "Join Us in Shaping the Future",
+      "paragraphs": [
+        "Whether you're a researcher, healthcare professional, study participant, or advocate, we invite you to be part of this vital mission. Together, we can unlock new possibilities for mental wellness."
+      ],
+      "image": "join.jpg",
+      "imageAlt": "Colleagues meeting around a table"
+    },
+    {
+      "type": "areas",
+      "id": "research-areas",
+      "heading": "Research Areas",
+      "intro": "Our research spans the full spectrum of mental health. We’re particularly committed to advancing treatments for underserved populations, including adolescents with severe anxiety and veterans struggling with trauma.",
+      "areas": [
+        { "name": "Mood Disorders", "items": ["Major Depressive Disorder (MDD)", "Bipolar Disorder", "Treatment-Resistant Depression"] },
+        {
+          "name": "Anxiety & Trauma-Related Disorders",
+          "items": ["Generalized Anxiety Disorder (GAD)", "Post-Traumatic Stress Disorder (PTSD)", "Obsessive-Compulsive Disorder (OCD)", "Panic Disorder"]
+        },
+        { "name": "Psychotic Disorders", "items": ["Schizophrenia", "Schizoaffective Disorder"] },
+        {
+          "name": "Neurodevelopmental Disorders",
+          "items": ["Autism Spectrum Disorder (ASD)", "ADHD (Attention-Deficit/Hyperactivity Disorder)"]
+        },
+        { "name": "Pain", "items": ["Fibromyalgia"] },
+        {
+          "name": "Personality & Behavioral Disorders",
+          "items": ["Borderline Personality Disorder (BPD)", "Eating Disorders (Anorexia, Bulimia, Binge-Eating Disorder)"]
+        },
+        { "name": "Neurocognitive Disorders", "items": ["Alzheimer’s Disease & Dementia-Related Behavioral Symptoms"] },
+        {
+          "name": "Substance Use & Addiction",
+          "items": ["Opioid Use Disorder", "Alcohol Dependence", "Behavioral Addictions (e.g., gambling, internet addiction)"]
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "id": "current-studies",
+      "tone": "grey",
+      "photo": "right",
+      "heading": "Current Studies",
+      "items": [
+        "Insomnia in Children (ages 2-17)",
+        "Tardive Dyskinesia in Adults (ages 18-65)",
+        "Autism in Children (ages 10-12)",
+        "Migraines in Children (ages 6-17)",
+        "Depression + Insomnia in Adults (ages 18-74)"
+      ],
+      "image": "studies.jpg",
+      "imageAlt": "Hands holding a stethoscope shaped into a heart"
+    },
+    {
+      "type": "contact",
+      "eyebrow": "Contact us",
+      "phoneLabel": "Call or Text",
+      "hours": [
+        { "label": "Monday to Friday", "lines": ["9:00 am to 5:00 pm"] },
+        { "label": "Holidays", "lines": ["9:00 am to 3:00 pm"] }
+      ],
+      "image": "contact.jpg",
+      "imageAlt": "Baber Research Group waiting room"
+    }
+  ],
+  "monday": {
+    "boardId": "TODO_MONDAY_BOARD_ID",
+    "boardName": "BRG"
+  }
+}

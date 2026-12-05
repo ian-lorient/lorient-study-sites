@@ -1,0 +1,116 @@
+---
+/*
+  Copy on the left of the hero band, a (usually cut-out) photo on the right, and
+  a wave in the page colour along the bottom. Used by Home and ThankYou.
+*/
+import { Picture } from 'astro:assets';
+import { siteImage } from '../../../lib/site';
+
+interface Props {
+  heading: string;
+  image: string;
+  imageAlt: string;
+  cta?: { label: string; href: string };
+  ctaStyle?: 'solid' | 'outline';
+}
+
+const { heading, image, imageAlt, cta, ctaStyle = 'solid' } = Astro.props;
+const photo = await siteImage(image);
+---
+
+<section class="section hero">
+  <div class="container grid-12">
+    <div class="content">
+      <h1 class="display-lg">{heading}</h1>
+      <div class="copy"><slot /></div>
+      {cta && <a href={cta.href} class:list={['btn', ctaStyle === 'outline' && 'btn-outline']}>{cta.label}</a>}
+    </div>
+  </div>
+  <div class="photo">
+    <Picture
+      src={photo}
+      alt={imageAlt}
+      formats={['avif', 'webp']}
+      widths={[600, 900, 1300]}
+      sizes="(max-width: 767px) 100vw, 58vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <svg class="wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 64V40C240 8 420 0 640 22s420 40 800-22v64Z" fill="currentColor"></path>
+  </svg>
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: clamp(560px, 30vw + 320px, 760px);
+    background: var(--c-hero);
+  }
+
+  .content {
+    position: relative;
+    z-index: 1;
+    grid-column: 1 / span 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding-block: var(--space-7);
+  }
+
+  .copy {
+    max-width: 28em;
+    color: var(--c-ink);
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 58%;
+  }
+
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+
+  .wave {
+    position: absolute;
+    inset: auto 0 -1px;
+    z-index: 2;
+    width: 100%;
+    height: clamp(28px, 4vw, 56px);
+    color: var(--c-paper);
+  }
+
+  @media (max-width: 991px) {
+    .content {
+      grid-column: 1 / span 6;
+    }
+    .photo {
+      width: 50%;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      flex-direction: column;
+      align-items: stretch;
+      min-height: 0;
+    }
+    .content {
+      padding-block: var(--space-5) var(--space-3);
+    }
+    .photo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

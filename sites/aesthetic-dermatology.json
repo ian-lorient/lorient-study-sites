@@ -1,0 +1,157 @@
+{
+  "slug": "aesthetic-dermatology",
+  "template": "clinical",
+  "lang": "en",
+  "meta": {
+    "title": "Plaque Psoriasis Study",
+    "description": "Tried everything to stop your plaque psoriasis, but nothing is working? If you have moderate to severe plaque psoriasis and have tried other treatments without success, consider a research study at Aesthetic & Dermatology Center. Qualified participants ages 18-75 receive study-related care from a board-certified dermatologist, and compensation may be available.",
+    "ogImage": "og.jpg",
+    "icon": "icon.png"
+  },
+  "tracking": {
+    "gtmId": "GTM-5NRHR9RV"
+  },
+  "colors": {
+    "ink": "#393939",
+    "text": "#666666",
+    "accent": "#ff7948",
+    "hero": "#ffffff",
+    "surface": "#ffffff",
+    "paper": "#ffffff",
+    "pink": "#ffe6f1",
+    "blue": "#e7f6fd",
+    "yellow": "#fdf2d6",
+    "grey": "#f3f4f7"
+  },
+  "org": {
+    "name": "Aesthetic & Dermatology Center",
+    "logo": "logo.png",
+    "logoAlt": "Aesthetic & Dermatology Center",
+    "address": ["9601 Blackwell Rd, Suite 260", "Rockville, MD 20850"],
+    "social": {
+      "facebook": "https://www.facebook.com/AestheticDermCtr/",
+      "instagram": "https://www.instagram.com/dr.lawrencegreen"
+    }
+  },
+  "nav": { "ctaLabel": "Contact Us", "ctaHref": "#questionnaire" },
+  "hero": {
+    "heading": "Get Help Today",
+    "paragraphs": [
+      "Plaque Psoriasis impacts your life in many ways. It affects the way you feel about yourself to the clothes you choose to wear - and many times it may make you feel isolated.",
+      "If this describes what you, or a loved one, is going through - then an ADC clinical research study may be the right fit for you."
+    ],
+    "cta": { "label": "Learn More", "href": "#questionnaire" },
+    "image": "hero.png",
+    "imageAlt": "Woman scratching a psoriasis rash on her shoulder"
+  },
+  "sections": [
+    {
+      "type": "split",
+      "photo": "left",
+      "headingAbove": true,
+      "heading": "Failed treatments are more common than you think",
+      "paragraphs": [
+        "Psoriasis is a chronic skin condition affecting millions of people worldwide. Despite the availability of many treatments, some people with psoriasis may find that their condition is difficult to manage.",
+        "You may be eligible to participate in a clinical research trial if you have tried and failed any psoriasis treatment. Clinical trials are an essential part of medical research, and they help to improve our understanding of psoriasis and develop new treatments."
+      ],
+      "image": "failed.jpg",
+      "imageAlt": "Young woman scratching her neck"
+    },
+    {
+      "type": "questionnaire",
+      "tone": "yellow",
+      "heading": "Take Back Control of Your Life",
+      "prompt": "Please fill out the questionnaire, and someone from our staff will contact you.",
+      "questions": [
+        { "name": "age_18_75", "label": "Are you between 18-75 years old?" },
+        { "name": "psoriasis_6_months", "label": "Have you been diagnosed with plaque psoriasis for at least 6 months?" },
+        {
+          "name": "tried_therapies",
+          "label": "Have you taken any therapies to treat your plaque psoriasis?",
+          "note": "For example acitretin, phototherapy, methotrexate, cyclosporine, apremilast or a biologic therapy."
+        },
+        { "name": "tb_exposure", "label": "Have you had recent exposure to active tuberculosis or currently show evidence of it?" }
+      ],
+      "submitLabel": "Submit",
+      "submittingLabel": "Please wait...",
+      "errorMessage": "Oops! Something went wrong while submitting the form."
+    },
+    {
+      "type": "split",
+      "tone": "pink",
+      "photo": "left",
+      "heading": "We are looking for adults who",
+      "items": ["Are 18 years of age or older", "Have been diagnosed with plaque psoriasis for at least 6 months"],
+      "note": "Compensation for time & travel as well as study related doctor visits at no cost may be available.",
+      "image": "looking-for.jpg",
+      "imageAlt": "Person applying moisturizer to psoriasis on their arm"
+    },
+    {
+      "type": "split",
+      "id": "about",
+      "tone": "blue",
+      "photo": "right",
+      "headingAbove": true,
+      "heading": "About",
+      "paragraphs": [
+        "Aesthetic & Dermatology Center (ADC) was voted as the Best Dermatologist in Rockville, and throughout Southern Maryland, Northern Virginia, and Washington, D.C.",
+        "Our world class physicians & medical team are at the forefront of cutting edge dermatology, and are highly specialized in making you look and feel your absolute best.",
+        "ADC’s commitment to furthering dermatological treatments is rooted in the medical research we conduct. Our studies present our patients an opportunity to get in on the ground floor of the latest revolutionary treatments."
+      ],
+      "image": "about.jpg",
+      "imageAlt": "Dr. Walia and Dr. Green holding a Best Dermatologist award"
+    },
+    {
+      "type": "people",
+      "tone": "grey",
+      "heading": "Our Principal Investigator",
+      "people": [
+        {
+          "name": "Dr. Lawrence Green",
+          "role": "Board Certified Dermatologist & Skin Surgeon",
+          "bio": "Voted to the Board of Directors for the American Academy of Dermatology and one of America's leading dermatologists, as he continues to devote his time to providing the best possible care to each individual patient.",
+          "image": "dr-green.jpg",
+          "imageAlt": "Dr. Lawrence Green"
+        }
+      ]
+    },
+    {
+      "type": "testimonials",
+      "tone": "pink",
+      "eyebrow": "Testimonials",
+      "heading": "What people say about us",
+      "items": [
+        {
+          "name": "Daniela T.",
+          "role": "Patient",
+          "image": "testimonial-1.jpg",
+          "quote": "Dr. Green and his staff were extremely welcoming, courteous and professional. All my issues and questions were addressed thoroughly including an issue that I forgot to mention at the time of my appointment, that Dr. Green took time out of his day to call me and help me with over the phone. After just a few days of using his prescribed medications my psoriasis is greatly improved and I couldn't be happier. My experience here was wonderful and I highly recommend visiting the office. I will definitely be returning for any dermatologic needs or treatments."
+        },
+        {
+          "name": "Rick F.",
+          "role": "Patient",
+          "image": "testimonial-2.jpg",
+          "quote": "The staff at Aesthetic & Dermatology Center were extremely nice and helpful. They explained the solution options to my condition in easy to understand terms which made my experience much less stressful. I would recommend Dr. Green and his team to anyone."
+        },
+        {
+          "name": "Carol H.",
+          "role": "Patient",
+          "image": "testimonial-3.jpg",
+          "quote": "Dr. Sunny Walia, as usual, was professional, and very expert in her clear explanation of the procedures she was performing. An added bonus is her personality (and wonderful sense of humor)."
+        }
+      ]
+    }
+  ],
+  "thankYou": {
+    "title": "Questionnaire Submitted",
+    "heading": "Thank you",
+    "message": "Thank you for filling out our plaque psoriasis study form. Someone from our staff will be contacting you shortly.",
+    "ctaLabel": "Back to Home",
+    "image": "about.jpg",
+    "imageAlt": "Dr. Walia and Dr. Green"
+  },
+  "monday": {
+    "boardId": "TODO_MONDAY_BOARD_ID",
+    "boardName": "ADC"
+  }
+}

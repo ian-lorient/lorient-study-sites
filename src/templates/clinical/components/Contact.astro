@@ -1,0 +1,182 @@
+---
+import Photo from './Photo.astro';
+import { telHref } from '../../../lib/site';
+import { site, toneVar, type ContactSection } from '../config';
+
+interface Props {
+  section: ContactSection;
+}
+
+const { section: s } = Astro.props;
+const { org } = site;
+---
+
+<section id="contact" class="section contact" style={`background:${toneVar(s.tone ?? 'blue')}`}>
+  <div class="container grid-12">
+    <p class="eyebrow head" data-reveal>{s.eyebrow}</p>
+    <Photo image={s.image} imageAlt={s.imageAlt} tone={s.tone ?? 'blue'} sizes="(max-width: 767px) 100vw, 55vw" class="contact-photo" />
+    <dl class="reach" data-reveal>
+      {
+        org.phone && (
+          <div>
+            <dt>{s.phoneLabel ?? 'Call'}</dt>
+            <dd><a href={telHref(org.phone)}>{org.phone}</a></dd>
+          </div>
+        )
+      }
+      {
+        org.email && (
+          <div>
+            <dt>Email</dt>
+            <dd><a href={`mailto:${org.email}`}>{org.email}</a></dd>
+          </div>
+        )
+      }
+    </dl>
+    <div class="details" data-reveal>
+      <div class="detail">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"></path>
+            <circle cx="12" cy="9.5" r="2.5"></circle>
+          </svg>
+        </span>
+        <div>
+          <h3>Address</h3>
+          <address>{org.address.map((line) => <span>{line}</span>)}</address>
+        </div>
+      </div>
+      {
+        s.hours && (
+          <div class="detail">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </span>
+            <div>
+              <h3>Schedule</h3>
+              {s.hours.map((h) => (
+                <p class="hours">
+                  <strong>{h.label}</strong>
+                  {h.lines.map((line) => (
+                    <span>{line}</span>
+                  ))}
+                </p>
+              ))}
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding-block: var(--space-6) var(--space-7);
+    scroll-margin-top: 72px; /* sticky navbar */
+  }
+
+  .grid-12 {
+    align-items: center;
+    row-gap: var(--space-4);
+  }
+
+  .head {
+    grid-column: 1 / -1;
+  }
+
+  .contact :global(.contact-photo) {
+    grid-column: 1 / span 7;
+    aspect-ratio: 3 / 2;
+    border-radius: var(--radius);
+  }
+
+  .reach {
+    grid-column: 8 / span 5;
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+  }
+
+  dt {
+    margin-bottom: 4px;
+    font-size: 15px;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--c-ink);
+    font-size: clamp(18px, 0.8vw + 13px, 24px);
+    overflow-wrap: anywhere;
+  }
+
+  dd a {
+    text-decoration: none;
+  }
+
+  dd a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .details {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-7);
+    margin-top: var(--space-2);
+  }
+
+  .detail {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--c-blue), #000 6%);
+    color: var(--c-ink);
+  }
+
+  .icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  h3 {
+    margin-bottom: var(--space-1);
+    color: var(--c-ink);
+    font-size: var(--text-base);
+    font-weight: 600;
+  }
+
+  address,
+  .hours {
+    display: grid;
+    font-style: normal;
+    line-height: 1.6;
+  }
+
+  .hours + .hours {
+    margin-top: var(--space-1);
+  }
+
+  .hours strong {
+    color: var(--c-ink);
+    font-weight: 600;
+  }
+
+  @media (max-width: 767px) {
+    .reach {
+      gap: var(--space-3);
+    }
+  }
+</style>

@@ -1,0 +1,78 @@
+---
+import Photo from './Photo.astro';
+import { toneVar, type PeopleSection } from '../config';
+
+interface Props {
+  section: PeopleSection;
+}
+
+const { section: s } = Astro.props;
+---
+
+<section id={s.id} class="section people" style={`background:${toneVar(s.tone)}`}>
+  <div class="container">
+    <h2 class="display-md heading" data-reveal>{s.heading}</h2>
+    <ul class="list" role="list">
+      {
+        s.people.map((person) => (
+          <li class="person">
+            <Photo
+              image={person.image}
+              imageAlt={person.imageAlt}
+              tone={s.tone}
+              sizes="(max-width: 479px) 100vw, 320px"
+              widths={[320, 640]}
+              class="portrait"
+            />
+            <div class="bio" data-reveal>
+              <h3 class="display-sm">{person.name}</h3>
+              <p class="role">{person.role}</p>
+              <p>{person.bio}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .people {
+    padding-block: var(--space-7);
+  }
+
+  .heading {
+    margin-bottom: var(--stack);
+    text-align: center;
+  }
+
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .person {
+    display: grid;
+    gap: var(--space-3);
+    width: min(100%, 320px);
+  }
+
+  .people :global(.portrait) {
+    aspect-ratio: 2 / 3;
+  }
+
+  .bio {
+    display: grid;
+    gap: var(--space-1);
+    line-height: 1.65;
+  }
+
+  .role {
+    font-size: 15px;
+  }
+</style>

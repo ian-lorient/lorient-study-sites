@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import { siteImage } from '../../../lib/site';
+import { toneVar, type TestimonialsSection } from '../config';
+
+interface Props {
+  section: TestimonialsSection;
+}
+
+const { section: s } = Astro.props;
+const items = await Promise.all(
+  s.items.map(async (item) => ({ ...item, photo: item.image ? await siteImage(item.image) : null })),
+);
+---
+
+<section class="section testimonials" style={`background:${toneVar(s.tone ?? 'pink')}`}>
+  <div class="container">
+    <div class="head" data-reveal>
+      {s.eyebrow && <p class="eyebrow">{s.eyebrow}</p>}
+      <h2 class="display-md">{s.heading}</h2>
+    </div>
+    <ul class="grid" role="list">
+      {
+        items.map((item) => (
+          <li class="card" data-reveal>
+            <figure>
+              <figcaption class="who">
+                {item.photo ? (
+                  <Image src={item.photo} alt="" width={112} height={112} class="avatar" />
+                ) : (
+                  <span class="avatar initial" aria-hidden="true">
+                    {item.name.charAt(0)}
+                  </span>
+                )}
+                <span>
+                  <strong>{item.name}</strong>
+                  {item.role && <span class="role">{item.role}</span>}
+                </span>
+              </figcaption>
+              <blockquote>
+                <p>{item.quote}</p>
+              </blockquote>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    padding-block: var(--space-7);
+  }
+
+  .head {
+    display: grid;
+    gap: var(--space-1);
+    margin-bottom: var(--stack);
+    text-align: center;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--grid-gap);
+    align-items: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    padding: var(--space-4);
+    border-radius: var(--radius);
+    background: var(--c-paper);
+    box-shadow: 0 12px 32px -24px color-mix(in srgb, var(--c-ink), transparent 60%);
+  }
+
+  figure,
+  blockquote {
+    margin: 0;
+  }
+
+  .who {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+    line-height: 1.4;
+  }
+
+  .who strong {
+    display: block;
+    color: var(--c-ink);
+    font-weight: 600;
+  }
+
+  .role {
+    font-size: 14px;
+  }
+
+  .avatar {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .initial {
+    display: grid;
+    place-items: center;
+    background: var(--c-blue);
+    color: var(--c-ink);
+    font-weight: 600;
+  }
+
+  blockquote {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 991px) {
+    .grid {
+      grid-template-columns: 1fr;
+      max-width: 640px;
+      margin-inline: auto;
+    }
+  }
+</style>

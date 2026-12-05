@@ -1,0 +1,37 @@
+---
+/*
+  A photo that a panel in its section's tone (a shade darker) slides off as it
+  scrolls into view. `from` is the side the panel exits towards.
+*/
+import { Picture } from 'astro:assets';
+import { siteImage } from '../../../lib/site';
+import type { Tone } from '../config';
+
+interface Props {
+  image: string;
+  imageAlt: string;
+  tone?: Tone;
+  from?: 'left' | 'right';
+  sizes: string;
+  widths?: number[];
+  class?: string;
+}
+
+const { image, imageAlt, tone = 'grey', from = 'right', sizes, widths = [480, 800, 1200], class: className } = Astro.props;
+const img = await siteImage(image);
+// A paper-toned section gets a grey panel, so the slide still shows.
+const curtain = `color-mix(in srgb, var(--c-${tone === 'paper' ? 'grey' : tone}), #000 6%)`;
+---
+
+<div class:list={['photo', className]} data-curtain={from} style={`--curtain:${curtain}`}>
+  <Picture src={img} alt={imageAlt} formats={['avif', 'webp']} widths={widths} sizes={sizes} />
+</div>
+
+<style>
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

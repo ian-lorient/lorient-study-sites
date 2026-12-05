@@ -1,0 +1,77 @@
+---
+import { toneVar, type AreasSection } from '../config';
+
+interface Props {
+  section: AreasSection;
+}
+
+const { section: s } = Astro.props;
+---
+
+<section id={s.id} class="section areas" style={`background:${toneVar(s.tone)}`}>
+  <div class="container">
+    <div class="head" data-reveal>
+      <h2 class="display-md">{s.heading}</h2>
+      {s.intro && <p class="copy">{s.intro}</p>}
+    </div>
+    <ul class="grid" role="list">
+      {
+        s.areas.map((area) => (
+          <li class="card" data-reveal>
+            <h3 class="display-sm">{area.name}</h3>
+            <ul class="dots" role="list">
+              {area.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .areas {
+    padding-block: var(--space-7);
+  }
+
+  .head {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 52em;
+    margin: 0 auto var(--stack);
+    text-align: center;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: var(--grid-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-3);
+    border-top: 3px solid var(--c-accent);
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: var(--c-paper);
+    box-shadow: 0 8px 24px -16px color-mix(in srgb, var(--c-ink), transparent 70%);
+  }
+
+  .card .dots {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 479px) {
+    .areas {
+      padding-block: var(--space-6);
+    }
+  }
+</style>

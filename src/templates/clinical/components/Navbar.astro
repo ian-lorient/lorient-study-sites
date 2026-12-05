@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import { siteImage } from '../../../lib/site';
+import { site } from '../config';
+
+const logo = await siteImage(site.org.logo);
+---
+
+<header class="nav">
+  <div class="container">
+    <a href="/" class="brand" aria-label={`${site.org.name} home`}>
+      <Image src={logo} alt={site.org.logoAlt} height={112} loading="eager" class="logo" />
+    </a>
+    {site.nav && <a href={site.nav.ctaHref} class="btn cta">{site.nav.ctaLabel}</a>}
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--c-surface);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--c-ink), transparent 92%);
+  }
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 72px;
+    padding-block: var(--space-1);
+  }
+
+  .logo {
+    width: auto;
+    height: 48px;
+  }
+
+  .cta {
+    min-width: 0;
+    padding: 10px var(--space-3);
+  }
+
+  @media (max-width: 479px) {
+    .container {
+      min-height: 60px;
+    }
+    .logo {
+      height: 38px;
+    }
+  }
+</style>
