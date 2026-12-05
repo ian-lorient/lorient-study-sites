@@ -14,13 +14,15 @@ interface Props {
   heading: string;
   image: string;
   imageAlt: string;
+  /** Small bold line above the list. */
+  intro?: string;
   items: string[];
   note?: string;
   photo: 'left' | 'right';
   list: 'stacked' | 'columns';
 }
 
-const { heading, image, imageAlt, items, note, photo, list } = Astro.props;
+const { heading, image, imageAlt, intro, items, note, photo, list } = Astro.props;
 const img = await siteImage(image);
 const check = list === 'stacked' ? checkFilled : checkOutline;
 ---
@@ -40,6 +42,7 @@ const check = list === 'stacked' ? checkFilled : checkOutline;
     </div>
     <div class="content" data-reveal={photo === 'left' ? 'right' : 'left'}>
       <h2 class="display-md">{heading}</h2>
+      {intro && <p class="intro">{intro}</p>}
       <ul class:list={['list', list]} role="list">
         {
           items.map((item) => (
@@ -121,6 +124,13 @@ const check = list === 'stacked' ? checkFilled : checkOutline;
   h2 {
     padding-bottom: var(--space-4);
     border-bottom: 1px solid color-mix(in srgb, var(--c-ink), transparent 85%);
+  }
+
+  /* Sits close to the list it introduces. */
+  .intro {
+    margin-bottom: calc(var(--space-2) - var(--space-4));
+    font-size: var(--text-sm);
+    font-weight: 700;
   }
 
   .list {

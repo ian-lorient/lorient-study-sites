@@ -1,0 +1,92 @@
+{
+  "slug": "child-autism",
+  "template": "children",
+  "lang": "en",
+  "meta": {
+    "title": "Adolescent Autism Study",
+    "description": "If your child has been diagnosed with autism and struggles with irritability, then our study may be a good option. Meet with a child psychiatrist for free. Compensation may be available.",
+    "ogImage": "og.jpg",
+    "icon": "icon.png"
+  },
+  "tracking": {
+    "gtmId": "GTM-TN5T2Q9"
+  },
+  "colors": {
+    "ink": "#1b222b",
+    "warm": "#bde5fe",
+    "cool": "#dfede7",
+    "surface": "#efefef",
+    "paper": "#ffffff"
+  },
+  "org": {
+    "name": "Baber Research Group",
+    "logo": "logo.png",
+    "logoAlt": "Baber Research Group",
+    "address": ["1460 Bond Street", "Suite 130", "Naperville, Illinois 60563"],
+    "phone": "630-272-4844",
+    "email": "Freeda@BaberResearchGroup.com"
+  },
+  "study": {
+    "location": "Naperville, IL"
+  },
+  "nav": {
+    "ctaLabel": "Contact us",
+    "ctaHref": "#contact"
+  },
+  "hero": {
+    "heading": "If your child has been diagnosed with Autism and suffers from irritability",
+    "subheading": "Consider a BRG Research Study",
+    "paragraphs": [
+      "At Baber Research Group, we understand that an Autism diagnosis is challenging for your child and you - and any irritability may also be difficult to manage."
+    ],
+    "ctaLabel": "Get Started",
+    "image": "hero.jpg",
+    "imageAlt": "Young man leaning on a window frame, looking outside"
+  },
+  "lookingFor": {
+    "heading": "We are looking for children:",
+    "intro": "Your child may be eligible if they:",
+    "items": ["Have a diagnosis of ASD", "Are ages 5-17", "Experience irritability"],
+    "image": "looking-for.jpg",
+    "imageAlt": "Teenager shouting, wrapped in fragile tape"
+  },
+  "benefits": {
+    "heading": "If your child is eligible for this study, you may receive:",
+    "items": ["Compensation for time & travel", "Dedicated study related care & exams by our psychiatrist at no cost"],
+    "image": "benefits.jpg",
+    "imageAlt": "Girl sitting on the floor against a sofa, looking down"
+  },
+  "questionnaire": {
+    "intro": "The purpose of our research is to advance the quality of life + medicine. Our study doctors & staff specialize in adolescent Autism, and are here with you & your child every step of the way.",
+    "prompt": "To see if you qualify, please fill out the questionnaire below. Someone from our staff will contact you as soon as possible.",
+    "questions": [
+      { "name": "age_5_17", "label": "Is the child under your care between the age of 5 and 17 years old?" },
+      { "name": "willing_to_travel", "label": "Are you willing to travel to {location}?", "note": "* Uber/Lyft may be provided if needed" },
+      { "name": "asd_diagnosis", "label": "Is your child diagnosed with Autism?" },
+      { "name": "irritability", "label": "Does your child suffer from irritability?" }
+    ],
+    "submitLabel": "Submit",
+    "submittingLabel": "Please wait...",
+    "errorMessage": "Oops! Something went wrong while submitting the form."
+  },
+  "aboutOrg": {
+    "heading": "About Baber Research Group",
+    "paragraphs": [
+      "Baber Research Group is a distinguished leader in Clinical Research, advancing medicine and science. Our passion is improving the quality of life, finding cures, and preventing diseases.",
+      "Each Investigator, Clinical Research Coordinator, and staff member are trained and managed with a set of stringent protocols outlined in our Standard Operating Procedures of Baber Research Group.",
+      "Our dedicated team of highly trained professionals has countless years of experience in medical research. We are focused on conducting sound research and ensuring the safety and care for each research participant."
+    ]
+  },
+  "thankYou": {
+    "title": "Questionnaire Submitted",
+    "heading": "Thank you",
+    "message": "Thank you for filling out our children and teen autism study form. Someone from our staff will be contacting you shortly.",
+    "ctaLabel": "Back to Home",
+    "image": "thank-you.jpg",
+    "imageAlt": ""
+  },
+  "monday": {
+    "boardId": "TODO_MONDAY_BOARD_ID",
+    "boardName": "BRG"
+  }
+}

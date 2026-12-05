@@ -34,7 +34,13 @@ export interface ChildrenConfig extends BaseConfig {
     paragraphs: string[];
     ctaLabel: string;
   };
-  lookingFor: Photo & { heading: string; items: string[]; note?: string };
+  lookingFor: Photo & {
+    heading: string;
+    /** Small bold line above the list, e.g. "Your child may be eligible if they:". */
+    intro?: string;
+    items: string[];
+    note?: string;
+  };
   benefits: Photo & { heading: string; items: string[] };
   questionnaire: {
     /** Shown bold above the form. */
