@@ -5,7 +5,7 @@ Astro templates for single-page clinical-study landing sites. Each site is a JSO
 | Template | Look | Sites |
 | --- | --- | --- |
 | `adult` | Giant uppercase headlines on a dark photo hero, General Sans | `neurocrine-adult-td`, `livanova-depression`, `biohaven-ocd`, `maplight-autism` |
-| `adult-warm` | Warm and human: cream and terracotta, Fraunces serif headings, Figtree body, form straight under the hero, sticky mobile CTA. Reads the same JSON as `adult` | none yet (preview any adult site with `TEMPLATE=adult-warm`) |
+| `adult-warm` | Warm and human: cream and terracotta, Fraunces serif headings, Figtree body, form straight under the hero, sticky mobile CTA. Reads the same JSON as `adult` | `neurocrine-adult-td-warm` (A/B variant of `neurocrine-adult-td`: same content, own Worker) |
 | `children` | Split hero on a warm band, pixel-square decorations, Eudoxus Sans | `janssen-adolescent-mdd` |
 
 ## Quick start
