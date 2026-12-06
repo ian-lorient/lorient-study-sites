@@ -1,0 +1,113 @@
+{
+  "slug": "janssen-adult-mdd",
+  "template": "adult-warm",
+  "lang": "en",
+  "meta": {
+    "title": "Depression Study for Adults Ages 18-74 | Compensation for Time & Uber may be Provided",
+    "description": "Is depression getting in the way of your life? Baber Research Group in Naperville, IL is conducting a clinical research study for adults ages 18-74 diagnosed with depression who still have symptoms on an antidepressant. Travel assistance may be offered.",
+    "ogImage": "og.jpg",
+    "icon": "icon.png"
+  },
+  "tracking": {
+    "gtmId": "GTM-KN3582C",
+    "facebookDomainVerification": ["6rv6339uw8ndmuv6wv6md6v1w2jtt0", "iwbor9yr9655mpvlp0przio5i4uf5v"]
+  },
+  "colors": {
+    "dark": "#112d4a",
+    "light": "#69a1dd",
+    "cream": "#fbf4e6",
+    "ink": "#202020",
+    "highlight": "#ac5922",
+    "footer": "#181818",
+    "footerAccent": "#91722b"
+  },
+  "org": {
+    "name": "Baber Research Group",
+    "logo": "logo.png",
+    "logoAlt": "Baber Research Group",
+    "address": ["1460 Bond Street", "Suite 130", "Naperville, Illinois 60563"],
+    "phone": "630-272-4844",
+    "email": "Freeda@BaberResearchGroup.com",
+    "social": [
+      { "network": "twitter", "url": "https://twitter.com/baberresearch" },
+      { "network": "facebook", "url": "https://www.facebook.com/BaberResearchGroup/" },
+      { "network": "instagram", "url": "https://www.instagram.com/baberresearch/" }
+    ]
+  },
+  "study": {
+    "location": "Naperville, IL"
+  },
+  "loader": true,
+  "hero": {
+    "heading": "Is depression getting in the way of your *life?*",
+    "subheading": "At Baber Research Group, we understand that coping with depression may be frustrating and difficult to manage.",
+    "ctaLabel": "Get Started",
+    "backgroundImage": "hero.jpg"
+  },
+  "sections": [
+    {
+      "type": "story",
+      "heading": "about the study",
+      "image": "about-study.jpg",
+      "imageAlt": "Smiling woman jumping in front of a white wall",
+      "paragraphs": [
+        "We are currently conducting a study for adults diagnosed with depression.",
+        "Depression is difficult to diagnose, and at times difficult to understand. The purpose of our research is to advance the quality of antidepressants.",
+        "Our study doctors and staff are here with you every step of the way."
+      ]
+    },
+    {
+      "type": "checklist",
+      "heading": "We are looking for adults",
+      "image": "looking-for.jpg",
+      "imageAlt": "Man sitting on a ledge on a busy city street, looking down",
+      "items": [
+        "18–74 years of age",
+        "Diagnosed with depression",
+        "Experiencing symptoms of insomnia",
+        "Currently taking an antidepressant medication, but still have symptoms of depression",
+        "Willing to travel to Naperville, IL (Uber/Lyft may be provided if needed)"
+      ],
+      "aside": {
+        "image": "eligible.jpg",
+        "imageAlt": "Young woman looking out through window blinds",
+        "paragraphs": [
+          "If you are eligible, you may receive travel assistance, and dedicated study-related exams by our board-certified psychiatrist at no cost to you or your insurance."
+        ]
+      }
+    }
+  ],
+  "questionnaire": {
+    "heading": "see if you\n*qualify*",
+    "prompt": "To see if you qualify, please fill out the questionnaire. Someone from our staff will contact you as soon as possible.",
+    "questions": [
+      { "name": "age_18_74", "label": "Are you between the ages of 18 and 74?" },
+      { "name": "depression_diagnosis", "label": "Have you been diagnosed with depression?" },
+      { "name": "antidepressant_past", "label": "Have you taken an antidepressant in the past?" },
+      { "name": "antidepressant_current", "label": "Are you currently taking an antidepressant?" },
+      { "name": "insomnia", "label": "Are you experiencing symptoms of insomnia?" },
+      { "name": "willing_to_travel", "label": "Are you willing to travel to {location}?", "note": "* Uber/Lyft may be provided if needed" }
+    ],
+    "contact": { "location": "state", "askContactMethod": true },
+    "submitLabel": "Submit",
+    "submittingLabel": "Please wait...",
+    "errorMessage": "Oops! Something went wrong while submitting the form."
+  },
+  "aboutOrg": {
+    "heading": "About Baber Research Group",
+    "paragraphsHtml": [
+      "<strong>Baber Research Group</strong> is a distinguished leader in clinical research, advancing medicine and science. Our passion is improving the quality of life, finding cures, and preventing diseases.",
+      "Each investigator, clinical research coordinator, and staff member is trained and managed with a set of stringent protocols outlined in our Standard Operating Procedures.",
+      "Our dedicated team of highly trained professionals has many years of experience in medical research. We are focused on conducting sound research and ensuring the safety and care of each research participant."
+    ]
+  },
+  "thankYou": {
+    "title": "Thank you",
+    "image": "hero.jpg",
+    "message": "Thank you for filling out our study form. Someone from our staff will be contacting you shortly."
+  },
+  "monday": {
+    "boardId": "TODO_MONDAY_BOARD_ID",
+    "boardName": "BRG"
+  }
+}
