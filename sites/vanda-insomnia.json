@@ -1,0 +1,112 @@
+{
+  "slug": "vanda-insomnia",
+  "template": "adult",
+  "lang": "en",
+  "meta": {
+    "title": "Get Help with Insomnia",
+    "description": "There is hope for a brighter tomorrow. Get assistance with your child’s insomnia.",
+    "ogImage": "og.jpg",
+    "icon": "icon.png"
+  },
+  "tracking": {
+    "gtmId": "GTM-KN3582C",
+    "facebookDomainVerification": ["6rv6339uw8ndmuv6wv6md6v1w2jtt0", "iwbor9yr9655mpvlp0przio5i4uf5v"]
+  },
+  "colors": {
+    "dark": "#112d4a",
+    "light": "#69a1dd",
+    "cream": "#fbf4e6",
+    "ink": "#202020",
+    "highlight": "#ac5922",
+    "footer": "#181818",
+    "footerAccent": "#91722b",
+    "accent": "#298cee",
+    "mid": "#5397e0"
+  },
+  "org": {
+    "name": "Baber Research Group",
+    "logo": "logo.png",
+    "logoAlt": "Baber Research Group",
+    "address": ["1460 Bond Street", "Suite 130", "Naperville, Illinois 60563"],
+    "phoneLabel": "Call or Text",
+    "phone": "312-379-9557",
+    "social": [
+      { "network": "twitter", "url": "https://twitter.com/baberresearch" },
+      { "network": "facebook", "url": "https://www.facebook.com/BaberResearchGroup/" },
+      { "network": "instagram", "url": "https://www.instagram.com/baberresearch/" }
+    ]
+  },
+  "study": {
+    "location": "Naperville, IL"
+  },
+  "loader": true,
+  "hero": {
+    "heading": "You’ve stayed up through every night\n",
+    "headingSerif": "Now, let’s find *rest*—together.",
+    "subheading": "As a parent or caregiver, you know your child better than anyone. You’ve watched them grow, dream, and sometimes struggle to fall asleep — or stay asleep. You’re not alone.",
+    "ctaLabel": "Get help",
+    "backgroundImage": "hero.jpg",
+    "intro": [
+      "We’re inviting families like yours to take part in a clinical research study for children and teens who have trouble falling asleep for at least an hour, multiple times a week.",
+      "This study is designed to explore potential new treatment options — because we believe in a future where every child can get the rest they need to thrive."
+    ]
+  },
+  "sections": [
+    {
+      "type": "story",
+      "heading": "Rest matters *for them and for you*",
+      "image": "rest-matters.jpg",
+      "imageAlt": "Child lying awake in bed under a blanket",
+      "paragraphs": [
+        "By joining this study, you’re not just seeking better sleep for your child — you’re helping create a brighter, more restful future for families everywhere.",
+        "Join a team that listens, values your experience, and understands what sleepless nights mean — for both you and your child.",
+        "Together, we can help more children wake up refreshed, focused, and ready to take on the day."
+      ]
+    },
+    {
+      "type": "checklist",
+      "heading": "This isn’t just research. *It’s a chance for better nights.*",
+      "image": "better-nights.jpg",
+      "imageAlt": "Young child sleeping peacefully under a striped blanket",
+      "intro": "If eligible, participants may receive:",
+      "items": [
+        "Study-related care and expert sleep assessments from a trained physician",
+        "Compensation for time and travel",
+        "Study-related doctor visits at no cost",
+        "Transportation assistance, if needed",
+        "The chance to help advance future treatments for childhood sleep disorders"
+      ]
+    }
+  ],
+  "questionnaire": {
+    "heading": "Regain\n*peace of mind*",
+    "prompt": "Please fill out the questionnaire to see if your child is eligible:",
+    "questions": [
+      { "name": "age_2_17", "label": "Is your child between the ages of 2 and 17?" },
+      { "name": "sleep_difficulty", "label": "Does your child have difficulty falling or staying asleep for at least an hour, multiple times a week?" },
+      { "name": "caregiver_participation", "label": "Are you, as a parent or caregiver, willing to take part in study visits and sleep assessments?" },
+      { "name": "blood_draw_diary", "label": "Do you agree to your child having blood drawn and to completing the required daily diary?" },
+      { "name": "willing_to_travel", "label": "Are you willing to travel to {location}?", "note": "* Uber/Lyft may be provided if needed" }
+    ],
+    "contact": { "location": "zip", "askContactMethod": true },
+    "submitLabel": "Submit",
+    "submittingLabel": "Please wait...",
+    "errorMessage": "Oops! Something went wrong while submitting the form."
+  },
+  "aboutOrg": {
+    "heading": "About Baber Research Group",
+    "paragraphsHtml": [
+      "At <strong>Baber Research Group</strong>, we’ve spent over 20 years helping families find answers through clinical research. We understand how sleep struggles can affect a child’s life — and the whole household.",
+      "Our experienced team of physicians is dedicated to advancing treatments that bring real, lasting relief to families. We’ll walk beside you and your child through every step of this journey, offering care rooted in compassion, understanding, and respect."
+    ]
+  },
+  "thankYou": {
+    "title": "Thank you",
+    "image": "hero.jpg",
+    "message": "Thank you for filling out our study form. Someone from our staff will be contacting you shortly."
+  },
+  "monday": {
+    "boardId": "TODO_MONDAY_BOARD_ID",
+    "boardName": "BRG"
+  }
+}
