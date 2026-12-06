@@ -1,17 +1,23 @@
 // Cloudflare Workers config, shared by every site in this repo.
 // Each site is its own Worker. astro.config.mjs sets CLOUDFLARE_ENV to the
 // SITE slug, so the build picks the matching env below. Add one per new site.
+// Bindings are not inherited by envs, so every env repeats the LEADS binding: the
+// shared "leads" D1 database that /api/submit saves each lead to (src/lib/leads.ts).
+// Deploys connect to the database by name; the Deploy workflow creates it if missing.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "lorient-study-sites",
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },
+  // Top level is never deployed; this lets `wrangler d1 execute leads` (npm run leads:export) find it.
+  "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }],
   "env": {
-    "neurocrine-adult-td": { "name": "neurocrine-adult-td" },
-    "neurocrine-adult-td-warm": { "name": "neurocrine-adult-td-warm" },
-    "janssen-adolescent-mdd": { "name": "janssen-adolescent-mdd" },
+    "neurocrine-adult-td": { "name": "neurocrine-adult-td", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
+    "neurocrine-adult-td-warm": { "name": "neurocrine-adult-td-warm", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
+    "janssen-adolescent-mdd": { "name": "janssen-adolescent-mdd", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
     "janssen-adult-mdd": {
       "name": "janssen-adult-mdd",
+      "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }],
       // Custom domains: Cloudflare creates the DNS records. www 301s to the bare
       // domain (the canonical one) via a Redirect Rule in the chicagomdd.com zone.
       "routes": [
@@ -19,11 +25,12 @@
         { "pattern": "www.chicagomdd.com", "custom_domain": true }
       ]
     },
-    "child-migraine": { "name": "child-migraine" },
-    "child-autism": { "name": "child-autism" },
-    "baber-research-group": { "name": "baber-research-group" },
+    "child-migraine": { "name": "child-migraine", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
+    "child-autism": { "name": "child-autism", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
+    "baber-research-group": { "name": "baber-research-group", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
     "baber-psych": {
       "name": "baber-psych",
+      "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }],
       // Custom domains: Cloudflare creates the DNS records. www 301s to the bare
       // domain (the canonical one) via a Redirect Rule in the baberpsych.com zone.
       "routes": [
@@ -31,12 +38,12 @@
         { "pattern": "www.baberpsych.com", "custom_domain": true }
       ]
     },
-    "aesthetic-dermatology": { "name": "aesthetic-dermatology" },
-    "livanova-depression": { "name": "livanova-depression" },
-    "biohaven-ocd": { "name": "biohaven-ocd" },
-    "maplight-autism": { "name": "maplight-autism" },
-    "vistagen-sad": { "name": "vistagen-sad" },
-    "vanda-insomnia": { "name": "vanda-insomnia" },
-    "intracellular-autism": { "name": "intracellular-autism" }
+    "aesthetic-dermatology": { "name": "aesthetic-dermatology", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
+    "livanova-depression": { "name": "livanova-depression", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
+    "biohaven-ocd": { "name": "biohaven-ocd", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
+    "maplight-autism": { "name": "maplight-autism", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
+    "vistagen-sad": { "name": "vistagen-sad", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
+    "vanda-insomnia": { "name": "vanda-insomnia", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
+    "intracellular-autism": { "name": "intracellular-autism", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] }
   }
 }

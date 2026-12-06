@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getSecret } from 'astro:env/server';
 import { baseSite as site } from '../../lib/site';
+import { saveLead } from '../../lib/leads';
 // The same field list the template's form renders.
 import { fields } from '@template/form';
 
@@ -52,11 +53,29 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     boardName: text('board_name') || site.monday.boardName,
   };
 
+  // The lead log is the record of truth: if it can't be saved, the visitor sees the
+  // form's error message rather than a thank-you for a lead that went nowhere.
+  try {
+    await saveLead({
+      site: import.meta.env.SITE_SLUG,
+      boardName: submission.boardName,
+      source: submission.source,
+      answers: submission.answers,
+      contact: submission.contact,
+      pageUrl: (request.headers.get('referer') ?? '').slice(0, 512),
+      userAgent: (request.headers.get('user-agent') ?? '').slice(0, 512),
+      country: request.headers.get('cf-ipcountry') ?? '',
+    });
+  } catch (err) {
+    console.error('[submit] Could not save lead', err);
+    return fail(502, 'Could not save submission');
+  }
+
+  // Monday.com is extra: the lead is already saved, so a failure here is only logged.
   try {
     await sendToMonday(submission);
   } catch (err) {
-    console.error('[submit] Monday.com post failed', err);
-    return fail(502, 'Could not save submission');
+    console.error('[submit] Monday.com post failed (lead is saved in D1)', err);
   }
 
   return wantsJson ? Response.json({ ok: true, redirect: THANK_YOU }) : redirect(THANK_YOU, 303);

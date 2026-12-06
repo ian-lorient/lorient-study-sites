@@ -44,11 +44,11 @@ Each site builds and deploys in its own job, so one failing site doesn't stop th
 
 One-time setup:
 
-1. Create a Cloudflare API token (My Profile → API Tokens → Create Token → "Edit Cloudflare Workers" template).
+1. Create a Cloudflare API token (My Profile → API Tokens → Create Token → "Edit Cloudflare Workers" template). Add **D1: Edit** to its account permissions: the workflow creates the shared `leads` database and every site links to it.
 2. In GitHub (repo → Settings → Secrets and variables → Actions), add secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (shown on the Workers & Pages overview).
 3. On any Worker that was connected to the repo in Cloudflare, disconnect it (Worker → Settings → Build → Disconnect), or it deploys twice.
 
-Optional, per site: add `MONDAY_API_TOKEN` as a **secret** (Worker → Settings → Variables and Secrets, or `npx wrangler secret put MONDAY_API_TOKEN --name <slug>`). Deploys keep it. Without it, the form runs in stub mode and still accepts leads.
+Optional, per site: add `MONDAY_API_TOKEN` as a **secret** (Worker → Settings → Variables and Secrets, or `npx wrangler secret put MONDAY_API_TOKEN --name <slug>`). Deploys keep it. Without it, Monday.com is skipped; leads are still saved to the lead log (see [Leads](#leads)).
 
 To deploy from this machine instead: `$env:SITE = "<slug>"; npm run build; npx wrangler deploy` (needs `npx wrangler login` once).
 
@@ -57,8 +57,8 @@ Set `url` in the site JSON to the custom domain once the site has one. Without i
 ## Adding a site
 
 1. Copy the JSON of a site that uses the template you want to `sites/<new-slug>.json`. Edit the copy, colours, org details, questions, tracking IDs and Monday board.
-2. Create `sites/<new-slug>/` with the images the JSON names, including the square `icon`. Astro resizes them and generates AVIF/WebP versions.
-3. Add `"<new-slug>": { "name": "<new-slug>" }` under `env` in `wrangler.jsonc`.
+2. Add its env to `wrangler.jsonc` with the `LEADS` binding, copied from another site: `"<new-slug>": { "name": "<new-slug>", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] }`. Envs don't inherit bindings, and without it the form answers with its error message.
+3. Create `sites/<new-slug>/` with the images the JSON names, including the square `icon`. Astro resizes them and generates AVIF/WebP versions.
 4. Run `$env:SITE = "<new-slug>"; npm run build`.
 
 The content shape for each template is the `*Config` interface in `src/templates/<name>/config.ts`. `astro check` doesn't validate the JSON against it, so copy an existing site's JSON and keep its shape. A missing image or `meta.icon` stops the build with a message naming the file.
@@ -140,7 +140,9 @@ src/styles/global.css             reset, spacing + type tokens, container, 12-co
 src/pages/index.astro             renders @template/Home.astro
 src/pages/questionnaire-submitted.astro   renders @template/ThankYou.astro
 src/pages/privacy-policy.astro    renders src/legal/privacy-policy.md in @template/Legal.astro
-src/pages/api/submit.ts           form endpoint (Monday.com stub), validates @template/form
+src/pages/api/submit.ts           form endpoint: validates @template/form, saves the lead, Monday.com stub
+src/lib/leads.ts                  lead log: saves each submission to the leads D1 database
+scripts/export-leads.mjs          npm run leads:export: leads to CSV
 src/legal/privacy-policy.md       the privacy policy, shared by every site
 src/templates/<name>/
   config.ts                       the template's content type, `site` typed for it
@@ -191,8 +193,29 @@ How the form behaves:
 - `source` comes from the URL: `fbclid` gives "Facebook", `gclid` gives "Google Ads", otherwise the value of `utm_platform`.
 - With JS on, the form posts via `fetch`, shows "Please wait...", then goes to `/questionnaire-submitted` (or shows an inline error).
 - Without JS, it does a normal POST and the endpoint answers with a 303 redirect.
-- `/api/submit` checks the required fields, the email format, the Yes/No values and select options, then calls `sendToMonday()`. That function is a **stub**: while `MONDAY_API_TOKEN` is unset or `monday.boardId` starts with `TODO`, it logs the answers (never fields marked `contact`) and accepts the lead. Once both are set, it throws until the real API call is written.
+- `/api/submit` checks the required fields, the email format, the Yes/No values and select options, then saves the lead to the lead log (below). If that fails, the visitor sees the form's error message, never a thank-you for a lost lead.
+- It then calls `sendToMonday()`, a **stub**: while `MONDAY_API_TOKEN` is unset or `monday.boardId` starts with `TODO`, it logs the answers (never fields marked `contact`). Once both are set, it throws until the real API call is written. A Monday failure is only logged, since the lead is already saved.
 - The token is read with `astro:env/server` (`getSecret`), so it is never bundled into client code. Locally, copy `.dev.vars.example` to `.dev.vars`.
+
+## Leads
+
+Every submission, from every site, is saved to one Cloudflare D1 database named `leads` (binding `LEADS`, code in `src/lib/leads.ts`). One row per lead:
+
+- `id`, `created_at` (UTC), `site` (slug), `board_name`, `source`, `status` (`new`, for a future lead-tracking app)
+- `name`, `email`, `phone`, pulled from the contact fields for listing and search
+- `answers` and `contact`: JSON of every field as submitted
+- `page_url`, `user_agent`, `country`
+
+The table is created on the first submission (`CREATE TABLE IF NOT EXISTS` runs with each insert), and the Deploy workflow creates the database if it's missing, so there's nothing to set up by hand. Change the schema with `ALTER TABLE`, not by editing `SCHEMA`.
+
+To read leads:
+
+- **Dashboard:** Cloudflare → Storage & Databases → D1 → `leads` → Explore data, or run SQL in its Console, e.g. `SELECT created_at, site, name, email, phone FROM leads ORDER BY id DESC LIMIT 50`.
+- **CSV:** `npm run leads:export` (all leads), `npm run leads:export -- --site <slug>`, `-- --since 2026-12-01`, or `-- --local` for the dev database. Writes to `exports/`, which is git-ignored. Needs `npx wrangler login` once.
+
+The rows hold names, contact details and health answers. Keep Cloudflare access to people who should see leads, and delete exported CSVs when done.
+
+Locally, `npm run dev` saves to a local copy of the database under `.wrangler/`; nothing reaches the real one.
 
 ## What changed from the Webflow exports
 

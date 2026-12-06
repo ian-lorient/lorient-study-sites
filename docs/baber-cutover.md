@@ -16,6 +16,7 @@ but the deploy is red.
 ```jsonc
     "baber-research-group": {
       "name": "baber-research-group",
+      "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }],
       // Custom domains: Cloudflare creates the DNS records. Delete any existing A/CNAME
       // for these hostnames first. The bare domain 301s to www via a Redirect Rule.
       "routes": [
