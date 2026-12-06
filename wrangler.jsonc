@@ -40,8 +40,26 @@
     },
     "aesthetic-dermatology": { "name": "aesthetic-dermatology", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
     "livanova-depression": { "name": "livanova-depression", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
-    "biohaven-ocd": { "name": "biohaven-ocd", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
-    "maplight-autism": { "name": "maplight-autism", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
+    "biohaven-ocd": {
+      "name": "biohaven-ocd",
+      "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }],
+      // Custom domains: Cloudflare creates the DNS records. www 301s to the bare
+      // domain (the canonical one) via a Redirect Rule in the chicagoocd.org zone.
+      "routes": [
+        { "pattern": "chicagoocd.org", "custom_domain": true },
+        { "pattern": "www.chicagoocd.org", "custom_domain": true }
+      ]
+    },
+    "maplight-autism": {
+      "name": "maplight-autism",
+      "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }],
+      // Custom domains: Cloudflare creates the DNS records. www 301s to the bare
+      // domain (the canonical one) via a Redirect Rule in the illinoisautism.org zone.
+      "routes": [
+        { "pattern": "illinoisautism.org", "custom_domain": true },
+        { "pattern": "www.illinoisautism.org", "custom_domain": true }
+      ]
+    },
     "vistagen-sad": { "name": "vistagen-sad", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
     "vanda-insomnia": { "name": "vanda-insomnia", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] },
     "intracellular-autism": { "name": "intracellular-autism", "d1_databases": [{ "binding": "LEADS", "database_name": "leads" }] }
