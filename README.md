@@ -4,7 +4,7 @@ Astro templates for single-page clinical-study landing sites. Each site is a JSO
 
 | Template | Look | Sites |
 | --- | --- | --- |
-| `adult` | Giant uppercase headlines on a dark photo hero, General Sans | `neurocrine-adult-td`, `livanova-depression`, `biohaven-ocd`, `maplight-autism` |
+| `adult` | Giant uppercase headlines on a dark photo hero, General Sans | `neurocrine-adult-td`, `livanova-depression`, `biohaven-ocd`, `maplight-autism`, `vistagen-sad` |
 | `adult-warm` | Warm and human: cream and terracotta, Fraunces serif headings, Figtree body, form straight under the hero, sticky mobile CTA. Reads the same JSON as `adult` | `neurocrine-adult-td-warm` (A/B variant of `neurocrine-adult-td`: same content, own Worker), `janssen-adult-mdd` |
 | `children` | Split hero on a warm band, pixel-square decorations, Eudoxus Sans | `janssen-adolescent-mdd`, `child-migraine`, `child-autism` |
 | `pastel` | Research-site page built from a list of sections: pastel bands, photos a coloured panel slides off, a hero with a wave along the bottom, Open Sans. Covers an organisation page (no form) and a study page | `baber-research-group`, `aesthetic-dermatology` |
