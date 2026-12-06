@@ -10,7 +10,15 @@
     "neurocrine-adult-td": { "name": "neurocrine-adult-td" },
     "neurocrine-adult-td-warm": { "name": "neurocrine-adult-td-warm" },
     "janssen-adolescent-mdd": { "name": "janssen-adolescent-mdd" },
-    "janssen-adult-mdd": { "name": "janssen-adult-mdd" },
+    "janssen-adult-mdd": {
+      "name": "janssen-adult-mdd",
+      // Custom domains: Cloudflare creates the DNS records. www 301s to the bare
+      // domain (the canonical one) via a Redirect Rule in the chicagomdd.com zone.
+      "routes": [
+        { "pattern": "chicagomdd.com", "custom_domain": true },
+        { "pattern": "www.chicagomdd.com", "custom_domain": true }
+      ]
+    },
     "child-migraine": { "name": "child-migraine" },
     "child-autism": { "name": "child-autism" },
     "baber-research-group": { "name": "baber-research-group" },

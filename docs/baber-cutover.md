@@ -36,14 +36,11 @@ but the deploy is red.
    - DNSSEC is off, so there's nothing to disable first.
 2. **Wait until Cloudflare shows the zone as Active.** Usually under an hour, at most a
    day. Optionally send a test email in and out.
-3. **Give the deploy token access to the zone.** Edit the token stored as the GitHub
-   secret `CLOUDFLARE_API_TOKEN` (Cloudflare: My Profile, API Tokens). For the
-   baberresearchgroup.com zone, add:
-   - Zone: Read
-   - Workers Routes: Edit
-   - DNS: Edit
-
-   Without these the step 7 deploy fails while the site is down.
+3. **Check the deploy token covers the zone.** Nothing to do: as of 2026-12-06 the token
+   stored as the GitHub secret `CLOUDFLARE_API_TOKEN` has Zone: Read, Workers Routes:
+   Edit and DNS: Edit on **All zones**, so new domains are covered automatically. Only if
+   it has been narrowed to specific zones, add baberresearchgroup.com; otherwise the
+   step 7 deploy fails while the site is down.
 4. **Check the new site** on the Worker's `*.workers.dev` address.
 5. **Create the redirect rule.** In Cloudflare, open baberresearchgroup.com, then
    Rules, Redirect Rules, and create a rule:
