@@ -29,6 +29,8 @@ export interface ChildrenConfig extends BaseConfig {
   nav: { ctaLabel: string; ctaHref: string };
   hero: Photo & {
     heading: string;
+    /** "compact": smaller heading and less space above and below, for a long heading. Defaults to "default". */
+    size?: 'default' | 'compact';
     /** Bold line under the heading, before the paragraphs. */
     subheading?: string;
     paragraphs: string[];
