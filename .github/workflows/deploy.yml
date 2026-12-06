@@ -3,6 +3,8 @@
 # (rules in .github/scripts/affected-sites.mjs). "Run workflow" deploys one site or all.
 #
 # Needs repo secrets CLOUDFLARE_API_TOKEN (Workers Scripts: Edit) and CLOUDFLARE_ACCOUNT_ID.
+# A site with custom domains ("routes" in wrangler.jsonc) also needs the token to have
+# Zone: Read, Workers Routes: Edit and DNS: Edit on that site's zone.
 
 name: Deploy
 

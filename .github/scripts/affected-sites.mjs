@@ -10,7 +10,7 @@
 //                                         builds on it, see TEMPLATE_DEPS)
 //   wrangler.jsonc                        the sites whose "env" entry changed; a change
 //                                         anywhere else in the file means every site
-//   README.md, .github/, .gitignore, ...  nothing (see IGNORED)
+//   README.md, docs/, .github/, .gitignore, ...  nothing (see IGNORED)
 //   anything else (src/, config, deps)    every site
 //
 // Prints a JSON array of slugs, and writes `sites=<array>` to $GITHUB_OUTPUT when set.
@@ -21,7 +21,7 @@ import { appendFileSync, readdirSync, readFileSync } from 'node:fs';
 // Templates that import from another template's folder: a change there affects them too.
 const TEMPLATE_DEPS = { 'adult-warm': ['adult'] };
 
-const IGNORED =[/^README\.md$/, /^\.github\//, /^\.gitignore$/, /^\.dev\.vars\.example$/, /^\.vscode\//];
+const IGNORED =[/^README\.md$/, /^docs\//,/^\.github\//, /^\.gitignore$/, /^\.dev\.vars\.example$/, /^\.vscode\//];
 
 const sites = Object.fromEntries(
   readdirSync('sites')
