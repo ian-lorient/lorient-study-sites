@@ -20,7 +20,9 @@ interface Props {
 const { org } = site;
 let jsonLd: string | null = null;
 if (!Astro.props.noindex && Astro.site) {
-  const logo = await getImage({ src: await siteImage(org.logo), width: 600, format: 'png' });
+  const logoSrc = await siteImage(org.logo);
+  // An SVG logo is used as it is; a bitmap is resized.
+  const logo = logoSrc.format === 'svg' ? logoSrc : await getImage({ src: logoSrc, width: 600, format: 'png' });
   // "Naperville, IL 60563" -> locality, region, postal code; other lines are the street.
   const last = org.address.at(-1) ?? '';
   const m = last.match(/^(.+),\s*([A-Z]{2})\s+(\d{5}(?:-\d{4})?)$/);
@@ -63,8 +65,8 @@ if (!Astro.props.noindex && Astro.site) {
 </Base>
 
 <script>
-  // Reveal [data-reveal] and [data-curtain] elements as they scroll into view.
-  const items = document.querySelectorAll('[data-reveal], [data-curtain]');
+  // Reveal [data-reveal] elements as they scroll into view.
+  const items = document.querySelectorAll('[data-reveal]');
   if (document.documentElement.classList.contains('js-reveal')) {
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(

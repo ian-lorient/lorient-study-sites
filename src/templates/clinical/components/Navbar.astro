@@ -20,8 +20,8 @@ const logo = await siteImage(site.org.logo);
     position: sticky;
     top: 0;
     z-index: 20;
-    background: var(--c-surface);
-    box-shadow: 0 1px 0 color-mix(in srgb, var(--c-ink), transparent 92%);
+    background: var(--c-paper);
+    border-bottom: 1px solid color-mix(in srgb, var(--c-ink), transparent 85%);
   }
 
   .container {
@@ -29,26 +29,25 @@ const logo = await siteImage(site.org.logo);
     justify-content: space-between;
     align-items: center;
     gap: var(--space-2);
-    min-height: 72px;
+    min-height: 80px;
     padding-block: var(--space-1);
   }
 
   .logo {
     width: auto;
-    height: 48px;
+    height: 56px;
   }
 
   .cta {
-    min-width: 0;
-    padding: 10px var(--space-3);
+    padding: 11px var(--space-3);
   }
 
   @media (max-width: 479px) {
     .container {
-      min-height: 60px;
+      min-height: 64px;
     }
     .logo {
-      height: 38px;
+      height: 44px;
     }
   }
 </style>

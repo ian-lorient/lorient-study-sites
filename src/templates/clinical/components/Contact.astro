@@ -1,7 +1,8 @@
 ---
-import Photo from './Photo.astro';
+import Mark from './Mark.astro';
 import { telHref } from '../../../lib/site';
-import { site, toneVar, type ContactSection } from '../config';
+import { site, type ContactSection } from '../config';
+import { fields } from '../form';
 
 interface Props {
   section: ContactSection;
@@ -11,172 +12,193 @@ const { section: s } = Astro.props;
 const { org } = site;
 ---
 
-<section id="contact" class="section contact" style={`background:${toneVar(s.tone ?? 'blue')}`}>
+<section id="contact" class="section contact">
   <div class="container grid-12">
-    <p class="eyebrow head" data-reveal>{s.eyebrow}</p>
-    <Photo image={s.image} imageAlt={s.imageAlt} tone={s.tone ?? 'blue'} sizes="(max-width: 767px) 100vw, 55vw" class="contact-photo" />
-    <dl class="reach" data-reveal>
-      {
-        org.phone && (
-          <div>
-            <dt>{s.phoneLabel ?? 'Call'}</dt>
-            <dd><a href={telHref(org.phone)}>{org.phone}</a></dd>
-          </div>
-        )
-      }
-      {
-        org.email && (
-          <div>
-            <dt>Email</dt>
-            <dd><a href={`mailto:${org.email}`}>{org.email}</a></dd>
-          </div>
-        )
-      }
-    </dl>
-    <div class="details" data-reveal>
-      <div class="detail">
-        <span class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"></path>
-            <circle cx="12" cy="9.5" r="2.5"></circle>
-          </svg>
-        </span>
+    <div class="info" data-reveal>
+      <h2 class="display-md"><Mark heading={s.heading} highlight={s.highlight} highlightColor={s.highlightColor} /></h2>
+      <p>{s.prompt}</p>
+      <dl class="details">
         <div>
-          <h3>Address</h3>
-          <address>{org.address.map((line) => <span>{line}</span>)}</address>
+          <dt>Address</dt>
+          <dd><address>{org.address.map((line) => <span>{line}</span>)}</address></dd>
         </div>
-      </div>
-      {
-        s.hours && (
-          <div class="detail">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 2" />
-              </svg>
-            </span>
+        {
+          org.phone && (
             <div>
-              <h3>Schedule</h3>
-              {s.hours.map((h) => (
-                <p class="hours">
-                  <strong>{h.label}</strong>
-                  {h.lines.map((line) => (
-                    <span>{line}</span>
-                  ))}
-                </p>
-              ))}
+              <dt>Phone</dt>
+              <dd><a href={telHref(org.phone)}>{org.phone}</a></dd>
             </div>
-          </div>
-        )
-      }
+          )
+        }
+        {
+          org.email && (
+            <div>
+              <dt>Email</dt>
+              <dd><a href={`mailto:${org.email}`}>{org.email}</a></dd>
+            </div>
+          )
+        }
+      </dl>
     </div>
+
+    <!-- id="questionnaire": the endpoint sends a failed no-JS post back to /#questionnaire. -->
+    <form id="questionnaire" class="card" method="post" action="/api/submit" data-study-form data-reveal>
+      <div class="fields">
+        {
+          fields.map((field) => (
+            <div class="field">
+              <label for={`f-${field.name}`}>
+                {field.label}
+                {!field.required && <span class="optional"> (optional)</span>}
+              </label>
+              <input
+                id={`f-${field.name}`}
+                name={field.name}
+                type={field.type as "text" | "email" | "tel"}
+                autocomplete={field.autocomplete}
+                maxlength="256"
+                required={field.required}
+              />
+            </div>
+          ))
+        }
+      </div>
+
+      <input type="hidden" name="source" value="" data-source />
+      <input type="hidden" name="board_name" value={site.monday.boardName} />
+
+      <button type="submit" class="btn submit" data-label={s.submitLabel} data-wait={s.submittingLabel}>{s.submitLabel}</button>
+      <p class="error" role="alert" hidden data-error>{s.errorMessage}</p>
+    </form>
   </div>
 </section>
+
+<script>
+  import '../../../lib/study-form';
+</script>
 
 <style>
   .contact {
     padding-block: var(--space-6) var(--space-7);
-    scroll-margin-top: 72px; /* sticky navbar */
+    background: var(--c-blush);
+    scroll-margin-top: 80px; /* sticky navbar */
   }
 
   .grid-12 {
     align-items: center;
-    row-gap: var(--space-4);
+    row-gap: var(--space-5);
   }
 
-  .head {
-    grid-column: 1 / -1;
-  }
-
-  .contact :global(.contact-photo) {
-    grid-column: 1 / span 7;
-    aspect-ratio: 3 / 2;
-    border-radius: var(--radius);
-  }
-
-  .reach {
-    grid-column: 8 / span 5;
+  .info {
+    grid-column: 1 / span 5;
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .details {
+    display: grid;
+    gap: var(--space-2);
     margin: 0;
   }
 
   dt {
-    margin-bottom: 4px;
-    font-size: 15px;
+    color: var(--c-ink);
+    font-weight: 600;
   }
 
   dd {
     margin: 0;
-    color: var(--c-ink);
-    font-size: clamp(18px, 0.8vw + 13px, 24px);
-    overflow-wrap: anywhere;
+  }
+
+  address {
+    display: grid;
+    font-style: normal;
   }
 
   dd a {
-    text-decoration: none;
+    color: var(--c-accent);
+    font-weight: 500;
+    text-underline-offset: 3px;
   }
 
-  dd a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .card {
+    grid-column: 7 / span 6;
+    padding: var(--space-5);
+    border-radius: var(--radius);
+    background: var(--c-paper);
+    box-shadow: 0 24px 48px -32px color-mix(in srgb, var(--c-ink), transparent 40%);
+    scroll-margin-top: 100px;
   }
 
-  .details {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4) var(--space-7);
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--c-ink);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .optional {
+    font-weight: 400;
+    opacity: 0.7;
+  }
+
+  input:not([type='hidden']) {
+    display: block;
+    width: 100%;
+    height: 50px;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid color-mix(in srgb, var(--c-ink), transparent 82%);
+    border-radius: 8px;
+    background: var(--c-paper);
+    color: var(--c-ink);
+    font-size: var(--text-sm);
+  }
+
+  input:focus {
+    border-color: var(--c-accent);
+    outline: 2px solid color-mix(in srgb, var(--c-accent), transparent 70%);
+    outline-offset: 0;
+  }
+
+  .submit {
+    width: 100%;
+    margin-top: var(--space-4);
+  }
+
+  .submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  .error {
     margin-top: var(--space-2);
-  }
-
-  .detail {
-    display: flex;
-    gap: var(--space-2);
-  }
-
-  .icon {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--c-blue), #000 6%);
+    padding: var(--space-2);
+    border-radius: 8px;
+    background: #ffdede;
     color: var(--c-ink);
+    text-align: center;
   }
 
-  .icon svg {
-    width: 20px;
-    height: 20px;
+  @media (max-width: 991px) {
+    .info,
+    .card {
+      grid-column: 1 / -1;
+    }
   }
 
-  h3 {
-    margin-bottom: var(--space-1);
-    color: var(--c-ink);
-    font-size: var(--text-base);
-    font-weight: 600;
-  }
-
-  address,
-  .hours {
-    display: grid;
-    font-style: normal;
-    line-height: 1.6;
-  }
-
-  .hours + .hours {
-    margin-top: var(--space-1);
-  }
-
-  .hours strong {
-    color: var(--c-ink);
-    font-weight: 600;
-  }
-
-  @media (max-width: 767px) {
-    .reach {
-      gap: var(--space-3);
+  @media (max-width: 479px) {
+    .card {
+      padding: var(--space-4) var(--space-3);
+    }
+    .fields {
+      grid-template-columns: 1fr;
     }
   }
 </style>

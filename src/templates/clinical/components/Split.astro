@@ -1,139 +1,156 @@
 ---
-/*
-  Photo beside heading, paragraphs and an optional list. The tone band stops
-  short of the photo's outer edge, so the photo hangs over a strip of page colour.
-*/
-import Photo from './Photo.astro';
-import { fillTemplate, toneVar, type SplitSection } from '../config';
+import { Picture } from 'astro:assets';
+import Mark from './Mark.astro';
+import { siteImage } from '../../../lib/site';
+import type { SplitSection } from '../config';
 
 interface Props {
   section: SplitSection;
 }
 
 const { section: s } = Astro.props;
-const tone = s.tone ?? 'paper';
+const main = await siteImage(s.image);
+const inset = s.inset ? await siteImage(s.inset.image) : null;
 ---
 
-<section
-  id={s.id}
-  class:list={['section split', `photo-${s.photo}`, tone !== 'paper' && 'banded']}
-  style={`--band:${toneVar(tone)}`}
->
+<section id={s.id} class:list={['section', 'split', `photo-${s.photo}`, s.blob && 'has-blob']}>
+  {
+    s.blob && (
+      <svg class="blob" viewBox="0 0 600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M600 0v900H60C10 830 0 760 40 690c50-90 170-110 210-200 40-95-10-170 60-270C380 120 500 70 600 0Z" />
+      </svg>
+    )
+  }
   <div class="container grid-12">
-    {s.headingAbove && <h2 class="display-md above" data-reveal>{s.heading}</h2>}
-    <Photo
-      image={s.image}
-      imageAlt={s.imageAlt}
-      tone={tone}
-      from={s.photo === 'left' ? 'right' : 'left'}
-      sizes="(max-width: 767px) 100vw, 45vw"
-      class="split-photo"
-    />
-    <div class="content" data-reveal>
-      {!s.headingAbove && <h2 class="display-md">{s.heading}</h2>}
-      {s.paragraphs && <div class="copy">{s.paragraphs.map((p) => <p>{p}</p>)}</div>}
+    <div class="text" data-reveal>
+      <h2 class="display-md"><Mark heading={s.heading} highlight={s.highlight} highlightColor={s.highlightColor} /></h2>
+      <div class="copy">{s.paragraphs.map((p) => <p>{p}</p>)}</div>
+    </div>
+    <div class:list={['media', inset && 'with-inset']} data-reveal>
+      <div class="main">
+        <Picture src={main} alt={s.imageAlt} formats={['avif', 'webp']} widths={[400, 700, 1000]} sizes="(max-width: 767px) 90vw, 40vw" />
+      </div>
       {
-        s.items && (
-          <ul class="dots items" role="list">
-            {s.items.map((item) => (
-              <li>{fillTemplate(item)}</li>
-            ))}
-          </ul>
+        inset && s.inset && (
+          <>
+            <span class="dot-grid" aria-hidden="true" />
+            <div class="inset">
+              <Picture src={inset} alt={s.inset.imageAlt} formats={['avif', 'webp']} widths={[320, 640]} sizes="(max-width: 767px) 55vw, 24vw" />
+            </div>
+          </>
         )
       }
-      {s.note && <p class="note">{s.note}</p>}
     </div>
   </div>
 </section>
 
 <style>
   .split {
-    padding-block: var(--space-7);
+    position: relative;
+    padding-block: var(--space-6);
   }
 
-  .banded::before {
-    content: '';
+  .blob {
     position: absolute;
-    inset: 0;
-    background: var(--band);
-  }
-
-  .banded.photo-left::before {
-    left: 14%;
-  }
-
-  .banded.photo-right::before {
-    right: 14%;
+    top: -45%;
+    right: 0;
+    width: min(50vw, 720px);
+    height: 145%;
+    fill: var(--c-blush);
+    pointer-events: none;
   }
 
   .grid-12 {
+    position: relative;
     align-items: center;
-    row-gap: var(--stack);
+    row-gap: var(--space-5);
   }
 
-  .above {
-    grid-column: 2 / span 10;
-    text-align: center;
-  }
-
-  .split :global(.split-photo) {
-    grid-row: 2;
-    aspect-ratio: 4 / 3;
-  }
-
-  .photo-left :global(.split-photo) {
-    grid-column: 1 / span 6;
-  }
-
-  .photo-right :global(.split-photo) {
-    grid-column: 7 / span 6;
-  }
-
-  .content {
-    grid-row: 2;
+  .text {
+    grid-column: 1 / span 5;
     display: grid;
     gap: var(--space-3);
   }
 
-  .photo-left .content {
+  .media {
+    grid-column: 7 / span 6;
+    position: relative;
+  }
+
+  .photo-left .text {
     grid-column: 8 / span 5;
+    grid-row: 1;
   }
 
-  .photo-right .content {
-    grid-column: 1 / span 5;
+  .photo-left .media {
+    grid-column: 1 / span 6;
+    grid-row: 1;
   }
 
-  .items {
-    color: var(--c-ink);
-    font-size: var(--text-md);
-    font-weight: 600;
+  .main,
+  .inset {
+    overflow: hidden;
+    border-radius: var(--radius);
+    box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--c-ink), transparent 40%);
   }
 
-  .note {
-    color: var(--c-ink);
-    font-weight: 600;
+  .main {
+    aspect-ratio: 1;
   }
 
-  @media (max-width: 991px) {
-    .photo-left .content {
-      grid-column: 7 / span 6;
-    }
-    .photo-right .content {
-      grid-column: 1 / span 6;
-    }
+  .with-inset .main {
+    width: 70%;
+    margin-left: auto;
+  }
+
+  .photo-left .with-inset .main {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .inset {
+    position: absolute;
+    bottom: -18%;
+    left: 0;
+    width: 52%;
+    aspect-ratio: 4 / 3;
+    border: 6px solid var(--c-paper);
+  }
+
+  .photo-left .inset {
+    left: auto;
+    right: 0;
+  }
+
+  .dot-grid {
+    bottom: -24%;
+    left: 50%;
+  }
+
+  .main :global(img),
+  .inset :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .with-inset {
+    margin-bottom: 18%;
   }
 
   @media (max-width: 767px) {
-    .split {
-      padding-block: var(--space-6);
-    }
-    .banded.photo-left::before,
-    .banded.photo-right::before {
-      inset: 0;
-    }
-    .split :global(.split-photo),
-    .content {
+    .text,
+    .media,
+    .photo-left .text,
+    .photo-left .media {
+      grid-column: 1 / -1;
       grid-row: auto;
+    }
+    .blob {
+      top: -10%;
+      width: 80vw;
+      height: 110%;
     }
   }
 </style>

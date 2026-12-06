@@ -1,0 +1,139 @@
+---
+/*
+  Photo beside heading, paragraphs and an optional list. The tone band stops
+  short of the photo's outer edge, so the photo hangs over a strip of page colour.
+*/
+import Photo from './Photo.astro';
+import { fillTemplate, toneVar, type SplitSection } from '../config';
+
+interface Props {
+  section: SplitSection;
+}
+
+const { section: s } = Astro.props;
+const tone = s.tone ?? 'paper';
+---
+
+<section
+  id={s.id}
+  class:list={['section split', `photo-${s.photo}`, tone !== 'paper' && 'banded']}
+  style={`--band:${toneVar(tone)}`}
+>
+  <div class="container grid-12">
+    {s.headingAbove && <h2 class="display-md above" data-reveal>{s.heading}</h2>}
+    <Photo
+      image={s.image}
+      imageAlt={s.imageAlt}
+      tone={tone}
+      from={s.photo === 'left' ? 'right' : 'left'}
+      sizes="(max-width: 767px) 100vw, 45vw"
+      class="split-photo"
+    />
+    <div class="content" data-reveal>
+      {!s.headingAbove && <h2 class="display-md">{s.heading}</h2>}
+      {s.paragraphs && <div class="copy">{s.paragraphs.map((p) => <p>{p}</p>)}</div>}
+      {
+        s.items && (
+          <ul class="dots items" role="list">
+            {s.items.map((item) => (
+              <li>{fillTemplate(item)}</li>
+            ))}
+          </ul>
+        )
+      }
+      {s.note && <p class="note">{s.note}</p>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .split {
+    padding-block: var(--space-7);
+  }
+
+  .banded::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--band);
+  }
+
+  .banded.photo-left::before {
+    left: 14%;
+  }
+
+  .banded.photo-right::before {
+    right: 14%;
+  }
+
+  .grid-12 {
+    align-items: center;
+    row-gap: var(--stack);
+  }
+
+  .above {
+    grid-column: 2 / span 10;
+    text-align: center;
+  }
+
+  .split :global(.split-photo) {
+    grid-row: 2;
+    aspect-ratio: 4 / 3;
+  }
+
+  .photo-left :global(.split-photo) {
+    grid-column: 1 / span 6;
+  }
+
+  .photo-right :global(.split-photo) {
+    grid-column: 7 / span 6;
+  }
+
+  .content {
+    grid-row: 2;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .photo-left .content {
+    grid-column: 8 / span 5;
+  }
+
+  .photo-right .content {
+    grid-column: 1 / span 5;
+  }
+
+  .items {
+    color: var(--c-ink);
+    font-size: var(--text-md);
+    font-weight: 600;
+  }
+
+  .note {
+    color: var(--c-ink);
+    font-weight: 600;
+  }
+
+  @media (max-width: 991px) {
+    .photo-left .content {
+      grid-column: 7 / span 6;
+    }
+    .photo-right .content {
+      grid-column: 1 / span 6;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .split {
+      padding-block: var(--space-6);
+    }
+    .banded.photo-left::before,
+    .banded.photo-right::before {
+      inset: 0;
+    }
+    .split :global(.split-photo),
+    .content {
+      grid-row: auto;
+    }
+  }
+</style>

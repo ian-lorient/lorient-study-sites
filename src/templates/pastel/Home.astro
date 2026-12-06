@@ -1,0 +1,40 @@
+---
+import Layout from './Layout.astro';
+import Hero from './components/Hero.astro';
+import Split from './components/Split.astro';
+import Text from './components/Text.astro';
+import Areas from './components/Areas.astro';
+import Questionnaire from './components/Questionnaire.astro';
+import People from './components/People.astro';
+import Testimonials from './components/Testimonials.astro';
+import Contact from './components/Contact.astro';
+import { site } from './config';
+
+const { hero } = site;
+---
+
+<Layout title={site.meta.title} description={site.meta.description}>
+  <Hero heading={hero.heading} image={hero.image} imageAlt={hero.imageAlt} cta={hero.cta} ctaStyle={hero.ctaStyle}>
+    {hero.paragraphs.map((p) => <p>{p}</p>)}
+  </Hero>
+  {
+    site.sections.map((section) => {
+      switch (section.type) {
+        case 'split':
+          return <Split section={section} />;
+        case 'text':
+          return <Text section={section} />;
+        case 'areas':
+          return <Areas section={section} />;
+        case 'questionnaire':
+          return <Questionnaire section={section} />;
+        case 'people':
+          return <People section={section} />;
+        case 'testimonials':
+          return <Testimonials section={section} />;
+        case 'contact':
+          return <Contact section={section} />;
+      }
+    })
+  }
+</Layout>

@@ -24,6 +24,8 @@ export interface BaseConfig {
   };
   tracking: {
     gtmId?: string;
+    /** Google Analytics 4 measurement ID (G-...), for a site not using GTM. */
+    gaId?: string;
     facebookDomainVerification?: string[];
     klaviyoCompanyId?: string;
   };

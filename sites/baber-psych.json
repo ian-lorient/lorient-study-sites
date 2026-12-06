@@ -1,0 +1,120 @@
+{
+  "slug": "baber-psych",
+  "template": "clinical",
+  "lang": "en",
+  "meta": {
+    "title": "Baber Psych | Psychiatrists & Therapists in Naperville, IL",
+    "description": "Baber Psychiatric Associates in Naperville, IL offers personalized psychiatric care and therapy, including behavior therapy, psychoanalysis and CBT. Call 630-859-0120.",
+    "ogImage": "og.jpg",
+    "icon": "icon.png"
+  },
+  "tracking": {
+    "gaId": "G-3XPBT7BZ10"
+  },
+  "colors": {
+    "ink": "#223645",
+    "text": "#666666",
+    "accent": "#36807f",
+    "accent2": "#e61f57",
+    "blush": "#fdf0f3",
+    "paper": "#ffffff"
+  },
+  "org": {
+    "name": "Baber Psych",
+    "logo": "logo.svg",
+    "logoAlt": "Baber Psych",
+    "address": ["1460 Bond Street, Suite 130", "Naperville, IL 60563"],
+    "phone": "630-859-0120",
+    "social": {
+      "facebook": "https://www.facebook.com/BaberResearchGroup",
+      "instagram": "https://www.instagram.com/baberresearchgroup"
+    }
+  },
+  "nav": { "ctaLabel": "Get in Touch", "ctaHref": "#contact" },
+  "hero": {
+    "heading": "Your health is our top priority",
+    "highlight": "health",
+    "paragraphs": [
+      "Good health is a state of mental, physical and social well-being, and it does not just mean the absence of disease."
+    ],
+    "image": "hero.jpg",
+    "imageAlt": "Two people holding hands across a table in support"
+  },
+  "sections": [
+    {
+      "type": "features",
+      "heading": "Let’s start the journey forward together",
+      "items": [
+        { "icon": "icon-specialties.svg", "title": "Specialties", "text": "Learn more about what we treat at Baber Psych" },
+        { "icon": "icon-providers.svg", "title": "Providers", "text": "Meet our incredible team who are for you every step of the way" },
+        { "icon": "icon-insurance.svg", "title": "Insurance", "text": "See if Baber Psych accepts your insurance" },
+        { "icon": "icon-talk.svg", "title": "Let’s Talk", "text": "Let’s connect you with one of our doctors or therapists", "href": "#contact" }
+      ]
+    },
+    {
+      "type": "split",
+      "blob": true,
+      "photo": "right",
+      "heading": "We care about your mental health",
+      "highlight": "We care",
+      "highlightColor": "accent2",
+      "paragraphs": [
+        "Baber Psychiatric Associates is dedicated to helping you make positive changes. Our personalized care is directed towards personal growth, and bringing back the joy in your life."
+      ],
+      "image": "care.jpg",
+      "imageAlt": "Two clinicians in scrubs reviewing a clipboard together",
+      "inset": {
+        "image": "care-inset.jpg",
+        "imageAlt": "Scrabble tiles spelling “Pause, rest, but never give up”"
+      }
+    },
+    {
+      "type": "cards",
+      "heading": "Why mental health is so important",
+      "paragraphs": [
+        "Mental health is having harmony between emotional, psychological, and social aspects of our life. It affects how we think, feel, and act. Mental health is important in every life stage from childhood and adolescence through adulthood."
+      ],
+      "items": [
+        {
+          "icon": "icon-behavior.svg",
+          "title": "Behavior Therapy",
+          "text": "This form of therapy looks to identify, and change, potentially self-destructive or unhealthy behaviors. The focus of treatment is often on current problems and how to change them."
+        },
+        {
+          "icon": "icon-psychoanalysis.svg",
+          "title": "Psychoanalysis",
+          "text": "This approach focuses on changing problematic behaviors, feelings, and thoughts by discovering their unconscious meanings and motivations."
+        },
+        {
+          "icon": "icon-cbt.svg",
+          "title": "Cognitive Behavioral Therapy",
+          "text": "CBT is a talking therapy that can help you manage your problems by changing the way you think and behave."
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "heading": "Let’s talk",
+      "highlight": "talk",
+      "prompt": "Leave your details and one of our team will get back to you to connect you with one of our doctors or therapists.",
+      "submitLabel": "Send",
+      "submittingLabel": "Please wait...",
+      "errorMessage": "Oops! Something went wrong while submitting the form."
+    }
+  ],
+  "footer": {
+    "tagline": "It’s time to start the journey towards a healthier life."
+  },
+  "thankYou": {
+    "title": "Thank You | Baber Psych",
+    "heading": "Thank you",
+    "message": "Thank you for getting in touch. Someone from our team will contact you shortly.",
+    "ctaLabel": "Back to Home",
+    "image": "hero.jpg",
+    "imageAlt": "Two people holding hands across a table in support"
+  },
+  "monday": {
+    "boardId": "TODO_MONDAY_BOARD_ID",
+    "boardName": "Baber Psych"
+  }
+}

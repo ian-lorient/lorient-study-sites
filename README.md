@@ -7,7 +7,8 @@ Astro templates for single-page clinical-study landing sites. Each site is a JSO
 | `adult` | Giant uppercase headlines on a dark photo hero, General Sans | `neurocrine-adult-td`, `livanova-depression`, `biohaven-ocd`, `maplight-autism` |
 | `adult-warm` | Warm and human: cream and terracotta, Fraunces serif headings, Figtree body, form straight under the hero, sticky mobile CTA. Reads the same JSON as `adult` | `neurocrine-adult-td-warm` (A/B variant of `neurocrine-adult-td`: same content, own Worker) |
 | `children` | Split hero on a warm band, pixel-square decorations, Eudoxus Sans | `janssen-adolescent-mdd`, `child-migraine`, `child-autism` |
-| `clinical` | Research-site page built from a list of sections: pastel bands, photos a coloured panel slides off, a hero with a wave along the bottom, Open Sans. Covers an organisation page (no form) and a study page | `baber-research-group`, `aesthetic-dermatology` |
+| `pastel` | Research-site page built from a list of sections: pastel bands, photos a coloured panel slides off, a hero with a wave along the bottom, Open Sans. Covers an organisation page (no form) and a study page | `baber-research-group`, `aesthetic-dermatology` |
+| `clinical` | Practice (clinic) site built from a list of sections: bold Poppins headings with a brush-stroke underline on one word, rounded photos, teal cards, a soft pink blob, a navy footer and a contact form | `baber-psych` |
 
 ## Quick start
 
@@ -51,7 +52,7 @@ Optional, per site: add `MONDAY_API_TOKEN` as a **secret** (Worker → Settings 
 
 To deploy from this machine instead: `$env:SITE = "<slug>"; npm run build; npx wrangler deploy` (needs `npx wrangler login` once).
 
-Set `url` in the site JSON to the custom domain once the site has one. Without it, `og:image` is relative (social previews show no picture), and the canonical link, `og:url`, the sitemap entry and the clinical template's structured data (MedicalOrganization JSON-LD) are all left out. Don't set it to the `*.workers.dev` address: the canonical link would point search engines there.
+Set `url` in the site JSON to the custom domain once the site has one. Without it, `og:image` is relative (social previews show no picture), and the canonical link, `og:url`, the sitemap entry and the `pastel` and `clinical` templates' structured data (MedicalOrganization JSON-LD) are all left out. Don't set it to the `*.workers.dev` address: the canonical link would point search engines there.
 
 ## Adding a site
 
@@ -88,9 +89,9 @@ Uses the adult content shape unchanged (its `config.ts` re-exports adult's types
 - Colours used: `dark` (headings, header, footer), `cream` (page), `ink` (text), and `highlight` (accent, buttons). The logo sits on `dark`, so it must be legible on a dark background.
 - On phones, a bar with the CTA and a call button appears at the bottom once the hero and the form are off screen.
 
-### clinical sections
+### pastel sections
 
-A clinical site lists the sections after its hero in order under `sections`. Each has a `type`, an optional `tone` (the band colour: `pink`, `blue`, `yellow`, `grey` or `paper`, the default) and an optional `id` for in-page links:
+A pastel site lists the sections after its hero in order under `sections`. Each has a `type`, an optional `tone` (the band colour: `pink`, `blue`, `yellow`, `grey` or `paper`, the default) and an optional `id` for in-page links:
 
 - `split`: photo beside a heading, `paragraphs`, `items` (dot list) and a bold `note`, all optional but the heading. `photo: "left" | "right"`. `headingAbove: true` centres the heading over both columns. The band stops short of the photo's outer edge.
 - `text`: heading and paragraphs, `align: "center"` optional.
@@ -102,6 +103,17 @@ A clinical site lists the sections after its hero in order under `sections`. Eac
 
 Other options: `nav` (navbar button) is optional, `hero.cta` is optional and `hero.ctaStyle: "outline"` makes it a white outlined button for a coloured hero. `org.phone` and `org.email` are optional, and `org.social` takes `facebook` and `instagram` links. `thankYou` is only needed with a questionnaire. Colours: `ink` (headings), `text` (body), `accent` (buttons, dots, icons), `hero`, `surface` (navbar and footer), `paper`, and the four tones.
 
+### clinical sections
+
+A clinical site lists the sections after its hero in order under `sections`. Any heading (the hero's too) can take `highlight`, the part of it to underline with a brush stroke, and `highlightColor`: `"accent"` (default) or `"accent2"`. Each section takes an optional `id` for in-page links.
+
+- `features`: centred heading over a row of `items`, each an `icon` (an image in the site folder, SVG is fine), `title`, `text` and optional `href`.
+- `split`: heading and `paragraphs` beside a photo (`photo: "left" | "right"`), with an optional smaller `inset` photo overlapping it. `blob: true` draws the soft pink shape behind it, reaching up into the section above.
+- `cards`: heading and `paragraphs` on the left, a staggered stack of accent cards (`icon`, `title`, `text`) on the right. The icons sit on the accent colour, so give them their own white tile.
+- `contact`: the form (first name, last name, email, phone) with the org's address, phone and email beside it, a `heading`, `prompt` and button labels. Its anchor is `#contact`. A site without one has no form, and its `/api/submit` answers 404.
+
+Other options: `nav` (navbar button), `hero.cta` and `footer.tagline` are optional. Colours: `ink` (headings and footer), `text` (body), `accent` (buttons, cards, icons), `accent2` (second underline colour), `blush` (the blob and pale panels) and `paper`.
+
 ### Privacy policy
 
 Every site serves `/privacy-policy` from one shared file, `src/legal/privacy-policy.md`, and both templates' footers link to it. Edit that file to change the policy everywhere. (The old per-site `privacyPolicyUrl` setting is gone.)
@@ -111,7 +123,7 @@ Every site serves `/privacy-policy` from one shared file, `src/legal/privacy-pol
 - `template`: a folder in `src/templates/`.
 - `url`: the production domain, e.g. `https://www.baberresearchgroup.com`. Optional, but needed for an absolute `og:image`, the canonical link, the sitemap and structured data.
 - `meta`: title and description. `ogImage` is an optional share image in the site folder, resized to a 1200px JPEG. `icon` is **required**: a square image (at least 180px, on a solid background) that becomes the browser-tab icon and the iPhone home-screen icon. The build stops if it's missing. The BRG sites use the BRG emblem, cut from the logo.
-- `tracking`: `gtmId`, `facebookDomainVerification`, `klaviyoCompanyId`. Leave any of them out to disable.
+- `tracking`: `gtmId`, `gaId` (a Google Analytics 4 ID, for a site that tags GA directly and not through GTM), `facebookDomainVerification`, `klaviyoCompanyId`. Leave any of them out to disable.
 - `colors`: each key becomes a CSS variable, for example `footerAccent` becomes `--c-footer-accent`. Which keys exist depends on the template.
 - `monday`: `boardId` and `boardName` (the hidden `board_name` field).
 
@@ -170,7 +182,8 @@ Each template's `form.ts` lists its fields: the Yes/No questions from the site J
 
 - adult: questions, then `full_name`, `city`, `state` (or `zip`), the optional `contact_method` select (Phone or Email), `email`, `phone`.
 - children: `your_name`, `child_name` (optional), questions, `city`, `zip`, `email`, `phone`.
-- clinical: questions, then `first_name`, `last_name`, `city`, `zip`, `email`, `phone`. No fields without a `questionnaire` section.
+- pastel: questions, then `first_name`, `last_name`, `city`, `zip`, `email`, `phone`. No fields without a `questionnaire` section.
+- clinical: `first_name`, `last_name`, `email`, `phone`. No fields without a `contact` section.
 - All send `source` and `board_name`.
 
 How the form behaves:
@@ -187,5 +200,6 @@ How the form behaves:
 - Spacing is rebuilt on the shared grid and tokens instead of copying Webflow's pixel fixes.
 - adult: contact fields sit in even pairs, and the thank-you page is `noindex` without the other site's meta.
 - children: the theme's leftover menu links (Home 1–3, Blog, Vacancy…) and the `/contact` page are dropped. "Contact us" scrolls to the footer contact details. The duplicate hidden Source/BoardName fields are gone. The submit button uses the site's ink colour instead of Webflow's default blue. The pixel-square decorations are drawn in `currentColor`, so they follow the palette. The share image (3.8MB PNG) is served as a resized JPEG.
-- clinical: both Webflow sites were built on a spa theme, and its leftovers are dropped: the treatments dropdown and prices, the `/studies/*` and `/treatment/*` pages (theme placeholder text), the newsletter pop-up, and the footer "Learn more" link that pointed Baber at the dermatology site. The research areas are plain cards, not links. Body text is a shade darker than Webflow's #7f7f7f, for contrast.
+- pastel: both Webflow sites were built on a spa theme, and its leftovers are dropped: the treatments dropdown and prices, the `/studies/*` and `/treatment/*` pages (theme placeholder text), the newsletter pop-up, and the footer "Learn more" link that pointed Baber at the dermatology site. The research areas are plain cards, not links. Body text is a shade darker than Webflow's #7f7f7f, for contrast.
+- clinical (baber-psych): the Webflow site was built on a medical-clinic theme. The `/contact-us` page was theme placeholder text ("Medic 128 Clinic", lorem ipsum) around a contact form, so the form moved onto the home page as the `contact` section and "Get in Touch" links to it. The four feature items linked nowhere; only "Let's Talk" links (to the form). The tooth icon on "Behavior Therapy" (a theme leftover) is replaced. Body text is a shade darker than Webflow's #707070.
 - `_source/` holds the fetched original HTML, CSS and assets for reference. It is git-ignored.

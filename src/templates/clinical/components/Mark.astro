@@ -1,0 +1,32 @@
+---
+/*
+  Heading text with one word or phrase underlined by a brush stroke, which draws
+  itself in when its [data-reveal] parent scrolls into view.
+*/
+import type { Heading } from '../config';
+
+type Props = Heading;
+
+const { heading, highlight, highlightColor = 'accent' } = Astro.props;
+const at = highlight ? heading.indexOf(highlight) : -1;
+const before = at >= 0 ? heading.slice(0, at) : heading;
+const after = at >= 0 ? heading.slice(at + highlight!.length) : '';
+---
+
+{before}{
+  at >= 0 && (
+    <span class="mark" style={`--mark:var(--c-${highlightColor})`}>
+      {highlight}
+      <svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path
+          d="M3 8.5C38 4.5 74 3.2 110 4.2c30 .8 58 2.4 87 4.6"
+          pathLength="1"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+      </svg>
+    </span>
+  )
+}{after}

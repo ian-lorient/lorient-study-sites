@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { title, description, noindex = false } = Astro.props;
-const { gtmId, facebookDomainVerification = [], klaviyoCompanyId } = site.tracking;
+const { gtmId, gaId, facebookDomainVerification = [], klaviyoCompanyId } = site.tracking;
 
 const ogImage = site.meta.ogImage
   ? await getImage({ src: await siteImage(site.meta.ogImage), width: 1200, format: 'jpg' })
@@ -70,6 +70,22 @@ const cssVars = Object.entries(site.colors)
             f.parentNode.insertBefore(j, f);
           })(window, document, 'script', 'dataLayer', gtmId);
         </script>
+      )
+    }
+    {
+      // Google Analytics 4 tag, for a site that uses it directly and not through GTM.
+      gaId && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`} />
+          <script is:inline define:vars={{ gaId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', gaId);
+          </script>
+        </>
       )
     }
     {

@@ -18,7 +18,7 @@ export interface Submission {
 }
 
 export const POST: APIRoute = async ({ request, redirect }) => {
-  // A site with no form (e.g. a clinical organisation page) takes no submissions.
+  // A site with no form (e.g. an organisation page with no form) takes no submissions.
   if (!fields.length) return new Response('Not found', { status: 404 });
 
   const wantsJson = (request.headers.get('accept') ?? '').includes('application/json');

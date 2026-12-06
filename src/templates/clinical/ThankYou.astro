@@ -1,5 +1,5 @@
 ---
-/* After the questionnaire. Sites without one never link here, so it falls back to the hero. */
+/* After the contact form. Falls back to the hero photo and a generic message. */
 import Layout from './Layout.astro';
 import Hero from './components/Hero.astro';
 import { telHref } from '../../lib/site';
@@ -8,21 +8,21 @@ import { site } from './config';
 const t = site.thankYou ?? {
   title: 'Thank you',
   heading: 'Thank you',
-  message: 'Someone from our staff will be contacting you shortly.',
+  message: 'Someone from our team will be in touch shortly.',
   ctaLabel: 'Back to Home',
   image: site.hero.image,
   imageAlt: site.hero.imageAlt,
 };
-const phone = t.phone ?? site.org.phone;
+const { phone } = site.org;
 ---
 
 <Layout title={t.title} description={site.meta.description} noindex>
-  <Hero heading={t.heading} image={t.image} imageAlt={t.imageAlt} cta={{ label: t.ctaLabel, href: '/' }} ctaStyle={site.hero.ctaStyle}>
+  <Hero heading={t.heading} image={t.image} imageAlt={t.imageAlt} cta={{ label: t.ctaLabel, href: '/' }}>
     <p>{t.message}</p>
     {
       phone && (
         <p>
-          If you have any further questions, please don't hesitate to call <a href={telHref(phone)}>{phone}</a>.
+          If you have any questions in the meantime, call <a href={telHref(phone)}>{phone}</a>.
         </p>
       )
     }

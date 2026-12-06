@@ -1,0 +1,110 @@
+---
+import Mark from './Mark.astro';
+import { siteImage } from '../../../lib/site';
+import type { FeaturesSection } from '../config';
+
+interface Props {
+  section: FeaturesSection;
+}
+
+const { section: s } = Astro.props;
+const icons = await Promise.all(s.items.map((item) => siteImage(item.icon)));
+---
+
+<section id={s.id} class="section features">
+  <div class="container">
+    <h2 class="display-md head" data-reveal>
+      <Mark heading={s.heading} highlight={s.highlight} highlightColor={s.highlightColor} />
+    </h2>
+    <ul class="grid" role="list">
+      {
+        s.items.map((item, i) => {
+          const body = (
+            <>
+              <img src={icons[i].src} width="48" height="48" alt="" class="icon" loading="lazy" />
+              <h3 class="display-sm">{item.title}</h3>
+              <p>{item.text}</p>
+            </>
+          );
+          return (
+            <li data-reveal>
+              {item.href ? (
+                <a href={item.href} class="item link">
+                  {body}
+                </a>
+              ) : (
+                <div class="item">{body}</div>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .features {
+    position: relative;
+    z-index: 1; /* above a following section's blob */
+    padding-block: var(--space-6);
+  }
+
+  .head {
+    max-width: 18em;
+    margin: 0 auto var(--stack);
+    text-align: center;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: var(--grid-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-1);
+    height: 100%;
+    padding: var(--space-3) var(--space-2);
+    border-radius: var(--radius);
+    color: inherit;
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: var(--space-1);
+  }
+
+  .link {
+    transition:
+      background-color 0.2s,
+      box-shadow 0.2s;
+  }
+
+  .link:hover,
+  .link:focus-visible {
+    background: var(--c-paper);
+    box-shadow: 0 16px 32px -20px color-mix(in srgb, var(--c-ink), transparent 50%);
+  }
+
+  .link h3 {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s;
+  }
+
+  .link:hover h3 {
+    text-decoration-color: currentColor;
+  }
+</style>

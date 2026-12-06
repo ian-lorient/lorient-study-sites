@@ -1,11 +1,9 @@
 import { baseSite, type BaseConfig } from '../../lib/site';
-import type { YesNoQuestion } from '../../lib/form';
 
 /*
-  clinical: a research-site page built from a list of `sections`, so one template
-  covers both an organisation page (about, research areas, contact) and a study
-  page (questionnaire, investigator, testimonials). Pastel bands, photos that
-  slide out from behind a coloured panel, and a hero with a wave along the bottom.
+  clinical: a practice (clinic) site built from a list of `sections`. Bold Poppins
+  headings with a brush-stroke underline on one word, rounded photos, teal cards,
+  a soft pink blob behind some sections, and a contact form for new patients.
 */
 
 interface Photo {
@@ -14,143 +12,100 @@ interface Photo {
   imageAlt: string;
 }
 
-/** Background band for a section. Each name is a colour in `colors`. */
-export type Tone = 'pink' | 'blue' | 'yellow' | 'grey' | 'paper';
+/** Which colour a heading's brush underline uses. */
+export type Mark = 'accent' | 'accent2';
+
+/** A heading with one word or phrase underlined by a brush stroke. */
+export interface Heading {
+  heading: string;
+  /** Part of `heading` to underline, e.g. "health". Leave out for no underline. */
+  highlight?: string;
+  /** Default "accent". */
+  highlightColor?: Mark;
+}
 
 export interface ClinicalConfig extends BaseConfig {
   template: 'clinical';
   colors: {
-    ink: string; // headings
+    ink: string; // headings, footer background
     text: string; // body copy
-    accent: string; // buttons, bullets, icons
-    hero: string; // hero background
-    surface: string; // navbar and footer
+    accent: string; // buttons, cards, icons, hero underline
+    accent2: string; // second underline colour
+    blush: string; // the soft blob and pale panels
     paper: string; // page background
-    pink: string; // tones: a section's band colour; the photo panel is a shade darker
-    blue: string;
-    yellow: string;
-    grey: string;
   };
   org: {
     name: string;
     logo: string;
     logoAlt: string;
     address: string[];
-    /** Shown in the footer, contact section and thank-you page when set. */
     phone?: string;
     email?: string;
     /** Footer links, e.g. { "facebook": "https://..." }. */
     social?: { facebook?: string; instagram?: string };
   };
-  study?: { location: string };
   /** Button at the right of the navbar. Leave out for a logo-only bar. */
   nav?: { ctaLabel: string; ctaHref: string };
-  hero: Photo & {
-    heading: string;
-    paragraphs: string[];
-    cta?: { label: string; href: string };
-    /** "outline" for a white outlined button, e.g. on a coloured hero. Default "solid". */
-    ctaStyle?: 'solid' | 'outline';
-  };
+  hero: Photo &
+    Heading & {
+      paragraphs: string[];
+      cta?: { label: string; href: string };
+    };
   sections: Section[];
-  /** Thank-you page after the questionnaire. Only sites with a questionnaire need it. */
+  footer?: {
+    /** Line under the footer logo. */
+    tagline?: string;
+  };
+  /** Thank-you page after the contact form. */
   thankYou?: Photo & {
     /** Browser tab title. */
     title: string;
     heading: string;
     message: string;
-    /** Defaults to org.phone. */
-    phone?: string;
     ctaLabel: string;
   };
 }
 
-/** Photo beside text. The band runs behind the text and stops short of the photo's outer edge. */
-export interface SplitSection extends Photo {
+/** Centred heading over a row of icon features (icon, title, line of text). */
+export interface FeaturesSection extends Heading {
+  type: 'features';
+  id?: string;
+  items: { icon: string; title: string; text: string; href?: string }[];
+}
+
+/** Text beside a photo, with an optional second photo overlapping it. */
+export interface SplitSection extends Heading {
   type: 'split';
-  tone?: Tone;
-  /** Anchor for links, e.g. "about" for #about. */
   id?: string;
-  heading: string;
-  /** Put the heading centred above both columns instead of beside the photo. */
-  headingAbove?: boolean;
-  paragraphs?: string[];
-  items?: string[];
-  /** Bold line under the list. */
-  note?: string;
-  photo: 'left' | 'right';
-}
-
-/** Heading and paragraphs, no photo. */
-export interface TextSection {
-  type: 'text';
-  tone?: Tone;
-  id?: string;
-  heading: string;
   paragraphs: string[];
-  align?: 'left' | 'center';
+  photo: 'left' | 'right';
+  image: string;
+  imageAlt: string;
+  /** Smaller photo overlapping the main one's lower corner. */
+  inset?: Photo;
+  /** Draw the soft pink blob behind this section (it reaches up into the one above). */
+  blob?: boolean;
 }
 
-/** Grid of research areas, each with the conditions under it. */
-export interface AreasSection {
-  type: 'areas';
-  tone?: Tone;
+/** Text on the left, a staggered stack of accent cards (icon, title, text) on the right. */
+export interface CardsSection extends Heading {
+  type: 'cards';
   id?: string;
-  heading: string;
-  intro?: string;
-  areas: { name: string; items: string[] }[];
+  paragraphs: string[];
+  items: { icon: string; title: string; text: string }[];
 }
 
-export interface QuestionnaireSection {
-  type: 'questionnaire';
-  tone?: Tone;
-  heading: string;
+/** Contact form, with the practice's address and phone beside it. Anchor: #contact. */
+export interface ContactSection extends Heading {
+  type: 'contact';
   prompt: string;
-  questions: YesNoQuestion[];
   submitLabel: string;
   submittingLabel: string;
   errorMessage: string;
 }
 
-export interface PeopleSection {
-  type: 'people';
-  tone?: Tone;
-  id?: string;
-  heading: string;
-  people: (Photo & { name: string; role: string; bio: string })[];
-}
-
-export interface TestimonialsSection {
-  type: 'testimonials';
-  tone?: Tone;
-  eyebrow?: string;
-  heading: string;
-  items: { name: string; role?: string; quote: string; image?: string }[];
-}
-
-/** Photo with phone and email beside it, then address and opening hours. Uses org details. */
-export interface ContactSection extends Photo {
-  type: 'contact';
-  tone?: Tone;
-  eyebrow: string;
-  phoneLabel?: string;
-  hours?: { label: string; lines: string[] }[];
-}
-
-export type Section =
-  | SplitSection
-  | TextSection
-  | AreasSection
-  | QuestionnaireSection
-  | PeopleSection
-  | TestimonialsSection
-  | ContactSection;
+export type Section = FeaturesSection | SplitSection | CardsSection | ContactSection;
 
 export const site = baseSite as ClinicalConfig;
 
-export const questionnaire = site.sections.find((s): s is QuestionnaireSection => s.type === 'questionnaire');
-
-export const fillTemplate = (text: string) => text.replaceAll('{location}', site.study?.location ?? '');
-
-/** CSS background for a section's tone. */
-export const toneVar = (tone: Tone = 'paper') => `var(--c-${tone})`;
+export const contact = site.sections.find((s): s is ContactSection => s.type === 'contact');
