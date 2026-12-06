@@ -47,21 +47,32 @@ but the deploy is red.
 4. **Check the new site** on the Worker's `*.workers.dev` address.
 5. **Create the redirect rule.** In Cloudflare, open baberresearchgroup.com, then
    Rules, Redirect Rules, and create a rule:
-   - when: hostname equals `baberresearchgroup.com`;
-   - redirect to: `https://www.baberresearchgroup.com`, status 301;
-   - preserve the path and query string.
+   - If incoming requests match: **Custom filter expression**
+     `(http.host eq "baberresearchgroup.com")`
+   - Then: URL redirect, **Dynamic**,
+     `concat("https://www.baberresearchgroup.com", http.request.uri.path)`
+   - Status 301, **Preserve query string** on.
 
+   Don't use "All incoming requests" or a template: on baberpsych.com a rule that
+   matched every request sent the bare domain back to itself in a loop and took the
+   site down. Also turn on SSL/TLS, Edge Certificates, **Always Use HTTPS**.
    Safe to create before the switch.
 6. **Delete only these two records** (downtime starts):
    - A `baberresearchgroup.com` to `198.202.211.1`
    - CNAME `www` to `cdn.webflow.com`
 7. **Commit and push the `wrangler.jsonc` change.** Only Baber redeploys. The deploy
    attaches both hostnames to the Worker and creates their DNS records (a few minutes).
-8. **Check:**
+8. **Remove the domains from Webflow.** In the Webflow project: Site settings,
+   Publishing, Custom domains; remove `www.baberresearchgroup.com` and
+   `baberresearchgroup.com`, then publish. On baberpsych.com, `www` kept serving the
+   Webflow site (headers `x-wf-region`) until this was done, even after the Worker
+   had the domain.
+9. **Check:**
    - `https://www.baberresearchgroup.com` shows the new site;
-   - `https://baberresearchgroup.com/anything` redirects to `www`;
+   - `https://baberresearchgroup.com/anything` and `http://baberresearchgroup.com/anything`
+     redirect to the same path on `https://www.` (no loop);
    - a test email arrives in both directions.
-9. **Afterwards:**
+10. **Afterwards:**
    - In Google Search Console, submit `https://www.baberresearchgroup.com/sitemap.xml`
      and request indexing of the home page.
    - Once Webflow is cancelled, delete the `_webflow` TXT record.
