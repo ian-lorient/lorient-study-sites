@@ -51,7 +51,7 @@ Optional, per site: add `MONDAY_API_TOKEN` as a **secret** (Worker → Settings 
 
 To deploy from this machine instead: `$env:SITE = "<slug>"; npm run build; npx wrangler deploy` (needs `npx wrangler login` once).
 
-`og:image` is absolute only when the site JSON has a `url`. Set it to the Worker's `*.workers.dev` address or the custom domain.
+Set `url` in the site JSON to the custom domain once the site has one. Without it, `og:image` is relative (social previews show no picture), and the canonical link, `og:url`, the sitemap entry and the clinical template's structured data (MedicalOrganization JSON-LD) are all left out. Don't set it to the `*.workers.dev` address: the canonical link would point search engines there.
 
 ## Adding a site
 
@@ -109,7 +109,7 @@ Every site serves `/privacy-policy` from one shared file, `src/legal/privacy-pol
 ### Settings every site has (`BaseConfig` in `src/lib/site.ts`)
 
 - `template`: a folder in `src/templates/`.
-- `url`: the production URL. Optional, but needed for an absolute `og:image`.
+- `url`: the production domain, e.g. `https://www.baberresearchgroup.com`. Optional, but needed for an absolute `og:image`, the canonical link, the sitemap and structured data.
 - `meta`: title and description. `ogImage` is an optional share image in the site folder, resized to a 1200px JPEG. `icon` is **required**: a square image (at least 180px, on a solid background) that becomes the browser-tab icon and the iPhone home-screen icon. The build stops if it's missing. The BRG sites use the BRG emblem, cut from the logo.
 - `tracking`: `gtmId`, `facebookDomainVerification`, `klaviyoCompanyId`. Leave any of them out to disable.
 - `colors`: each key becomes a CSS variable, for example `footerAccent` becomes `--c-footer-accent`. Which keys exist depends on the template.

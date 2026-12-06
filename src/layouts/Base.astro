@@ -21,6 +21,10 @@ const ogImage = site.meta.ogImage
   : null;
 const ogImageUrl = ogImage && Astro.site ? new URL(ogImage.src, Astro.site).href : ogImage?.src;
 
+// Only with a production url in the site JSON. Points search engines at the real
+// domain rather than the *.workers.dev copy. Not on noindex pages.
+const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : null;
+
 // Tab and home-screen icons from the site's square icon. iOS needs a 180px PNG.
 const iconSrc = await siteImage(site.meta.icon);
 const favicon = await getImage({ src: iconSrc, width: 48, height: 48, format: 'png' });
@@ -40,9 +44,11 @@ const cssVars = Object.entries(site.colors)
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    {canonical && <meta property="og:url" content={canonical} />}
     {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />

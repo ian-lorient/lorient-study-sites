@@ -3,15 +3,55 @@ import Base from '../../layouts/Base.astro';
 import Navbar from './components/Navbar.astro';
 import Footer from './components/Footer.astro';
 import './theme.css';
+import { getImage } from 'astro:assets';
+import { siteImage } from '../../lib/site';
+import { site } from './config';
 
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
 }
+
+/*
+  Structured data for search engines (name, address, phone, social profiles), on
+  indexed pages only. Needs the site's production url for the absolute links.
+*/
+const { org } = site;
+let jsonLd: string | null = null;
+if (!Astro.props.noindex && Astro.site) {
+  const logo = await getImage({ src: await siteImage(org.logo), width: 600, format: 'png' });
+  // "Naperville, IL 60563" -> locality, region, postal code; other lines are the street.
+  const last = org.address.at(-1) ?? '';
+  const m = last.match(/^(.+),\s*([A-Z]{2})\s+(\d{5}(?:-\d{4})?)$/);
+  const address = m
+    ? {
+        '@type': 'PostalAddress',
+        streetAddress: org.address.slice(0, -1).join(', '),
+        addressLocality: m[1],
+        addressRegion: m[2],
+        postalCode: m[3],
+        addressCountry: 'US',
+      }
+    : { '@type': 'PostalAddress', streetAddress: org.address.join(', ') };
+  const sameAs = Object.values(org.social ?? {}).filter(Boolean);
+  jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'MedicalOrganization',
+    name: org.name,
+    url: Astro.site.href,
+    logo: new URL(logo.src, Astro.site).href,
+    description: site.meta.description,
+    address,
+    ...(org.phone && { telephone: org.phone }),
+    ...(org.email && { email: org.email }),
+    ...(sameAs.length && { sameAs }),
+  }).replace(/</g, '\\u003c');
+}
 ---
 
 <Base {...Astro.props}>
+  {jsonLd && <script is:inline slot="head" type="application/ld+json" set:html={jsonLd} />}
   <script is:inline slot="head">
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-reveal');
   </script>
