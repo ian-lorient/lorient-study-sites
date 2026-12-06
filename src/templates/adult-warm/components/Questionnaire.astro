@@ -308,6 +308,14 @@ const details = fields.filter((f) => f.type !== 'yes-no');
     gap: var(--space-3) var(--space-2);
   }
 
+  /* Fields in a row stretch to the same height. Stacking each one from the bottom keeps
+     the inputs level when one label wraps (e.g. "Preferred Contact Method (optional)"). */
+  .field {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
   .field.wide {
     grid-column: 1 / -1;
   }
