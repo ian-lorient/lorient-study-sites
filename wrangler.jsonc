@@ -13,7 +13,15 @@
     "child-migraine": { "name": "child-migraine" },
     "child-autism": { "name": "child-autism" },
     "baber-research-group": { "name": "baber-research-group" },
-    "baber-psych": { "name": "baber-psych" },
+    "baber-psych": {
+      "name": "baber-psych",
+      // Custom domains: Cloudflare creates the DNS records. www 301s to the bare
+      // domain (the canonical one) via a Redirect Rule in the baberpsych.com zone.
+      "routes": [
+        { "pattern": "baberpsych.com", "custom_domain": true },
+        { "pattern": "www.baberpsych.com", "custom_domain": true }
+      ]
+    },
     "aesthetic-dermatology": { "name": "aesthetic-dermatology" },
     "livanova-depression": { "name": "livanova-depression" },
     "biohaven-ocd": { "name": "biohaven-ocd" },
