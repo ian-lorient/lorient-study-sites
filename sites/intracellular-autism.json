@@ -1,0 +1,104 @@
+{
+  "slug": "intracellular-autism",
+  "template": "children",
+  "lang": "en",
+  "meta": {
+    "title": "Autism Study for Children Ages 5-12 | Compensation for Time & Uber may be Provided",
+    "description": "If your child has been diagnosed with Autism then our study may be a good option. Meet with a child psychiatrist for free. Compensation may be available.",
+    "ogImage": "og.jpg",
+    "icon": "icon.png"
+  },
+  "tracking": {
+    "gtmId": "GTM-TJ48DF2",
+    "facebookDomainVerification": ["3rjgwrz87ux1lbcamz7xprwqz2qi9w"]
+  },
+  "colors": {
+    "ink": "#1b222b",
+    "warm": "#ffedd7",
+    "cool": "#bde5fe",
+    "surface": "#efefef",
+    "paper": "#ffffff"
+  },
+  "org": {
+    "name": "Baber Research Group",
+    "logo": "logo.png",
+    "logoAlt": "Baber Research Group",
+    "address": ["1460 Bond Street", "Suite 130", "Naperville, Illinois 60563"],
+    "phone": "630-272-4844",
+    "email": "Freeda@BaberResearchGroup.com"
+  },
+  "study": {
+    "location": "Naperville, IL"
+  },
+  "nav": {
+    "ctaLabel": "Contact us",
+    "ctaHref": "#contact"
+  },
+  "hero": {
+    "heading": "You’ve walked every step with them. Now let’s take the next one together.",
+    "size": "compact",
+    "subheading": "Consider a BRG Research Study",
+    "paragraphs": [
+      "As a parent or caregiver, you know your child better than anyone. You’re not alone.",
+      "We’re inviting families like yours to take part in a clinical research study exploring potential new treatment options for children with autism."
+    ],
+    "ctaLabel": "Get Started",
+    "image": "hero.jpg",
+    "imageAlt": "Mother holding her young son close in a hug"
+  },
+  "lookingFor": {
+    "heading": "We are looking for participants:",
+    "intro": "Your child may be eligible if they:",
+    "items": [
+      "Have been diagnosed with Autism",
+      "Are ages 5-12",
+      "Are experiencing irritability, such as tantrums, aggression, yelling, or self-harming behavior"
+    ],
+    "image": "looking-for.jpg",
+    "imageAlt": "Young person in a hoodie covering their face with their hands"
+  },
+  "benefits": {
+    "heading": "This isn’t just research. It’s a chance to be heard.",
+    "items": [
+      "Study-related care and expert assessments from a trained psychiatrist",
+      "Compensation for time and travel",
+      "Study-related doctor visits at no cost",
+      "Transportation assistance, if needed"
+    ],
+    "image": "benefits.jpg",
+    "imageAlt": "Girl sitting on the floor against a sofa, looking down"
+  },
+  "questionnaire": {
+    "intro": "Your story matters — and so does theirs. By joining this study, you’re not just opening doors for your child — you’re helping create a more hopeful path for families everywhere.",
+    "prompt": "To see if you qualify, please fill out the questionnaire below. Someone from our staff will contact you as soon as possible.",
+    "questions": [
+      { "name": "age_5_12", "label": "Is the child under your care between the ages of 5 and 12 years old?" },
+      { "name": "asd_diagnosis", "label": "Has the child under your care been diagnosed with Autism?" },
+      { "name": "willing_to_travel", "label": "Are you willing to travel to {location}?", "note": "* Uber/Lyft may be provided if needed" },
+      { "name": "irritability", "label": "Does your child suffer from irritability due to Autism?" }
+    ],
+    "submitLabel": "Submit",
+    "submittingLabel": "Please wait...",
+    "errorMessage": "Oops! Something went wrong while submitting the form."
+  },
+  "aboutOrg": {
+    "heading": "About Baber Research Group",
+    "paragraphs": [
+      "At Baber Research Group, we’ve spent over 20 years supporting individuals on the autism spectrum.",
+      "We understand how autism can shape daily life — and we’re committed to advancing treatments that bring real, lasting hope to families.",
+      "Our experienced team of physicians is here to walk alongside your child on this journey, offering expert care rooted in compassion, understanding, and respect every step of the way."
+    ]
+  },
+  "thankYou": {
+    "title": "Questionnaire Submitted",
+    "heading": "Thank you",
+    "message": "Thank you for filling out our autism study form. Someone from our staff will be contacting you shortly.",
+    "ctaLabel": "Back to Home",
+    "image": "thank-you.jpg",
+    "imageAlt": ""
+  },
+  "monday": {
+    "boardId": "TODO_MONDAY_BOARD_ID",
+    "boardName": "BRG"
+  }
+}
