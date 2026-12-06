@@ -23,36 +23,67 @@
     "name": "Baber Psych",
     "logo": "logo.svg",
     "logoAlt": "Baber Psych",
-    "address": ["1460 Bond Street, Suite 130", "Naperville, IL 60563"],
+    "address": [
+      "1460 Bond Street, Suite 130",
+      "Naperville, IL 60563"
+    ],
     "phone": "630-859-0120",
     "social": {
       "facebook": "https://www.facebook.com/BaberResearchGroup",
       "instagram": "https://www.instagram.com/baberresearchgroup"
     }
   },
-  "nav": { "ctaLabel": "Get in Touch", "ctaHref": "#contact" },
+  "nav": {
+    "ctaLabel": "Get in Touch",
+    "ctaHref": "#contact"
+  },
   "hero": {
     "heading": "Your health is our top priority",
     "highlight": "health",
     "paragraphs": [
-      "Good health is a state of mental, physical and social well-being, and it does not just mean the absence of disease."
+      "Baber Psychiatric Associates offers personalized psychiatric care and therapy in Naperville, IL. Our doctors and therapists are with you every step of the way."
     ],
     "image": "hero.jpg",
-    "imageAlt": "Two people holding hands across a table in support"
+    "imageAlt": "Two people holding hands across a table in support",
+    "cta": {
+      "label": "Get in Touch",
+      "href": "#contact"
+    }
   },
   "sections": [
     {
       "type": "features",
       "heading": "Let’s start the journey forward together",
       "items": [
-        { "icon": "icon-specialties.svg", "title": "Specialties", "text": "Learn more about what we treat at Baber Psych" },
-        { "icon": "icon-providers.svg", "title": "Providers", "text": "Meet our incredible team who are for you every step of the way" },
-        { "icon": "icon-insurance.svg", "title": "Insurance", "text": "See if Baber Psych accepts your insurance" },
-        { "icon": "icon-talk.svg", "title": "Let’s Talk", "text": "Let’s connect you with one of our doctors or therapists", "href": "#contact" }
+        {
+          "icon": "icon-providers.svg",
+          "title": "Personalized Care",
+          "text": "Care directed towards personal growth and bringing back the joy in your life",
+          "href": "#care"
+        },
+        {
+          "icon": "icon-specialties.svg",
+          "title": "Our Approaches",
+          "text": "Behavior therapy, psychoanalysis and cognitive behavioral therapy",
+          "href": "#therapies"
+        },
+        {
+          "icon": "icon-visit.svg",
+          "title": "Visit Us",
+          "text": "Find us at 1460 Bond Street, Suite 130 in Naperville",
+          "href": "#contact"
+        },
+        {
+          "icon": "icon-talk.svg",
+          "title": "Let’s Talk",
+          "text": "Let’s connect you with one of our doctors or therapists",
+          "href": "#contact"
+        }
       ]
     },
     {
       "type": "split",
+      "id": "care",
       "blob": true,
       "photo": "right",
       "heading": "We care about your mental health",
@@ -70,6 +101,7 @@
     },
     {
       "type": "cards",
+      "id": "therapies",
       "heading": "Why mental health is so important",
       "paragraphs": [
         "Mental health is having harmony between emotional, psychological, and social aspects of our life. It affects how we think, feel, and act. Mental health is important in every life stage from childhood and adolescence through adulthood."
@@ -102,6 +134,7 @@
       "errorMessage": "Oops! Something went wrong while submitting the form."
     }
   ],
+  "crisis": "If you are in crisis or thinking about suicide, call or text 988 (Suicide & Crisis Lifeline) any time. In an emergency, call 911.",
   "footer": {
     "tagline": "It’s time to start the journey towards a healthier life."
   },

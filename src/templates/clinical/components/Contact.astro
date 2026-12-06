@@ -1,5 +1,6 @@
 ---
 import Mark from './Mark.astro';
+import Crisis from './Crisis.astro';
 import { telHref } from '../../../lib/site';
 import { site, type ContactSection } from '../config';
 import { fields } from '../form';
@@ -39,6 +40,7 @@ const { org } = site;
           )
         }
       </dl>
+      <Crisis variant="panel" />
     </div>
 
     <!-- id="questionnaire": the endpoint sends a failed no-JS post back to /#questionnaire. -->

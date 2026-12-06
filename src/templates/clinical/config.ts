@@ -52,6 +52,11 @@ export interface ClinicalConfig extends BaseConfig {
       cta?: { label: string; href: string };
     };
   sections: Section[];
+  /**
+   * Crisis line, shown beside the contact form and in the footer. "988" and "911"
+   * in it become tap-to-call links. Recommended on any mental health site.
+   */
+  crisis?: string;
   footer?: {
     /** Line under the footer logo. */
     tagline?: string;

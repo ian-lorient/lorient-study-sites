@@ -112,7 +112,7 @@ A clinical site lists the sections after its hero in order under `sections`. Any
 - `cards`: heading and `paragraphs` on the left, a staggered stack of accent cards (`icon`, `title`, `text`) on the right. The icons sit on the accent colour, so give them their own white tile.
 - `contact`: the form (first name, last name, email, phone) with the org's address, phone and email beside it, a `heading`, `prompt` and button labels. Its anchor is `#contact`. A site without one has no form, and its `/api/submit` answers 404.
 
-Other options: `nav` (navbar button), `hero.cta` and `footer.tagline` are optional. Colours: `ink` (headings and footer), `text` (body), `accent` (buttons, cards, icons), `accent2` (second underline colour), `blush` (the blob and pale panels) and `paper`.
+Other options: `nav` (navbar button), `hero.cta` and `footer.tagline` are optional. `crisis` is a crisis-line sentence shown beside the contact form and in the footer, with any "988" or "911" in it made a tap-to-call link; use it on any mental health site. Colours: `ink` (headings and footer), `text` (body), `accent` (buttons, cards, icons), `accent2` (second underline colour), `blush` (the blob and pale panels) and `paper`.
 
 ### Privacy policy
 

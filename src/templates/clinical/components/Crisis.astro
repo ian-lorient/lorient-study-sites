@@ -1,0 +1,62 @@
+---
+/*
+  The crisis line (site.crisis), with the numbers in it ("988", "911") as tap-to-call
+  links. "panel" sits beside the contact form; "footer" is a plain line in the footer.
+*/
+import { site } from '../config';
+
+interface Props {
+  variant: 'panel' | 'footer';
+}
+
+const { variant } = Astro.props;
+// "Call or text 988 ..." -> ["Call or text ", "988", " ..."]; odd indexes are numbers.
+const parts = site.crisis ? site.crisis.split(/\b(988|911)\b/) : [];
+---
+
+{
+  parts.length > 0 && (
+    <p class:list={['crisis', variant]} role="note">
+      {variant === 'panel' && (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21s-7.5-4.6-9.5-9.3C1 8.2 3.2 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.7 0 5.9 3.7 4.4 7.2C19.5 16.4 12 21 12 21Z" />
+        </svg>
+      )}
+      <span>{parts.map((part, i) => (i % 2 ? <a href={`tel:${part}`}>{part}</a> : part))}</span>
+    </p>
+  )
+}
+
+<style>
+  .panel {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+    padding: var(--space-2) var(--space-3);
+    border-left: 4px solid var(--c-accent2);
+    border-radius: 8px;
+    background: var(--c-paper);
+    color: var(--c-ink);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .panel svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    color: var(--c-accent2);
+  }
+
+  .crisis a {
+    color: inherit;
+    font-weight: 700;
+    text-underline-offset: 3px;
+  }
+
+  .footer {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+</style>

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { siteImage, telHref } from '../../../lib/site';
 import { site, contact } from '../config';
+import Crisis from './Crisis.astro';
 
 const { org } = site;
 const logo = await siteImage(org.logo);
@@ -63,7 +64,10 @@ const links = [
       {org.phone && <a href={telHref(org.phone)}>{org.phone}</a>}
       {org.email && <a href={`mailto:${org.email}`}>{org.email}</a>}
     </div>
-    <p class="legal">© {new Date().getFullYear()} {org.name}</p>
+    <div class="legal">
+      <Crisis variant="footer" />
+      <p>© {new Date().getFullYear()} {org.name}</p>
+    </div>
   </div>
 </footer>
 
@@ -168,6 +172,8 @@ const links = [
 
   .legal {
     grid-column: 1 / -1;
+    display: grid;
+    gap: var(--space-1);
     padding-top: var(--space-3);
     border-top: 1px solid color-mix(in srgb, #fff, transparent 85%);
     color: color-mix(in srgb, #fff, transparent 30%);

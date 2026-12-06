@@ -35,6 +35,11 @@
   --radius: 12px;
 }
 
+/* In-page links land below the sticky navbar. */
+[id] {
+  scroll-margin-top: 96px;
+}
+
 body {
   background: var(--c-paper);
   color: var(--c-text);
